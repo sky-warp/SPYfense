@@ -1,17 +1,16 @@
-using _Project.Code.App.Infra.StateMachine;
-using _Project.Code.App.Infra.StateMachine.States;
+using _Project.Code.App._Project.Code.App.Infra.StateMachine;
+using _Project.Code.App._Project.Code.App.Infra.StateMachine.States;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App.Infra.Installers
+namespace _Project.Code.App._Project.Code.App.Infra.Installers
 {
     public class StateMachineInstaller : IInstaller
     {
         public void Install(IContainerBuilder builder)
         {
             builder
-                .Register<StateMachineAbstractBase>(Lifetime.Singleton)
-                .As<StateMachineAbstract>();
+                .Register<GameStateMachine>(Lifetime.Singleton);
             
             BindStates(builder);
         }
@@ -19,12 +18,10 @@ namespace _Project.Code.App.Infra.Installers
         private void BindStates(IContainerBuilder builder)
         {
             builder
-                .Register<BootstrapState>(Lifetime.Singleton)
-                .As<IStateable>();
+                .Register<BootstrapState>(Lifetime.Singleton);
             
             builder
-                .Register<MainMenuState>(Lifetime.Singleton)
-                .As<IStateable>();
+                .Register<MainMenuState>(Lifetime.Singleton);
         }
     }
 }

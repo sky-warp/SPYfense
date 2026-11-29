@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace _Project.Code.App.Infra.Initialization.InitSteps
+namespace _Project.Code.App._Project.Code.App.Infra.Initialization.InitSteps
 {
     public class PlaceholderInitStep : InitStep
     { 

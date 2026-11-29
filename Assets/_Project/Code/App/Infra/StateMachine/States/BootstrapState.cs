@@ -1,37 +1,27 @@
-using _Project.Code.App.Infra.Initialization;
-using _Project.Code.App.Infra.SceneManagment;
-using Unity.VisualScripting;
+using _Project.Code.App._Project.Code.App.Infra.Initialization;
+using Cysharp.Threading.Tasks;
 
-namespace _Project.Code.App.Infra.StateMachine.States
+namespace _Project.Code.App._Project.Code.App.Infra.StateMachine.States
 {
-    public class BootstrapState : IStateable
+    public sealed class BootstrapState : IStateable
     {
-        private CustomSceneManager _sceneManager;
-        private InitializationSystem _initializationSystem;
-        private StateMachineAbstract _stateMachineRef;
+        private readonly InitializationSystem _initializationSystem;
+        private readonly GameStateMachine _stateMachine;
 
-        StateMachineAbstract IStateable.StateMachineRef
+        public BootstrapState(InitializationSystem initializationSystem, GameStateMachine stateMachine)
         {
-            get => _stateMachineRef;
-            set => _stateMachineRef = value;
-        }
-        
-        public BootstrapState(CustomSceneManager sceneSceneManager,
-            InitializationSystem initializationSystem)
-        {
-            _sceneManager = sceneSceneManager;
             _initializationSystem = initializationSystem;
+            _stateMachine = stateMachine;
         }
 
-        public async void Enter()
+        public async UniTask Enter()
         {
             await _initializationSystem.InitializeGame();
-            _stateMachineRef.EnterState<MainMenuState>();
+            await _stateMachine.EnterState<MainMenuState>();
         }
 
         public void Exit()
         {
-            _sceneManager.LoadMainMenu();
         }
     }
 }

@@ -1,11 +1,11 @@
-using _Project.Code.App.Infra.SceneManagment;
-using _Project.Code.App.Infra.Startup;
+using _Project.Code.App._Project.Code.App.Infra.SceneManagment;
+using _Project.Code.App._Project.Code.App.Infra.Startup;
 using _Project.Code.Data.SceneNames;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App.Infra.Installers
+namespace _Project.Code.App._Project.Code.App.Infra.Installers
 {
     public class AppLifeTimeScope : LifetimeScope
     {

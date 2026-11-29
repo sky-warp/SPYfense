@@ -1,20 +1,21 @@
 using _Project.Code.Data.SceneNames;
+using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 
-namespace _Project.Code.App.Infra.SceneManagment
+namespace _Project.Code.App._Project.Code.App.Infra.SceneManagment
 {
-    public class CustomSceneManager
+    public sealed class CustomSceneManager
     {
-        private SceneNamesConfig _sceneNamesConfig;
-        
+        private readonly SceneNamesConfig _sceneNamesConfig;
+
         public CustomSceneManager(SceneNamesConfig sceneNamesConfig)
         {
             _sceneNamesConfig = sceneNamesConfig;
         }
-        
-        public void LoadMainMenu()
+
+        public async UniTask LoadMainMenu()
         {
-            SceneManager.LoadScene(_sceneNamesConfig.MainMenuSceneName);
+            await SceneManager.LoadSceneAsync(_sceneNamesConfig.MainMenuSceneName).ToUniTask();
         }
     }
 }

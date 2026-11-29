@@ -1,8 +1,8 @@
-namespace _Project.Code.App.Infra.Initialization
+namespace _Project.Code.App._Project.Code.App.Infra.Initialization
 {
     public enum InitOrder
     {
-        Bootstrap,
-        MainMenu
+        Bootstrap = 0,
+        MainMenu = 1
     }
 }

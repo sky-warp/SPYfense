@@ -2,7 +2,7 @@ using MessagePipe;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App.Infra.Installers
+namespace _Project.Code.App._Project.Code.App.Infra.Installers
 {
     public class MessagePipeInstaller : IInstaller
     {

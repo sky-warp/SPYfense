@@ -1,21 +1,23 @@
-using _Project.Code.App.Infra.StateMachine;
-using _Project.Code.App.Infra.StateMachine.States;
-using IInitializable = VContainer.Unity.IInitializable;
+using System.Threading;
+using _Project.Code.App._Project.Code.App.Infra.StateMachine;
+using _Project.Code.App._Project.Code.App.Infra.StateMachine.States;
+using Cysharp.Threading.Tasks;
+using VContainer.Unity;
 
-namespace _Project.Code.App.Infra.Startup
+namespace _Project.Code.App._Project.Code.App.Infra.Startup
 {
-    public class StartupController : IInitializable
+    public sealed class StartupController : IAsyncStartable
     {
-        private StateMachineAbstract _stateMachine;
-        
-        public StartupController(StateMachineAbstract stateMachine)
+        private readonly GameStateMachine _stateMachine;
+
+        public StartupController(GameStateMachine stateMachine)
         {
             _stateMachine = stateMachine;
         }
 
-        public void Initialize()
+        public async UniTask StartAsync(CancellationToken cancellation)
         {
-            _stateMachine.EnterState<BootstrapState>();
+            await _stateMachine.EnterState<BootstrapState>();
         }
     }
 }

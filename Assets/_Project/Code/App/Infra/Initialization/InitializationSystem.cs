@@ -1,20 +1,22 @@
+using System.Collections.Generic;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace _Project.Code.App.Infra.Initialization
+namespace _Project.Code.App._Project.Code.App.Infra.Initialization
 {
-    public class InitializationSystem
+    public sealed class InitializationSystem
     {
-        private InitStepProvider _initStepProvider;
-        
-        public InitializationSystem(InitStepProvider initStepProvider) 
+        private readonly IReadOnlyList<InitStep> _initSteps;
+
+        public InitializationSystem(IReadOnlyList<InitStep> initSteps)
         {
-            _initStepProvider = initStepProvider;
+            _initSteps = initSteps.OrderBy(initStep => initStep.Order).ToArray();
         }
 
         public async UniTask InitializeGame()
         {
-            foreach (InitStep initStep in _initStepProvider.InitStepsDto)
+            foreach (InitStep initStep in _initSteps)
             {
                 try
                 {

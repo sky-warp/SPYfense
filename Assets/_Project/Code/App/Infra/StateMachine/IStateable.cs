@@ -1,15 +1,10 @@
-namespace _Project.Code.App.Infra.StateMachine
+using Cysharp.Threading.Tasks;
+
+namespace _Project.Code.App._Project.Code.App.Infra.StateMachine
 {
     public interface IStateable
     {
-        public StateMachineAbstract StateMachineRef { get; protected set; }
-
-        public void SetStateMachineRef(StateMachineAbstract stateMachine)
-        {
-            StateMachineRef = stateMachine;
-        }
-
-        void Enter();
+        UniTask Enter();
         void Exit();
     }
 }

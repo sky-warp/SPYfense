@@ -1,6 +1,6 @@
 using Cysharp.Threading.Tasks;
 
-namespace _Project.Code.App.Infra.Initialization
+namespace _Project.Code.App._Project.Code.App.Infra.Initialization
 {
     public abstract class InitStep
     {
