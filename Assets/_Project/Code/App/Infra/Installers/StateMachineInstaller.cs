@@ -1,9 +1,9 @@
-using _Project.Code.App._Project.Code.App.Infra.StateMachine;
-using _Project.Code.App._Project.Code.App.Infra.StateMachine.States;
+using _Project.Code.App.Infra.StateMachine;
+using _Project.Code.App.Infra.StateMachine.States;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App._Project.Code.App.Infra.Installers
+namespace _Project.Code.App.Infra.Installers
 {
     public class StateMachineInstaller : IInstaller
     {
@@ -22,6 +22,9 @@ namespace _Project.Code.App._Project.Code.App.Infra.Installers
             
             builder
                 .Register<MainMenuState>(Lifetime.Singleton);
+
+            builder
+                .Register<GameLevelState>(Lifetime.Singleton);
         }
     }
 }

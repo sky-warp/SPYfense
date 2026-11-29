@@ -1,9 +1,9 @@
-using _Project.Code.App._Project.Code.App.Infra.Initialization;
-using _Project.Code.App._Project.Code.App.Infra.Initialization.InitSteps;
+using _Project.Code.App.Infra.Initialization;
+using _Project.Code.App.Infra.Initialization.InitSteps;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App._Project.Code.App.Infra.Installers
+namespace _Project.Code.App.Infra.Installers
 {
     public class InitializationSystemInstaller : IInstaller
     {

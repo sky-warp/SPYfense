@@ -1,10 +1,10 @@
 using System.Threading;
-using _Project.Code.App._Project.Code.App.Infra.StateMachine;
-using _Project.Code.App._Project.Code.App.Infra.StateMachine.States;
+using _Project.Code.App.Infra.StateMachine;
+using _Project.Code.App.Infra.StateMachine.States;
 using Cysharp.Threading.Tasks;
 using VContainer.Unity;
 
-namespace _Project.Code.App._Project.Code.App.Infra.Startup
+namespace _Project.Code.App.Infra.Startup
 {
     public sealed class StartupController : IAsyncStartable
     {

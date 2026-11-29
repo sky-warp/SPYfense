@@ -1,6 +1,6 @@
 using Cysharp.Threading.Tasks;
 
-namespace _Project.Code.App._Project.Code.App.Infra.StateMachine
+namespace _Project.Code.App.Infra.StateMachine
 {
     public interface IStateable
     {

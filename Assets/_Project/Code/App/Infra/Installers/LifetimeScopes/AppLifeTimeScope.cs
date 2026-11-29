@@ -1,15 +1,17 @@
-using _Project.Code.App._Project.Code.App.Infra.SceneManagment;
-using _Project.Code.App._Project.Code.App.Infra.Startup;
+using _Project.Code.App.Infra.SceneManagment;
+using _Project.Code.App.Infra.Startup;
 using _Project.Code.Data.SceneNames;
+using _Project.Code.Data.Transition;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
-namespace _Project.Code.App._Project.Code.App.Infra.Installers
+namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 {
     public class AppLifeTimeScope : LifetimeScope
     {
         [SerializeField] private SceneNamesConfig _sceneNames;
+        [SerializeField] private TransitionConfig _transitionConfig;
         
         protected override void Awake()
         {
@@ -24,6 +26,9 @@ namespace _Project.Code.App._Project.Code.App.Infra.Installers
             builder
                 .Register<StartupController>(Lifetime.Singleton)
                 .AsImplementedInterfaces();
+
+            builder
+                .RegisterInstance(_transitionConfig);
 
             SceneManagementBind(builder);
             

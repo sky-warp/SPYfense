@@ -410,6 +410,7 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _sceneNames: {fileID: 11400000, guid: c805b5876cab641cda3a623e0a5738be, type: 2}
+  _transitionConfig: {fileID: 11400000, guid: 35093796cb33343cbab458b4dee6ad16, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

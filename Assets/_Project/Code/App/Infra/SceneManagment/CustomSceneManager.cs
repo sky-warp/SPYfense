@@ -2,7 +2,7 @@ using _Project.Code.Data.SceneNames;
 using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 
-namespace _Project.Code.App._Project.Code.App.Infra.SceneManagment
+namespace _Project.Code.App.Infra.SceneManagment
 {
     public sealed class CustomSceneManager
     {
@@ -16,6 +16,11 @@ namespace _Project.Code.App._Project.Code.App.Infra.SceneManagment
         public async UniTask LoadMainMenu()
         {
             await SceneManager.LoadSceneAsync(_sceneNamesConfig.MainMenuSceneName).ToUniTask();
+        }
+
+        public async UniTask LoadLevel()
+        {
+            await SceneManager.LoadSceneAsync(_sceneNamesConfig.LevelSceneName).ToUniTask();
         }
     }
 }

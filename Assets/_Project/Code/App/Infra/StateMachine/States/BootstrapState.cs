@@ -1,7 +1,7 @@
-using _Project.Code.App._Project.Code.App.Infra.Initialization;
+using _Project.Code.App.Infra.Initialization;
 using Cysharp.Threading.Tasks;
 
-namespace _Project.Code.App._Project.Code.App.Infra.StateMachine.States
+namespace _Project.Code.App.Infra.StateMachine.States
 {
     public sealed class BootstrapState : IStateable
     {

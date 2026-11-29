@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using VContainer;
 
-namespace _Project.Code.App._Project.Code.App.Infra.StateMachine
+namespace _Project.Code.App.Infra.StateMachine
 {
     public sealed class GameStateMachine
     {

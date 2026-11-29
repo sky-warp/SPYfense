@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: SceneNamesConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.SceneNames.SceneNamesConfig
   <MainMenuSceneName>k__BackingField: MainMenuScene
+  <LevelSceneName>k__BackingField: LevelScene
