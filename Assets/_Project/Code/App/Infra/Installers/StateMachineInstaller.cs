@@ -21,6 +21,10 @@ namespace _Project.Code.App.Infra.Installers
             builder
                 .Register<BootstrapState>(Lifetime.Singleton)
                 .As<IStateable>();
+            
+            builder
+                .Register<MainMenuState>(Lifetime.Singleton)
+                .As<IStateable>();
         }
     }
 }
