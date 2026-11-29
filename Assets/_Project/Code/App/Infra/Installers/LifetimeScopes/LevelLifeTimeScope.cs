@@ -12,7 +12,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         protected override void Configure(IContainerBuilder builder)
         {
             builder
-                .RegisterInstance(_transitionImage);
+                .RegisterComponent(_transitionImage);
         }
     }
 }
