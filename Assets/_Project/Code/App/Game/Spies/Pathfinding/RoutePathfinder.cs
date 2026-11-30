@@ -7,12 +7,33 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
     {
         public static IReadOnlyList<int> FindShortestPath(float[,] edgeCosts, int startIndex, int destinationIndex)
         {
+            return FindShortestPath(edgeCosts, startIndex, destinationIndex, null);
+        }
+
+        public static IReadOnlyList<int> FindShortestPath(
+            float[,] edgeCosts,
+            int startIndex,
+            int destinationIndex,
+            IReadOnlyList<int> blockedIntermediateNodeIndices)
+        {
             ValidateGraph(edgeCosts, startIndex, destinationIndex);
+
+            int nodeCount = edgeCosts.GetLength(0);
+            bool[] blockedNodes = new bool[nodeCount];
+            if (blockedIntermediateNodeIndices != null)
+            {
+                foreach (int blockedNodeIndex in blockedIntermediateNodeIndices)
+                {
+                    if (blockedNodeIndex < 0 || blockedNodeIndex >= nodeCount)
+                        throw new ArgumentOutOfRangeException(nameof(blockedIntermediateNodeIndices));
+
+                    blockedNodes[blockedNodeIndex] = true;
+                }
+            }
 
             if (startIndex == destinationIndex)
                 return new[] { startIndex };
 
-            int nodeCount = edgeCosts.GetLength(0);
             float[] distances = new float[nodeCount];
             int[] previousNodes = new int[nodeCount];
             bool[] visited = new bool[nodeCount];
@@ -38,7 +59,8 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
                 for (int neighbor = 0; neighbor < nodeCount; neighbor++)
                 {
-                    if (visited[neighbor] || neighbor == currentNode)
+                    if (visited[neighbor] || neighbor == currentNode ||
+                        (blockedNodes[neighbor] && neighbor != destinationIndex))
                         continue;
 
                     float edgeCost = edgeCosts[currentNode, neighbor];

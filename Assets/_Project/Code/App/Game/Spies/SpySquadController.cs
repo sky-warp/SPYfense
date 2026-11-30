@@ -184,7 +184,11 @@ namespace _Project.Code.App.Game.Spies
                     if (Vector2.Distance(spy.Position, leader.Position) <= FollowDistance)
                         break;
 
-                    if (!_board.TryGetTilePath(spyTile, leaderTile, out IReadOnlyList<WalkableTile> route) || route.Count < 2)
+                    if (!_board.TryGetTilePath(
+                            spyTile,
+                            leaderTile,
+                            _board.TargetRoom.AccessTiles,
+                            out IReadOnlyList<WalkableTile> route) || route.Count < 2)
                     {
                         await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                         continue;
@@ -202,7 +206,12 @@ namespace _Project.Code.App.Game.Spies
                     await UniTask.Delay(TimeSpan.FromSeconds(spacingDelay), cancellationToken: cancellationToken);
 
                 WalkableTile currentTile = _board.FindNearestTile(spy.Position);
-                if (currentTile == null || !_board.TryGetExitRoute(spy.Position, currentTile, _selectedExit, out IReadOnlyList<Vector2> returnRoute))
+                if (currentTile == null || !_board.TryGetExitRoute(
+                        spy.Position,
+                        currentTile,
+                        _selectedExit,
+                        _board.TargetRoom.AccessTiles,
+                        out IReadOnlyList<Vector2> returnRoute))
                 {
                     Debug.LogError($"Unable to route escort spy '{spy.name}' to the selected entrance.", spy);
                     return;

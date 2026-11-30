@@ -86,7 +86,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             bool spawnCanReachRoom = false;
             foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
             {
-                if (!TryGetTilePath(SpawnEntrance.ConnectedTile, accessTile, out _))
+                if (!TryGetTilePath(SpawnEntrance.ConnectedTile, accessTile, _targetRoom.AccessTiles, out _))
                     continue;
 
                 spawnCanReachRoom = true;
@@ -115,7 +115,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
             foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
             {
-                if (!TryGetTilePath(SpawnEntrance.ConnectedTile, accessTile, out IReadOnlyList<WalkableTile> tiles))
+                if (!TryGetTilePath(SpawnEntrance.ConnectedTile, accessTile, _targetRoom.AccessTiles, out IReadOnlyList<WalkableTile> tiles))
                     continue;
 
                 float cost = GetPathCost(tiles) + Vector2.Distance(GetBoardPosition(SpawnEntrance.RectTransform), GetTilePosition(SpawnEntrance.ConnectedTile)) +
@@ -224,7 +224,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             {
                 foreach (EntrancePoint candidate in _entrances)
                 {
-                    if (!TryGetTilePath(accessTile, candidate.ConnectedTile, out IReadOnlyList<WalkableTile> tiles))
+                    if (!TryGetTilePath(accessTile, candidate.ConnectedTile, _targetRoom.AccessTiles, out IReadOnlyList<WalkableTile> tiles))
                         continue;
 
                     Vector2 entrancePosition = GetBoardPosition(candidate.RectTransform);
@@ -249,13 +249,37 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
         public bool TryGetTilePath(WalkableTile start, WalkableTile destination, out IReadOnlyList<WalkableTile> path)
         {
+            return TryGetTilePath(start, destination, null, out path);
+        }
+
+        public bool TryGetTilePath(
+            WalkableTile start,
+            WalkableTile destination,
+            IReadOnlyList<WalkableTile> blockedIntermediateTiles,
+            out IReadOnlyList<WalkableTile> path)
+        {
             path = Array.Empty<WalkableTile>();
             if (_edgeCosts == null || start == null || destination == null ||
                 !_tileIndices.TryGetValue(start, out int startIndex) ||
                 !_tileIndices.TryGetValue(destination, out int destinationIndex))
                 return false;
 
-            IReadOnlyList<int> indices = RoutePathfinder.FindShortestPath(_edgeCosts, startIndex, destinationIndex);
+            List<int> blockedIndices = null;
+            if (blockedIntermediateTiles != null)
+            {
+                blockedIndices = new List<int>(blockedIntermediateTiles.Count);
+                foreach (WalkableTile blockedTile in blockedIntermediateTiles)
+                {
+                    if (blockedTile != null && _tileIndices.TryGetValue(blockedTile, out int blockedIndex))
+                        blockedIndices.Add(blockedIndex);
+                }
+            }
+
+            IReadOnlyList<int> indices = RoutePathfinder.FindShortestPath(
+                _edgeCosts,
+                startIndex,
+                destinationIndex,
+                blockedIndices);
             if (indices.Count == 0)
                 return false;
 
@@ -273,8 +297,19 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             EntrancePoint entrance,
             out IReadOnlyList<Vector2> route)
         {
+            return TryGetExitRoute(startPosition, startTile, entrance, null, out route);
+        }
+
+        public bool TryGetExitRoute(
+            Vector2 startPosition,
+            WalkableTile startTile,
+            EntrancePoint entrance,
+            IReadOnlyList<WalkableTile> blockedIntermediateTiles,
+            out IReadOnlyList<Vector2> route)
+        {
             route = Array.Empty<Vector2>();
-            if (!IsBuilt || entrance == null || !TryGetTilePath(startTile, entrance.ConnectedTile, out IReadOnlyList<WalkableTile> tiles))
+            if (!IsBuilt || entrance == null ||
+                !TryGetTilePath(startTile, entrance.ConnectedTile, blockedIntermediateTiles, out IReadOnlyList<WalkableTile> tiles))
                 return false;
 
             route = CreateRoute(startPosition, tiles, GetBoardPosition(entrance.RectTransform));
@@ -376,7 +411,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             {
                 foreach (EntrancePoint entrance in _entrances)
                 {
-                    if (TryGetTilePath(accessTile, entrance.ConnectedTile, out _))
+                    if (TryGetTilePath(accessTile, entrance.ConnectedTile, _targetRoom.AccessTiles, out _))
                         return true;
                 }
             }
