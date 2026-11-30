@@ -16,6 +16,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         private readonly List<EntrancePoint> _entrances = new List<EntrancePoint>();
         private readonly Dictionary<WalkableTile, int> _tileIndices = new Dictionary<WalkableTile, int>();
         private float[,] _edgeCosts;
+        private Rect _targetRoomInterior;
         private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
         private float _outboundRoutesMoveSpeed;
 
@@ -82,6 +83,12 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             }
 
             BuildEdgeCosts();
+            Rect roomBounds = GetBoardBounds(_targetRoom.RectTransform);
+            _targetRoomInterior = Rect.MinMaxRect(
+                roomBounds.xMin + _adjacencyTolerance,
+                roomBounds.yMin + _adjacencyTolerance,
+                roomBounds.xMax - _adjacencyTolerance,
+                roomBounds.yMax - _adjacencyTolerance);
 
             bool spawnCanReachRoom = false;
             foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
@@ -233,9 +240,13 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                     if (cost >= bestCost)
                         continue;
 
+                    List<Vector2> candidateRoute = CreateRoute(targetPosition, tiles, entrancePosition);
+                    if (CrossesTargetRoom(candidateRoute))
+                        continue;
+
                     bestCost = cost;
                     entrance = candidate;
-                    bestRoute = CreateRoute(targetPosition, tiles, entrancePosition);
+                    bestRoute = candidateRoute;
                 }
             }
 
@@ -312,7 +323,11 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 !TryGetTilePath(startTile, entrance.ConnectedTile, blockedIntermediateTiles, out IReadOnlyList<WalkableTile> tiles))
                 return false;
 
-            route = CreateRoute(startPosition, tiles, GetBoardPosition(entrance.RectTransform));
+            List<Vector2> exitRoute = CreateRoute(startPosition, tiles, GetBoardPosition(entrance.RectTransform));
+            if (CrossesTargetRoom(exitRoute))
+                return false;
+
+            route = exitRoute;
             return true;
         }
 
@@ -330,11 +345,25 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         public WalkableTile FindNearestTile(Vector2 boardPosition)
         {
             WalkableTile nearestTile = null;
+            WalkableTile nearestTileAcrossRoom = null;
             float nearestDistance = float.PositiveInfinity;
+            float nearestDistanceAcrossRoom = float.PositiveInfinity;
 
             foreach (WalkableTile tile in _tiles)
             {
-                float distance = (GetTilePosition(tile) - boardPosition).sqrMagnitude;
+                Vector2 tilePosition = GetTilePosition(tile);
+                float distance = (tilePosition - boardPosition).sqrMagnitude;
+                if (CrossesTargetRoom(boardPosition, tilePosition))
+                {
+                    if (distance < nearestDistanceAcrossRoom)
+                    {
+                        nearestDistanceAcrossRoom = distance;
+                        nearestTileAcrossRoom = tile;
+                    }
+
+                    continue;
+                }
+
                 if (distance >= nearestDistance)
                     continue;
 
@@ -342,7 +371,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 nearestTile = tile;
             }
 
-            return nearestTile;
+            return nearestTile != null ? nearestTile : nearestTileAcrossRoom;
         }
 
         public IReadOnlyList<Vector2> GetTilePathPositions(IReadOnlyList<WalkableTile> tiles)
@@ -381,6 +410,41 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                     _edgeCosts[second, first] = distance;
                 }
             }
+        }
+
+        private bool CrossesTargetRoom(IReadOnlyList<Vector2> route)
+        {
+            for (int index = 0; index + 1 < route.Count; index++)
+            {
+                if (CrossesTargetRoom(route[index], route[index + 1]))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private bool CrossesTargetRoom(Vector2 from, Vector2 to)
+        {
+            if (_targetRoomInterior.Contains(from))
+                return false;
+
+            Vector2 delta = to - from;
+            float enter = 0f;
+            float exit = 1f;
+            return ClipAxis(from.x, delta.x, _targetRoomInterior.xMin, _targetRoomInterior.xMax, ref enter, ref exit) &&
+                   ClipAxis(from.y, delta.y, _targetRoomInterior.yMin, _targetRoomInterior.yMax, ref enter, ref exit);
+        }
+
+        private static bool ClipAxis(float origin, float delta, float min, float max, ref float enter, ref float exit)
+        {
+            if (Mathf.Approximately(delta, 0f))
+                return origin > min && origin < max;
+
+            float first = (min - origin) / delta;
+            float second = (max - origin) / delta;
+            enter = Mathf.Max(enter, Mathf.Min(first, second));
+            exit = Mathf.Min(exit, Mathf.Max(first, second));
+            return enter < exit;
         }
 
         private Rect GetBoardBounds(RectTransform rectTransform)
