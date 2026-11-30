@@ -1,4 +1,6 @@
 using _Project.Code.App.Game.MainMenu;
+using _Project.Code.App.Game.GameLevel;
+using _Project.Code.App.Game.Spies;
 using MessagePipe;
 using VContainer;
 using VContainer.Unity;
@@ -11,6 +13,9 @@ namespace _Project.Code.App.Infra.Installers
         {
             MessagePipeOptions options = builder.RegisterMessagePipe();
             builder.RegisterMessageBroker<StartGameMessage>(options);
+            builder.RegisterMessageBroker<StartLevelMessage>(options);
+            builder.RegisterMessageBroker<LevelReadyMessage>(options);
+            builder.RegisterMessageBroker<SpyEscapedMessage>(options);
         }
     }
 }

@@ -1,5 +1,7 @@
 using _Project.Code.Data.Transition;
+using _Project.Code.App.Game.Spies;
 using DG.Tweening;
+using MessagePipe;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
@@ -10,11 +12,13 @@ namespace _Project.Code.App.Game.GameLevel
     {
         private Image _transitionImage;
         private TransitionConfig _transitionConfig;
+        private IPublisher<LevelReadyMessage> _levelReadyPublisher;
 
         [Inject]
-        public void Construct(TransitionConfig transitionConfig)
+        public void Construct(TransitionConfig transitionConfig, IPublisher<LevelReadyMessage> levelReadyPublisher)
         {
             _transitionConfig = transitionConfig;
+            _levelReadyPublisher = levelReadyPublisher;
         }
 
         private void Awake()
@@ -34,7 +38,11 @@ namespace _Project.Code.App.Game.GameLevel
                 .SetDelay(_transitionConfig.FadeOutDelay)
                 .SetEase(_transitionConfig.FadeOutEase)
                 .SetLink(gameObject)
-                .OnComplete(() => _transitionImage.enabled = false);
+                .OnComplete(() =>
+                {
+                    _transitionImage.enabled = false;
+                    _levelReadyPublisher.Publish(new LevelReadyMessage());
+                });
         }
     }
 }
