@@ -231,7 +231,7 @@ namespace _Project.Code.App.Game.Spies
 
             foreach (SpyAgent candidate in _spies)
             {
-                if (candidate == null || (candidate.Position - targetPosition).sqrMagnitude > 1f)
+                if (candidate == null || candidate.IsDead || (candidate.Position - targetPosition).sqrMagnitude > 1f)
                     continue;
 
                 if (earliestArrivedSpy == null || candidate.SpawnOrder < earliestArrivedSpy.SpawnOrder)

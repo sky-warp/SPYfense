@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace _Project.Code.App.Game.Spies
 {
@@ -10,12 +11,17 @@ namespace _Project.Code.App.Game.Spies
     public sealed class SpyAgent : MonoBehaviour
     {
         private RectTransform _rectTransform;
+        private Graphic[] _graphics;
         private float _moveSpeed;
+        private float _speedMultiplier = 1f;
         private bool _initialized;
 
         public Vector2 Position => RectTransform.anchoredPosition;
         public int SpawnOrder { get; private set; }
         public bool IsMoving { get; private set; }
+        public bool IsSpotted { get; private set; }
+        public bool IsRevealed { get; private set; } = true;
+        public bool IsDead { get; private set; }
 
         private RectTransform RectTransform
         {
@@ -37,6 +43,29 @@ namespace _Project.Code.App.Game.Spies
             _moveSpeed = moveSpeed;
             SpawnOrder = spawnOrder;
             _initialized = true;
+        }
+
+        public void SetSpotted(bool isSpotted, float speedMultiplier)
+        {
+            IsSpotted = isSpotted;
+            _speedMultiplier = isSpotted ? speedMultiplier : 1f;
+        }
+
+        public void Kill()
+        {
+            IsDead = true;
+            gameObject.SetActive(false);
+        }
+
+        public void Reveal(bool isRevealed)
+        {
+            if (_graphics != null && IsRevealed == isRevealed)
+                return;
+
+            _graphics ??= GetComponentsInChildren<Graphic>(true);
+            IsRevealed = isRevealed;
+            foreach (Graphic graphic in _graphics)
+                graphic.enabled = isRevealed;
         }
 
         public async UniTask MoveAlongAsync(IReadOnlyList<Vector2> waypoints, CancellationToken cancellationToken)
@@ -67,10 +96,12 @@ namespace _Project.Code.App.Game.Spies
                 while ((RectTransform.anchoredPosition - destination).sqrMagnitude > 0.01f)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
+                    if (IsDead)
+                        throw new OperationCanceledException("Spy was neutralized.");
                     RectTransform.anchoredPosition = Vector2.MoveTowards(
                         RectTransform.anchoredPosition,
                         destination,
-                        _moveSpeed * Time.deltaTime);
+                        _moveSpeed * _speedMultiplier * Time.deltaTime);
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 

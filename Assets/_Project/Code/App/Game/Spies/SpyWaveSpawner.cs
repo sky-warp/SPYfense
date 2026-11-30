@@ -18,6 +18,8 @@ namespace _Project.Code.App.Game.Spies
             _board = board;
         }
 
+        public event Action<SpyAgent> SpySpawned;
+
         public async UniTask SpawnWaveAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
         {
             SpyConfig spyConfig = _spawnConfig.SpyConfig;
@@ -51,6 +53,7 @@ namespace _Project.Code.App.Game.Spies
 
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
                 agent.Initialize(spyConfig.MoveSpeed, index);
+                SpySpawned?.Invoke(agent);
                 onSpySpawned?.Invoke(agent);
 
                 if (index + 1 < _spawnConfig.SpyCount && _spawnConfig.SpawnInterval > 0f)
