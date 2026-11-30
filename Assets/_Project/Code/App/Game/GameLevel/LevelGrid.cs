@@ -7,11 +7,14 @@ namespace _Project.Code.App.Game.GameLevel
     public sealed class LevelGrid
     {
         private const float MaxStepInCells = 0.45f;
+        private const float SightStepInCells = 0.25f;
 
         private static readonly Vector2Int[] Directions = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
 
         private readonly HashSet<Vector2Int> _floorCells = new();
         private readonly HashSet<Vector2Int> _roomCells = new();
+        private readonly Queue<Vector2Int> _frontier = new();
+        private readonly Dictionary<Vector2Int, Vector2Int> _cameFrom = new();
 
         public LevelGrid(float cellSize, IReadOnlyList<Vector2> floorCenters, Rect roomRect)
         {
@@ -58,9 +61,117 @@ namespace _Project.Code.App.Game.GameLevel
             return _floorCells.Contains(cell);
         }
 
+        public bool IsRoom(Vector2Int cell)
+        {
+            return _roomCells.Contains(cell);
+        }
+
         public bool IsWalkable(Vector2Int cell)
         {
             return _floorCells.Contains(cell) || _roomCells.Contains(cell);
+        }
+
+        public bool HasLineOfSight(Vector2 from, Vector2 to)
+        {
+            Vector2 offset = to - from;
+            float distance = offset.magnitude;
+            Vector2 direction = distance > Mathf.Epsilon ? offset / distance : Vector2.zero;
+            float step = CellSize * SightStepInCells;
+
+            for (float travelled = step; travelled < distance; travelled += step)
+            {
+                if (!IsWalkable(CellAt(from + direction * travelled)))
+                {
+                    return false;
+                }
+            }
+
+            return IsWalkable(CellAt(to));
+        }
+
+        public bool TryFindPath(Vector2Int start, Vector2Int goal, List<Vector2Int> path)
+        {
+            path.Clear();
+            if (!IsWalkable(start) || !IsWalkable(goal))
+            {
+                return false;
+            }
+
+            _frontier.Clear();
+            _cameFrom.Clear();
+            _frontier.Enqueue(start);
+            _cameFrom[start] = start;
+
+            while (_frontier.Count > 0 && !_cameFrom.ContainsKey(goal))
+            {
+                Vector2Int current = _frontier.Dequeue();
+                foreach (Vector2Int direction in Directions)
+                {
+                    Vector2Int next = current + direction;
+                    if (IsWalkable(next) && !_cameFrom.ContainsKey(next))
+                    {
+                        _cameFrom[next] = current;
+                        _frontier.Enqueue(next);
+                    }
+                }
+            }
+
+            if (!_cameFrom.ContainsKey(goal))
+            {
+                return false;
+            }
+
+            for (Vector2Int cell = goal; cell != start; cell = _cameFrom[cell])
+            {
+                path.Add(cell);
+            }
+
+            path.Add(start);
+            path.Reverse();
+            return true;
+        }
+
+        public float QueryCorridorFacing(Vector2Int cell, float facing, int turns)
+        {
+            int current = -1;
+            float smallestDelta = float.PositiveInfinity;
+            for (int index = 0; index < Directions.Length; index++)
+            {
+                float delta = Mathf.Abs(Mathf.DeltaAngle(facing, AngleOf(Directions[index])));
+                if (IsFloor(cell + Directions[index]) && delta < smallestDelta)
+                {
+                    smallestDelta = delta;
+                    current = index;
+                }
+            }
+
+            if (current < 0)
+            {
+                return facing;
+            }
+
+            int step = turns > 0 ? 1 : -1;
+            for (int turn = 0; turn < Mathf.Abs(turns); turn++)
+            {
+                do
+                {
+                    current = (current + step + Directions.Length) % Directions.Length;
+                }
+                while (!IsFloor(cell + Directions[current]));
+            }
+
+            return AngleOf(Directions[current]);
+        }
+
+        public Vector2Int QueryFloorRunEnd(Vector2Int cell, Vector2Int direction)
+        {
+            Vector2Int last = cell;
+            while (IsFloor(last + direction))
+            {
+                last += direction;
+            }
+
+            return last;
         }
 
         public bool TryFindWallEdge(Vector2 point, float maxDistance, out Vector2 position, out Vector2 inward)
@@ -175,6 +286,11 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return bounds;
+        }
+
+        private static float AngleOf(Vector2Int direction)
+        {
+            return Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         }
 
         private Vector2 ClosestPointOnEdge(Vector2Int cell, Vector2Int direction, Vector2 point)

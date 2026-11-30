@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class LevelView : MonoBehaviour
+    public sealed class LevelView : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private Canvas _rootCanvas;
         [SerializeField] private RectTransform _tileContainer;
@@ -18,6 +19,8 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly Vector3[] _corners = new Vector3[4];
         private readonly List<Graphic> _previewGraphics = new();
         private readonly List<Color> _previewColors = new();
+        private readonly List<Watcher> _watchers = new();
+        private readonly List<RectTransform> _watcherViews = new();
 
         private GameplayConfig _config;
         private PrepPhase _prepPhase;
@@ -102,11 +105,12 @@ namespace _Project.Code.App.Game.GameLevel
             _hasCandidate = true;
         }
 
-        public void Attach(RectTransform preview, ToolPlacement placement, float facingOffset)
+        public void Attach(RectTransform preview, Watcher watcher)
         {
             preview.SetParent(_placedTools, true);
-            preview.position = ToWorld(placement.Position);
-            preview.localRotation = Quaternion.Euler(0f, 0f, placement.Angle + facingOffset);
+            _watchers.Add(watcher);
+            _watcherViews.Add(preview);
+            SyncView(preview, watcher);
 
             for (int index = 0; index < _previewGraphics.Count; index++)
             {
@@ -120,10 +124,39 @@ namespace _Project.Code.App.Game.GameLevel
             ClearCandidate();
         }
 
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            GameObject clicked = eventData.pointerPressRaycast.gameObject;
+            if (clicked == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < _watcherViews.Count; index++)
+            {
+                if (clicked.transform.IsChildOf(_watcherViews[index]) && _prepPhase.TryTurn(_watchers[index]))
+                {
+                    SyncView(_watcherViews[index], _watchers[index]);
+                    return;
+                }
+            }
+        }
+
         public void Discard(RectTransform preview)
         {
             Destroy(preview.gameObject);
             ClearCandidate();
+        }
+
+        private void LateUpdate()
+        {
+            for (int index = 0; index < _watchers.Count; index++)
+            {
+                if (_watchers[index].Kind == ToolKind.Guard)
+                {
+                    SyncView(_watcherViews[index], _watchers[index]);
+                }
+            }
         }
 
         private void OnDrawGizmos()
@@ -133,19 +166,22 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
-            Gizmos.color = _config.CameraGizmoColor;
-            foreach (ToolPlacement placement in _prepPhase.Placed)
+            foreach (Watcher watcher in _prepPhase.Watchers)
             {
-                if (placement.Kind == ToolKind.Camera)
-                {
-                    DrawViewCone(placement);
-                }
+                DrawViewCone(watcher.Kind, watcher.Cone);
             }
 
-            if (_hasCandidate && _candidate.Kind == ToolKind.Camera)
+            if (_hasCandidate)
             {
-                DrawViewCone(_candidate);
+                DrawViewCone(_candidate.Kind, _prepPhase.CreateCone(_candidate.Kind, _candidate.Position, _candidate.Angle));
             }
+        }
+
+        private void SyncView(RectTransform view, Watcher watcher)
+        {
+            float facingOffset = _config.TryGetTool(watcher.Kind, out ToolSettings settings) ? settings.FacingOffset : 0f;
+            view.position = ToWorld(watcher.Position);
+            view.localRotation = Quaternion.Euler(0f, 0f, watcher.Facing + facingOffset);
         }
 
         private void TintPreview(bool isValid)
@@ -175,19 +211,19 @@ namespace _Project.Code.App.Game.GameLevel
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
 
-        private void DrawViewCone(ToolPlacement placement)
+        private void DrawViewCone(ToolKind kind, VisionCone cone)
         {
-            float range = _config.CameraRange * _config.CellSize;
-            float firstAngle = placement.Angle - _config.CameraFieldOfView * 0.5f;
-            int segments = _config.CameraGizmoSegments;
-            Vector3 origin = ToWorld(placement.Position);
-            Vector3 previous = ToWorld(placement.Position + Direction(firstAngle) * range);
+            Gizmos.color = _config.TryGetTool(kind, out ToolSettings settings) ? settings.GizmoColor : Color.white;
+            float firstAngle = cone.Facing - cone.FieldOfView * 0.5f;
+            int segments = _config.GizmoSegments;
+            Vector3 origin = ToWorld(cone.Origin);
+            Vector3 previous = ToWorld(cone.Origin + Direction(firstAngle) * cone.Range);
             Gizmos.DrawLine(origin, previous);
 
             for (int segment = 1; segment <= segments; segment++)
             {
-                float angle = firstAngle + _config.CameraFieldOfView * segment / segments;
-                Vector3 next = ToWorld(placement.Position + Direction(angle) * range);
+                float angle = firstAngle + cone.FieldOfView * segment / segments;
+                Vector3 next = ToWorld(cone.Origin + Direction(angle) * cone.Range);
                 Gizmos.DrawLine(previous, next);
                 previous = next;
             }

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Code.Data.Gameplay
 {
@@ -19,14 +20,23 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField] public string SlotLabelFormat { get; private set; } = "{0}\n\nx{1}";
         [field: SerializeField, Min(0f)] public float PlacePunchScale { get; private set; } = 0.15f;
         [field: SerializeField, Min(0f)] public float PlacePunchDuration { get; private set; } = 0.2f;
+        [field: SerializeField, Min(1)] public int GizmoSegments { get; private set; } = 16;
 
         [field: Header("Camera")]
-        [field: SerializeField, Range(1f, 360f)] public float CameraFieldOfView { get; private set; } = 100f;
-        [field: SerializeField, Min(0f)] public float CameraRange { get; private set; } = 2f;
         [field: SerializeField, Min(0f)] public float CameraSnapDistance { get; private set; } = 0.3f;
         [field: SerializeField] public float CameraWallInset { get; private set; }
-        [field: SerializeField] public Color CameraGizmoColor { get; private set; } = new(1f, 0.85f, 0.2f, 1f);
-        [field: SerializeField, Min(1)] public int CameraGizmoSegments { get; private set; } = 16;
+
+        [field: Header("Guard")]
+        [field: SerializeField] public float GuardDefaultFacing { get; private set; }
+        [field: SerializeField, Min(0f)] public float GuardSpeed { get; private set; } = 2f;
+        [field: SerializeField, Min(0f)] public float GuardTurnSpeed { get; private set; } = 360f;
+        [field: SerializeField, Min(0f)] public float GuardTouchDistance { get; private set; } = 0.6f;
+
+        [field: Header("Surveillance")]
+        [field: SerializeField, Min(1f)] public float SpottedSpeedMultiplier { get; private set; } = 1.5f;
+        [field: SerializeField] public RectTransform LastKnownPositionPrefab { get; private set; }
+        [field: SerializeField, Min(0f)] public float LastKnownPositionDuration { get; private set; } = 10f;
+        [field: SerializeField, Min(0f)] public float LastKnownPositionFadeDuration { get; private set; } = 1f;
 
         [field: Header("Avatar")]
         [field: SerializeField, Min(0f)] public float AvatarSpeed { get; private set; } = 3f;
@@ -34,6 +44,10 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Range(0.05f, 0.49f)] public float AvatarHalfSize { get; private set; } = 0.4f;
         [field: SerializeField] public float AvatarFacingOffset { get; private set; } = -90f;
         [field: SerializeField, Min(0f)] public float AvatarStopDistance { get; private set; } = 0.05f;
+
+        [field: Header("Cheats")]
+        [field: SerializeField] public bool CheatsEnabled { get; private set; } = true;
+        [field: SerializeField] public Key FogOfWarCheatKey { get; private set; } = Key.Backquote;
 
         public bool TryGetTool(ToolKind kind, out ToolSettings settings)
         {

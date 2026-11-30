@@ -1,7 +1,9 @@
+using System;
 using _Project.Code.Data.Gameplay;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
@@ -18,6 +20,8 @@ namespace _Project.Code.App.Game.GameLevel
         private ToolSettings _settings;
         private RectTransform _preview;
         private ToolPlacement _placement;
+        private Vector2 _lastScreenPoint;
+        private float _facing;
 
         [Inject]
         public void Construct(PrepPhase prepPhase, LevelView levelView, GameplayConfig config)
@@ -31,6 +35,23 @@ namespace _Project.Code.App.Game.GameLevel
         private void Start()
         {
             Refresh();
+        }
+
+        private void Update()
+        {
+            if (_preview == null || _kind != ToolKind.Guard)
+            {
+                return;
+            }
+
+            int rotationSteps = ReadRotationSteps();
+            if (rotationSteps == 0)
+            {
+                return;
+            }
+
+            _facing = _prepPhase.QueryTurnedFacing(_levelView.ScreenToLocal(_lastScreenPoint), _placement.Angle, rotationSteps);
+            Follow(_lastScreenPoint);
         }
 
         private void OnDisable()
@@ -51,6 +72,7 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
+            _facing = _config.GuardDefaultFacing;
             _preview = _levelView.SpawnPreview(_settings);
             Follow(eventData.position);
         }
@@ -73,9 +95,9 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             Follow(eventData.position);
-            if (_prepPhase.TryPlace(_placement))
+            if (_prepPhase.TryPlace(_placement, out Watcher watcher))
             {
-                _levelView.Attach(_preview, _placement, _settings.FacingOffset);
+                _levelView.Attach(_preview, watcher);
             }
             else
             {
@@ -88,8 +110,9 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Follow(Vector2 screenPoint)
         {
+            _lastScreenPoint = screenPoint;
             Vector2 point = _levelView.ScreenToLocal(screenPoint);
-            _placement = _prepPhase.QueryPlacement(_kind, point, _preview.rect.size, _levelView.QueryBounds());
+            _placement = _prepPhase.QueryPlacement(_kind, point, _preview.rect.size, _facing, _levelView.QueryBounds());
             _levelView.ShowCandidate(_preview, _placement, _settings.FacingOffset);
         }
 
@@ -99,6 +122,18 @@ namespace _Project.Code.App.Game.GameLevel
             string displayName = _settings != null ? _settings.DisplayName : _kind.ToString();
             _label.text = string.Format(_config.SlotLabelFormat, displayName, count);
             _canvasGroup.alpha = count > 0 ? 1f : _config.EmptySlotAlpha;
+        }
+
+        private static int ReadRotationSteps()
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null)
+            {
+                return 0;
+            }
+
+            int scrollSteps = Math.Sign(mouse.scroll.ReadValue().y);
+            return scrollSteps + (mouse.rightButton.wasPressedThisFrame ? 1 : 0);
         }
     }
 }
