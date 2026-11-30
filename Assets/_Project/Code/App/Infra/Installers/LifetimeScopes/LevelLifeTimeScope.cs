@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Pathfinding;
+using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.Spies;
 using UnityEngine;
 using VContainer;
@@ -16,7 +18,12 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private SpyConfig _spyConfig;
         [SerializeField] private SpySpawnConfig _spySpawnConfig;
         [SerializeField] private GameOverView _gameOverView;
-        
+        [SerializeField] private LevelConfig _levelConfig;
+        [SerializeField] private LevelView _levelView;
+        [SerializeField] private ToolSlotView[] _toolSlots;
+        [SerializeField] private PrepHudView _prepHudView;
+        [SerializeField] private CoreAvatarView _coreAvatarView;
+
         protected override void Configure(IContainerBuilder builder)
         {
             builder
@@ -33,6 +40,39 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped);
             builder.RegisterEntryPoint<GameOverController>(Lifetime.Scoped);
+
+            BindPrepPhase(builder);
+        }
+
+        private void BindPrepPhase(IContainerBuilder builder)
+        {
+            builder
+                .RegisterComponent(_levelView);
+
+            builder
+                .Register<LevelGrid>(CreateLevelGrid, Lifetime.Scoped);
+
+            builder
+                .Register<PrepPhase>(Lifetime.Scoped)
+                .WithParameter<IReadOnlyList<ToolStock>>(_levelConfig.Stock);
+
+            builder.RegisterComponent(_prepHudView);
+            builder.RegisterComponent(_coreAvatarView);
+            builder.RegisterBuildCallback(InjectToolSlots);
+        }
+
+        private void InjectToolSlots(IObjectResolver resolver)
+        {
+            foreach (ToolSlotView toolSlot in _toolSlots)
+            {
+                resolver.Inject(toolSlot);
+            }
+        }
+
+        private LevelGrid CreateLevelGrid(IObjectResolver resolver)
+        {
+            GameplayConfig gameplayConfig = resolver.Resolve<GameplayConfig>();
+            return new LevelGrid(gameplayConfig.CellSize, _levelView.QueryTileCenters(), _levelView.QueryRoomRect());
         }
     }
 }
