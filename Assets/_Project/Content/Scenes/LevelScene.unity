@@ -119,6 +119,109 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &779655940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779655941}
+  - component: {fileID: 779655945}
+  - component: {fileID: 779655944}
+  - component: {fileID: 779655943}
+  - component: {fileID: 779655942}
+  m_Layer: 0
+  m_Name: GameOverPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &779655941
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779655940}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 846323609}
+  m_Father: {fileID: 941513363}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &779655942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779655940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 358219bc2c6584ba1a326ed63eff034c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.GameOverView
+  _canvasGroup: {fileID: 779655943}
+--- !u!225 &779655943
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779655940}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &779655944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779655940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.78}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &779655945
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779655940}
+  m_CullTransparentMesh: 1
 --- !u!1 &803500418
 GameObject:
   m_ObjectHideFlags: 0
@@ -151,10 +254,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 9149864177014421526}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &803500420
 MonoBehaviour:
@@ -176,9 +279,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Guard
-
-'
+  m_text: GUARD
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -257,6 +358,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 803500418}
+  m_CullTransparentMesh: 1
+--- !u!1 &846323608
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 846323609}
+  - component: {fileID: 846323611}
+  - component: {fileID: 846323610}
+  m_Layer: 0
+  m_Name: GameOverLabel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &846323609
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846323608}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 779655941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 800, y: 160}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &846323610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846323608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: GAME OVER
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 72
+  m_fontSizeBase: 72
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &846323611
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846323608}
   m_CullTransparentMesh: 1
 --- !u!1 &866790752
 GameObject:
@@ -337,6 +575,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &881697913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 881697914}
+  m_Layer: 0
+  m_Name: EntranceContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &881697914
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881697913}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4928008859134318597}
+  - {fileID: 1454533563}
+  m_Father: {fileID: 1667989005892473594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &941513359
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,6 +713,7 @@ RectTransform:
   - {fileID: 4968019505817440717}
   - {fileID: 1954112429}
   - {fileID: 1353453233}
+  - {fileID: 779655941}
   m_Father: {fileID: 4805155176467241639}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -594,9 +870,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Camera
-
-'
+  m_text: CAMERA
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -688,6 +962,7 @@ GameObject:
   - component: {fileID: 1353453236}
   - component: {fileID: 1353453235}
   - component: {fileID: 1353453234}
+  - component: {fileID: 1353453237}
   m_Layer: 5
   m_Name: StartLevelButton
   m_TagString: Untagged
@@ -797,6 +1072,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1353453232}
   m_CullTransparentMesh: 1
+--- !u!114 &1353453237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353453232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 501cfe8888eff4d31870b164c38b8c99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.GameLevel.LevelStartButtonView
+  _button: {fileID: 1353453234}
 --- !u!1 &1406777004
 GameObject:
   m_ObjectHideFlags: 0
@@ -831,6 +1119,11 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   _transitionImage: {fileID: 1954112432}
+  _levelStartButtonView: {fileID: 1353453237}
+  _levelBoard: {fileID: 2565981033429095260}
+  _spyConfig: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
+  _spySpawnConfig: {fileID: 11400000, guid: 2de9a3e75403441fa9da77d7c621aee6, type: 2}
+  _gameOverView: {fileID: 779655942}
 --- !u!4 &1406777006
 Transform:
   m_ObjectHideFlags: 0
@@ -846,6 +1139,112 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1454533562
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 881697914}
+    m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 8177832540066703136}
+    - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Name
+      value: EntrancePrefab (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 342.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 523.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+--- !u!224 &1454533563 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+  m_PrefabInstance: {fileID: 1454533562}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1604334104
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,7 +1302,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: START
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1001,7 +1400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1954112429
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1101,6 +1500,7 @@ GameObject:
   - component: {fileID: 727663612822466762}
   - component: {fileID: 7720455043558928893}
   - component: {fileID: 2249099024946800981}
+  - component: {fileID: 7720455043558928894}
   m_Layer: 0
   m_Name: CorridorTile (58)
   m_TagString: Untagged
@@ -1218,6 +1618,7 @@ GameObject:
   - component: {fileID: 3130809264579036924}
   - component: {fileID: 6596255898566412534}
   - component: {fileID: 7472263189626951511}
+  - component: {fileID: 7472263189626951512}
   m_Layer: 0
   m_Name: CorridorTile (2)
   m_TagString: Untagged
@@ -1331,6 +1732,7 @@ GameObject:
   - component: {fileID: 4483273024903439197}
   - component: {fileID: 2503483679989067827}
   - component: {fileID: 6732070650278414417}
+  - component: {fileID: 6732070650278414418}
   m_Layer: 0
   m_Name: CorridorTile (45)
   m_TagString: Untagged
@@ -1398,6 +1800,7 @@ GameObject:
   - component: {fileID: 5386799278502352121}
   - component: {fileID: 1761836652578658721}
   - component: {fileID: 6527609983920297337}
+  - component: {fileID: 6527609983920297338}
   m_Layer: 0
   m_Name: CorridorTile (27)
   m_TagString: Untagged
@@ -1416,6 +1819,7 @@ GameObject:
   - component: {fileID: 6751412080020376598}
   - component: {fileID: 1427481993778749921}
   - component: {fileID: 8255747884100931697}
+  - component: {fileID: 8255747884100931698}
   m_Layer: 0
   m_Name: CorridorTile (61)
   m_TagString: Untagged
@@ -1434,6 +1838,7 @@ GameObject:
   - component: {fileID: 2390897911641161761}
   - component: {fileID: 3135061567565257037}
   - component: {fileID: 3495702742740305242}
+  - component: {fileID: 3495702742740305243}
   m_Layer: 0
   m_Name: CorridorTile (5)
   m_TagString: Untagged
@@ -1558,6 +1963,7 @@ GameObject:
   - component: {fileID: 345683830806297360}
   - component: {fileID: 3588613669097165506}
   - component: {fileID: 5282521548117968098}
+  - component: {fileID: 5282521548117968099}
   m_Layer: 0
   m_Name: CorridorTile (62)
   m_TagString: Untagged
@@ -1625,6 +2031,7 @@ GameObject:
   - component: {fileID: 1131564756677412532}
   - component: {fileID: 7259376666219675633}
   - component: {fileID: 6736690107765435828}
+  - component: {fileID: 7259376666219675634}
   m_Layer: 0
   m_Name: CorridorTile (25)
   m_TagString: Untagged
@@ -1643,6 +2050,7 @@ GameObject:
   - component: {fileID: 8357742371969363461}
   - component: {fileID: 7996797840650113283}
   - component: {fileID: 3826067145751319696}
+  - component: {fileID: 8357742371969363462}
   m_Layer: 0
   m_Name: CorridorTile (20)
   m_TagString: Untagged
@@ -1718,6 +2126,7 @@ GameObject:
   - component: {fileID: 7280794914336449728}
   - component: {fileID: 173796015604665950}
   - component: {fileID: 6325530083704619961}
+  - component: {fileID: 7280794914336449729}
   m_Layer: 0
   m_Name: CorridorTile (35)
   m_TagString: Untagged
@@ -1739,6 +2148,7 @@ RectTransform:
   m_Children:
   - {fileID: 1025354137384799652}
   - {fileID: 5307873961249708678}
+  - {fileID: 881697914}
   m_Father: {fileID: 941513363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1825,6 +2235,7 @@ GameObject:
   - component: {fileID: 8006970018195486332}
   - component: {fileID: 4301304400380670250}
   - component: {fileID: 4641277445357210405}
+  - component: {fileID: 8006970018195486333}
   m_Layer: 0
   m_Name: CorridorTile (44)
   m_TagString: Untagged
@@ -1862,6 +2273,7 @@ GameObject:
   - component: {fileID: 3985298824232347051}
   - component: {fileID: 3184476426207012869}
   - component: {fileID: 760929671147115450}
+  - component: {fileID: 3985298824232347052}
   m_Layer: 0
   m_Name: CorridorTile (59)
   m_TagString: Untagged
@@ -2035,6 +2447,7 @@ GameObject:
   - component: {fileID: 4136223957943944830}
   - component: {fileID: 6542380882559378141}
   - component: {fileID: 3317882549952147564}
+  - component: {fileID: 6542380882559378142}
   m_Layer: 0
   m_Name: CorridorTile (38)
   m_TagString: Untagged
@@ -2083,6 +2496,7 @@ GameObject:
   - component: {fileID: 1072622654934113680}
   - component: {fileID: 5014069273656875181}
   - component: {fileID: 2276567040732845098}
+  - component: {fileID: 5014069273656875182}
   m_Layer: 0
   m_Name: CorridorTile (14)
   m_TagString: Untagged
@@ -2139,6 +2553,7 @@ GameObject:
   - component: {fileID: 1221078328037530998}
   - component: {fileID: 2717145995350413636}
   - component: {fileID: 3873967393355463502}
+  - component: {fileID: 3873967393355463503}
   m_Layer: 0
   m_Name: CorridorTile (64)
   m_TagString: Untagged
@@ -2157,6 +2572,7 @@ GameObject:
   - component: {fileID: 1089540687486044402}
   - component: {fileID: 4301914053889748285}
   - component: {fileID: 3353258596680153514}
+  - component: {fileID: 4301914053889748286}
   m_Layer: 0
   m_Name: CorridorTile (4)
   m_TagString: Untagged
@@ -2243,6 +2659,7 @@ GameObject:
   - component: {fileID: 5476294147911358181}
   - component: {fileID: 2971218006641705049}
   - component: {fileID: 1250910938317065362}
+  - component: {fileID: 5476294147911358182}
   m_Layer: 0
   m_Name: CorridorTile (23)
   m_TagString: Untagged
@@ -2280,6 +2697,7 @@ GameObject:
   - component: {fileID: 1907815725553939278}
   - component: {fileID: 5008731619540414818}
   - component: {fileID: 4835123312589647003}
+  - component: {fileID: 5008731619540414819}
   m_Layer: 0
   m_Name: CorridorTile (13)
   m_TagString: Untagged
@@ -2320,6 +2738,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1667989005892473594}
+  - component: {fileID: 2565981033429095260}
   m_Layer: 0
   m_Name: EnvironmentContainer
   m_TagString: Untagged
@@ -2327,6 +2746,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &2565981033429095260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2565981033429095259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a3fbd6413a2943c69d80decbaa68a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.LevelBoard
+  _boardRoot: {fileID: 1667989005892473594}
+  _tileContainer: {fileID: 5307873961249708678}
+  _targetRoom: {fileID: 5772212653796628541}
+  _adjacencyTolerance: 1
 --- !u!222 &2573651423624399409
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2812,6 +3247,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3495702742740305243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925529611007818712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &3547874289797554203
 GameObject:
   m_ObjectHideFlags: 0
@@ -2823,6 +3270,7 @@ GameObject:
   - component: {fileID: 3426447686554370787}
   - component: {fileID: 5830472268461259681}
   - component: {fileID: 2270780488853504423}
+  - component: {fileID: 5830472268461259682}
   m_Layer: 0
   m_Name: CorridorTile (1)
   m_TagString: Untagged
@@ -3012,6 +3460,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3873967393355463503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255184499858354428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &3887856893964086525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3088,6 +3548,18 @@ RectTransform:
   m_AnchoredPosition: {x: -100, y: 452}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3985298824232347052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901481559161545971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &4046247056556102561
 GameObject:
   m_ObjectHideFlags: 0
@@ -3099,6 +3571,7 @@ GameObject:
   - component: {fileID: 8177832540066703135}
   - component: {fileID: 3820301149123213697}
   - component: {fileID: 5850795422571313642}
+  - component: {fileID: 8177832540066703136}
   m_Layer: 0
   m_Name: CorridorTile (46)
   m_TagString: Untagged
@@ -3162,6 +3635,7 @@ GameObject:
   - component: {fileID: 5977209945641015132}
   - component: {fileID: 3568591202456036259}
   - component: {fileID: 1831469099756193163}
+  - component: {fileID: 5977209945641015133}
   m_Layer: 0
   m_Name: CorridorTile (3)
   m_TagString: Untagged
@@ -3199,6 +3673,7 @@ GameObject:
   - component: {fileID: 5451678698942326875}
   - component: {fileID: 6336137844611545729}
   - component: {fileID: 7057821563574708664}
+  - component: {fileID: 7057821563574708665}
   m_Layer: 0
   m_Name: CorridorTile (63)
   m_TagString: Untagged
@@ -3222,6 +3697,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2255260623320235547}
   m_CullTransparentMesh: 1
+--- !u!114 &4301914053889748286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255260623320235547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &4454508310854514282
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3257,6 +3744,7 @@ GameObject:
   - component: {fileID: 2894038945060541342}
   - component: {fileID: 2909394418519781994}
   - component: {fileID: 3822108277936550170}
+  - component: {fileID: 4476969564141891845}
   m_Layer: 0
   m_Name: CorridorTile (34)
   m_TagString: Untagged
@@ -3264,6 +3752,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &4476969564141891845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4476969564141891844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &4483273024903439197
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3294,6 +3794,7 @@ GameObject:
   - component: {fileID: 6708332266288943380}
   - component: {fileID: 3904551475813610746}
   - component: {fileID: 1977109810259306642}
+  - component: {fileID: 6708332266288943381}
   m_Layer: 0
   m_Name: CorridorTile
   m_TagString: Untagged
@@ -3320,6 +3821,7 @@ GameObject:
   - component: {fileID: 8961525548769969551}
   - component: {fileID: 3819639522107926735}
   - component: {fileID: 3407929660573113695}
+  - component: {fileID: 8961525548769969552}
   m_Layer: 0
   m_Name: CorridorTile (26)
   m_TagString: Untagged
@@ -3376,6 +3878,7 @@ GameObject:
   - component: {fileID: 3249143967328765795}
   - component: {fileID: 4666301346426884299}
   - component: {fileID: 2640345508575383956}
+  - component: {fileID: 4759949814535144149}
   m_Layer: 0
   m_Name: CorridorTile (22)
   m_TagString: Untagged
@@ -3383,6 +3886,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &4759949814535144149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4759949814535144148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &4798971101953626965
 GameObject:
   m_ObjectHideFlags: 0
@@ -3394,6 +3909,7 @@ GameObject:
   - component: {fileID: 2483610419549546}
   - component: {fileID: 6888375611764138430}
   - component: {fileID: 7484079223232024782}
+  - component: {fileID: 7484079223232024783}
   m_Layer: 0
   m_Name: CorridorTile (21)
   m_TagString: Untagged
@@ -3447,6 +3963,116 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1001 &4928008859134318596
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 881697914}
+    m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 7214359506143278616}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Name
+      value: EntrancePrefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 935
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -95.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+--- !u!224 &4928008859134318597 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6869350511905954803, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+  m_PrefabInstance: {fileID: 4928008859134318596}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &4968019505817440717
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3476,6 +4102,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2418080871103815639}
   m_CullTransparentMesh: 1
+--- !u!114 &5008731619540414819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2418080871103815639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &5014069273656875181
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3484,6 +4122,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2222161978613304622}
   m_CullTransparentMesh: 1
+--- !u!114 &5014069273656875182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2222161978613304622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &5067460356917780816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3525,6 +4175,7 @@ GameObject:
   - component: {fileID: 6745563230752425970}
   - component: {fileID: 9119832961642479006}
   - component: {fileID: 571882026945697096}
+  - component: {fileID: 9119832961642479007}
   m_Layer: 0
   m_Name: CorridorTile (42)
   m_TagString: Untagged
@@ -3551,6 +4202,7 @@ GameObject:
   - component: {fileID: 597686043975359313}
   - component: {fileID: 7927291035342342133}
   - component: {fileID: 2939859603982685020}
+  - component: {fileID: 7927291035342342134}
   m_Layer: 0
   m_Name: CorridorTile (15)
   m_TagString: Untagged
@@ -3607,6 +4259,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5282521548117968099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186468028228256088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &5307873961249708678
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3729,6 +4393,7 @@ GameObject:
   - component: {fileID: 7797763991843093575}
   - component: {fileID: 3284368404013046434}
   - component: {fileID: 2211846752447148494}
+  - component: {fileID: 7797763991843093576}
   m_Layer: 0
   m_Name: CorridorTile (17)
   m_TagString: Untagged
@@ -3755,6 +4420,18 @@ RectTransform:
   m_AnchoredPosition: {x: 342, y: -192}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5476294147911358182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2382716992584948838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &5503135178477427094
 GameObject:
   m_ObjectHideFlags: 0
@@ -3766,6 +4443,7 @@ GameObject:
   - component: {fileID: 9079247429981399267}
   - component: {fileID: 8983739683070574194}
   - component: {fileID: 2155224454790955819}
+  - component: {fileID: 9079247429981399268}
   m_Layer: 0
   m_Name: CorridorTile (18)
   m_TagString: Untagged
@@ -3784,6 +4462,7 @@ GameObject:
   - component: {fileID: 7120140829168257780}
   - component: {fileID: 2283716054411508303}
   - component: {fileID: 640290613882443221}
+  - component: {fileID: 7120140829168257781}
   m_Layer: 0
   m_Name: CorridorTile (37)
   m_TagString: Untagged
@@ -3802,6 +4481,7 @@ GameObject:
   - component: {fileID: 6532145922421307673}
   - component: {fileID: 8822310532664405420}
   - component: {fileID: 8251187329124087212}
+  - component: {fileID: 8822310532664405421}
   m_Layer: 0
   m_Name: CorridorTile (9)
   m_TagString: Untagged
@@ -3820,6 +4500,7 @@ GameObject:
   - component: {fileID: 1025354137384799652}
   - component: {fileID: 312927854300753483}
   - component: {fileID: 2915564850730113587}
+  - component: {fileID: 5772212653796628541}
   m_Layer: 0
   m_Name: TargetRoom
   m_TagString: Untagged
@@ -3827,6 +4508,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5772212653796628541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5772212653796628540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05149ab3ebe704029bd1d04eeb42aea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.RoomTarget
+  _accessTiles:
+  - {fileID: 7269488313741650581}
+  - {fileID: 6708332266288943381}
 --- !u!222 &5789549292170338296
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3843,6 +4539,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3547874289797554203}
   m_CullTransparentMesh: 1
+--- !u!114 &5830472268461259682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3547874289797554203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &5850795422571313642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3884,6 +4592,7 @@ GameObject:
   - component: {fileID: 4100736199456109047}
   - component: {fileID: 5941951919336854470}
   - component: {fileID: 5067460356917780816}
+  - component: {fileID: 5941951919336854471}
   m_Layer: 0
   m_Name: CorridorTile (24)
   m_TagString: Untagged
@@ -3937,6 +4646,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5868713216052063632}
   m_CullTransparentMesh: 1
+--- !u!114 &5941951919336854471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5868713216052063632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &5977209945641015132
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3956,6 +4677,18 @@ RectTransform:
   m_AnchoredPosition: {x: -658, y: 8}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5977209945641015133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4108652593555717329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &5994639724697846381
 GameObject:
   m_ObjectHideFlags: 0
@@ -4053,6 +4786,7 @@ GameObject:
   - component: {fileID: 1480024760409961906}
   - component: {fileID: 5333122136230198411}
   - component: {fileID: 2769870210025127714}
+  - component: {fileID: 6149785098458623298}
   m_Layer: 0
   m_Name: CorridorTile (36)
   m_TagString: Untagged
@@ -4060,6 +4794,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6149785098458623298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149785098458623297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &6172921898068767191
 GameObject:
   m_ObjectHideFlags: 0
@@ -4071,6 +4817,7 @@ GameObject:
   - component: {fileID: 5885026016959640130}
   - component: {fileID: 4049911983179766361}
   - component: {fileID: 968989419563421132}
+  - component: {fileID: 6172921898068767192}
   m_Layer: 0
   m_Name: CorridorTile (19)
   m_TagString: Untagged
@@ -4078,6 +4825,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6172921898068767192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6172921898068767191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &6243897259101460128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4225,6 +4984,7 @@ GameObject:
   - component: {fileID: 1894739249679414631}
   - component: {fileID: 6427732013209403704}
   - component: {fileID: 6115446887635393222}
+  - component: {fileID: 6483084659649270135}
   m_Layer: 0
   m_Name: CorridorTile (43)
   m_TagString: Untagged
@@ -4232,6 +4992,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6483084659649270135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6483084659649270134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &6515305366071528372
 GameObject:
   m_ObjectHideFlags: 0
@@ -4243,6 +5015,7 @@ GameObject:
   - component: {fileID: 6873046617905393615}
   - component: {fileID: 2425722641846558002}
   - component: {fileID: 2145510650286707405}
+  - component: {fileID: 6873046617905393616}
   m_Layer: 0
   m_Name: CorridorTile (28)
   m_TagString: Untagged
@@ -4280,6 +5053,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6527609983920297338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 854808129366348974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &6532145922421307673
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4307,6 +5092,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2192259218597469976}
   m_CullTransparentMesh: 1
+--- !u!114 &6542380882559378142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2192259218597469976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &6596255898566412534
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4326,6 +5123,7 @@ GameObject:
   - component: {fileID: 3975780008171634290}
   - component: {fileID: 5789549292170338296}
   - component: {fileID: 3731324903623724515}
+  - component: {fileID: 6598494752653076106}
   m_Layer: 0
   m_Name: CorridorTile (11)
   m_TagString: Untagged
@@ -4333,6 +5131,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6598494752653076106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598494752653076105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &6708332266288943380
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4352,6 +5162,18 @@ RectTransform:
   m_AnchoredPosition: {x: -758, y: 208}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6708332266288943381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4486875838981426081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &6732070650278414417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4382,6 +5204,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6732070650278414418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715525071118377020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &6736690107765435828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4469,6 +5303,18 @@ RectTransform:
   m_AnchoredPosition: {x: 342, y: 300}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6873046617905393616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515305366071528372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &6888375611764138430
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4543,6 +5389,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7057821563574708665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4169118617586147404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &7120140829168257780
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4562,6 +5420,18 @@ RectTransform:
   m_AnchoredPosition: {x: 742, y: -92}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7120140829168257781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5725843154167475710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &7164155663746932368
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4600,6 +5470,7 @@ GameObject:
   - component: {fileID: 7175901778559158167}
   - component: {fileID: 4454508310854514282}
   - component: {fileID: 3067036631012802070}
+  - component: {fileID: 7214359506143278616}
   m_Layer: 0
   m_Name: CorridorTile (39)
   m_TagString: Untagged
@@ -4607,6 +5478,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7214359506143278616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7214359506143278615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &7224457950338154296
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4636,6 +5519,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1356703494728206025}
   m_CullTransparentMesh: 1
+--- !u!114 &7259376666219675634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1356703494728206025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &7269488313741650580
 GameObject:
   m_ObjectHideFlags: 0
@@ -4647,6 +5542,7 @@ GameObject:
   - component: {fileID: 6146453403612181429}
   - component: {fileID: 1925331642783301144}
   - component: {fileID: 6345497412701049621}
+  - component: {fileID: 7269488313741650581}
   m_Layer: 0
   m_Name: CorridorTile (40)
   m_TagString: Untagged
@@ -4654,6 +5550,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7269488313741650581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7269488313741650580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &7280794914336449728
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4673,6 +5581,18 @@ RectTransform:
   m_AnchoredPosition: {x: 542, y: -92}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7280794914336449729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1544001675043545038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &7356944098718040072
 GameObject:
   m_ObjectHideFlags: 0
@@ -4684,6 +5604,7 @@ GameObject:
   - component: {fileID: 6089477704870844726}
   - component: {fileID: 8036677428695013839}
   - component: {fileID: 139644754978225015}
+  - component: {fileID: 8036677428695013840}
   m_Layer: 0
   m_Name: CorridorTile (16)
   m_TagString: Untagged
@@ -4739,6 +5660,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7472263189626951512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370952034224800738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &7484079223232024782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4769,6 +5702,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7484079223232024783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4798971101953626965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &7616140529463965019
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4796,6 +5741,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 58210354410216684}
   m_CullTransparentMesh: 1
+--- !u!114 &7720455043558928894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58210354410216684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &7797763991843093575
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4815,6 +5772,18 @@ RectTransform:
   m_AnchoredPosition: {x: 42, y: -392}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7797763991843093576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5452930485113661573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &7804100982781944823
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4831,6 +5800,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5190363643388096794}
   m_CullTransparentMesh: 1
+--- !u!114 &7927291035342342134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5190363643388096794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &7996797840650113283
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4858,6 +5839,18 @@ RectTransform:
   m_AnchoredPosition: {x: -200, y: 352}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8006970018195486333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854511198519537198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &8036677428695013839
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4866,6 +5859,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7356944098718040072}
   m_CullTransparentMesh: 1
+--- !u!114 &8036677428695013840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7356944098718040072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8042458360139198642
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4896,6 +5901,7 @@ GameObject:
   - component: {fileID: 8042458360139198642}
   - component: {fileID: 7804100982781944823}
   - component: {fileID: 3867937364877640081}
+  - component: {fileID: 8123192530190859072}
   m_Layer: 0
   m_Name: CorridorTile (60)
   m_TagString: Untagged
@@ -4903,6 +5909,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8123192530190859072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8123192530190859071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8177832540066703135
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4922,6 +5940,18 @@ RectTransform:
   m_AnchoredPosition: {x: 342, y: 500}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8177832540066703136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4046247056556102561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!114 &8210438944964934948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5012,6 +6042,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8255747884100931698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900615846849585928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &8260160089151947586
 GameObject:
   m_ObjectHideFlags: 0
@@ -5023,6 +6065,7 @@ GameObject:
   - component: {fileID: 6889968727840030285}
   - component: {fileID: 2222550560118924419}
   - component: {fileID: 1374987928262515513}
+  - component: {fileID: 8260160089151947587}
   m_Layer: 0
   m_Name: CorridorTile (6)
   m_TagString: Untagged
@@ -5030,6 +6073,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8260160089151947587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260160089151947586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8357742371969363461
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5049,6 +6104,18 @@ RectTransform:
   m_AnchoredPosition: {x: 342, y: -392}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8357742371969363462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357929128961817013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1 &8583245879142559884
 GameObject:
   m_ObjectHideFlags: 0
@@ -5078,6 +6145,7 @@ GameObject:
   - component: {fileID: 8676852919664174090}
   - component: {fileID: 259066122160123166}
   - component: {fileID: 1810908496405608712}
+  - component: {fileID: 8676852919664174091}
   m_Layer: 0
   m_Name: CorridorTile (10)
   m_TagString: Untagged
@@ -5096,6 +6164,7 @@ GameObject:
   - component: {fileID: 3339318516999954407}
   - component: {fileID: 7164155663746932368}
   - component: {fileID: 3887856893964086525}
+  - component: {fileID: 8596884037001385865}
   m_Layer: 0
   m_Name: CorridorTile (41)
   m_TagString: Untagged
@@ -5103,6 +6172,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8596884037001385865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8596884037001385864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8676852919664174090
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5122,6 +6203,18 @@ RectTransform:
   m_AnchoredPosition: {x: -458, y: -292}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8676852919664174091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8593570130711875509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8753905607643415147
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5137,10 +6230,10 @@ RectTransform:
   - {fileID: 1163372790}
   m_Father: {fileID: 7224457950338154296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 140}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 113.75, y: -100}
+  m_SizeDelta: {x: 167.5, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8822310532664405420
 CanvasRenderer:
@@ -5150,6 +6243,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5732537017890833337}
   m_CullTransparentMesh: 1
+--- !u!114 &8822310532664405421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5732537017890833337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8961525548769969551
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5169,6 +6274,18 @@ RectTransform:
   m_AnchoredPosition: {x: 342, y: 100}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8961525548769969552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4565724169047677728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &8983739683070574194
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5196,6 +6313,18 @@ RectTransform:
   m_AnchoredPosition: {x: 142, y: -392}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9079247429981399268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5503135178477427094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!222 &9119832961642479006
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5204,6 +6333,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5117221948553212050}
   m_CullTransparentMesh: 1
+--- !u!114 &9119832961642479007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5117221948553212050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &9149864177014421526
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5219,10 +6360,10 @@ RectTransform:
   - {fileID: 803500419}
   m_Father: {fileID: 7224457950338154296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 140}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 361.25, y: -100}
+  m_SizeDelta: {x: 167.5, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
