@@ -19,7 +19,7 @@ namespace _Project.Code.App.Game.Spies
                 _canvasGroup = GetComponent<CanvasGroup>();
 
             _canvasGroup.alpha = 1f;
-            _canvasGroup.interactable = false;
+            _canvasGroup.interactable = true;
             _canvasGroup.blocksRaycasts = true;
         }
 
