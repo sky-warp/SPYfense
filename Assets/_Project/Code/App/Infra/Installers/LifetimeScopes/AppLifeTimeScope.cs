@@ -1,5 +1,6 @@
 using _Project.Code.App.Infra.SceneManagment;
 using _Project.Code.App.Infra.Startup;
+using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.SceneNames;
 using _Project.Code.Data.Transition;
 using UnityEngine;
@@ -12,7 +13,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
     {
         [SerializeField] private SceneNamesConfig _sceneNames;
         [SerializeField] private TransitionConfig _transitionConfig;
-        
+        [SerializeField] private GameplayConfig _gameplayConfig;
+
         protected override void Awake()
         {
             DontDestroyOnLoad(this);
@@ -29,6 +31,9 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder
                 .RegisterInstance(_transitionConfig);
+
+            builder
+                .RegisterInstance(_gameplayConfig);
 
             SceneManagementBind(builder);
             

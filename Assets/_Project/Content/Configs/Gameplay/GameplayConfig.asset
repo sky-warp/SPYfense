@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52696f3395924b5c88dc4c24f991140, type: 3}
+  m_Name: GameplayConfig
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.Gameplay.GameplayConfig
+  <CellSize>k__BackingField: 100
+  <Tools>k__BackingField:
+  - <Kind>k__BackingField: 0
+    <DisplayName>k__BackingField: Camera
+    <Prefab>k__BackingField: {fileID: 7288129195956079719, guid: c6b5207ced2f447c9860faf2ade78343, type: 3}
+    <FacingOffset>k__BackingField: 90
+  - <Kind>k__BackingField: 1
+    <DisplayName>k__BackingField: Guard
+    <Prefab>k__BackingField: {fileID: 6801895908615237431, guid: 0a78d496943c34ac692f1651b0fbd09f, type: 3}
+    <FacingOffset>k__BackingField: 0
+  <ValidColor>k__BackingField: {r: 0, g: 1, b: 0, a: 1}
+  <InvalidColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+  <TintStrength>k__BackingField: 0.35
+  <PreviewAlpha>k__BackingField: 0.75
+  <EmptySlotAlpha>k__BackingField: 0.4
+  <SlotLabelFormat>k__BackingField: '{0}
+
+
+    x{1}'
+  <PlacePunchScale>k__BackingField: 0.15
+  <PlacePunchDuration>k__BackingField: 0.2
+  <CameraFieldOfView>k__BackingField: 100
+  <CameraRange>k__BackingField: 2
+  <CameraSnapDistance>k__BackingField: 0.3
+  <CameraWallInset>k__BackingField: 0
+  <CameraGizmoColor>k__BackingField: {r: 1, g: 0.85, b: 0.2, a: 1}
+  <CameraGizmoSegments>k__BackingField: 16
+  <AvatarSpeed>k__BackingField: 3
+  <AvatarTurnSpeed>k__BackingField: 720
+  <AvatarHalfSize>k__BackingField: 0.4
+  <AvatarFacingOffset>k__BackingField: -90
+  <AvatarStopDistance>k__BackingField: 0.05

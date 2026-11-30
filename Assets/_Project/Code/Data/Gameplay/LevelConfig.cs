@@ -1,0 +1,11 @@
+using System;
+using UnityEngine;
+
+namespace _Project.Code.Data.Gameplay
+{
+    [CreateAssetMenu(fileName = "LevelConfig", menuName = "Data/Gameplay/LevelConfig")]
+    public sealed class LevelConfig : ScriptableObject
+    {
+        [field: SerializeField] public ToolStock[] Stock { get; private set; } = Array.Empty<ToolStock>();
+    }
+}
