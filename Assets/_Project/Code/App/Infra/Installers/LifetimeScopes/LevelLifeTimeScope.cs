@@ -23,6 +23,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private ToolSlotView[] _toolSlots;
         [SerializeField] private PrepHudView _prepHudView;
         [SerializeField] private CoreAvatarView _coreAvatarView;
+        [SerializeField] private LastKnownPositionView _lastKnownPositionView;
+        [SerializeField] private RestartButtonView _restartButtonView;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -59,6 +61,11 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_prepHudView);
             builder.RegisterComponent(_coreAvatarView);
             builder.RegisterBuildCallback(InjectToolSlots);
+
+            builder.RegisterComponent(_lastKnownPositionView);
+            builder.RegisterComponent(_restartButtonView);
+            builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
+            builder.RegisterEntryPoint<LevelCheats>(Lifetime.Scoped);
         }
 
         private void InjectToolSlots(IObjectResolver resolver)
