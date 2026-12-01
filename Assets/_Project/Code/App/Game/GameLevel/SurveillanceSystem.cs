@@ -19,8 +19,6 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly IPublisher<SpySpottedMessage> _spySpottedPublisher;
         private readonly List<SpyAgent> _spies = new();
         private readonly List<GuardDuty> _guards = new();
-        private readonly List<Vector2> _guardTargets = new();
-        private readonly List<float> _guardTargetDistances = new();
 
         private IDisposable _startLevelSubscription;
         private bool _isWatching;
@@ -64,11 +62,6 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             RemoveMissingSpies();
-            for (int index = 0; index < _guards.Count; index++)
-            {
-                _guardTargetDistances[index] = float.PositiveInfinity;
-            }
-
             foreach (SpyAgent spy in _spies)
             {
                 Vector2 position = _levelView.ToLocal(spy.transform.position);
@@ -82,10 +75,9 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             float deltaTime = Time.deltaTime;
-            for (int index = 0; index < _guards.Count; index++)
+            foreach (GuardDuty guard in _guards)
             {
-                bool hasTarget = !float.IsPositiveInfinity(_guardTargetDistances[index]);
-                _guards[index].Tick(deltaTime, hasTarget, _guardTargets[index]);
+                guard.Tick(deltaTime);
             }
         }
 
@@ -101,8 +93,6 @@ namespace _Project.Code.App.Game.GameLevel
                 if (watcher.Kind == ToolKind.Guard)
                 {
                     _guards.Add(new GuardDuty(watcher, _grid, _config));
-                    _guardTargets.Add(watcher.Position);
-                    _guardTargetDistances.Add(float.PositiveInfinity);
                 }
             }
 
@@ -118,7 +108,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void Observe(SpyAgent spy, Vector2 position)
         {
             bool isSeenByCamera = IsSeenByCamera(position);
-            bool isSeen = TrackGuardSightings(position) || isSeenByCamera;
+            bool isSeen = ReportToGuards(spy, position) || isSeenByCamera;
 
             if (isSeen != spy.IsSpotted)
             {
@@ -168,24 +158,12 @@ namespace _Project.Code.App.Game.GameLevel
             return false;
         }
 
-        private bool TrackGuardSightings(Vector2 position)
+        private bool ReportToGuards(SpyAgent spy, Vector2 position)
         {
             bool isSeen = false;
-            for (int index = 0; index < _guards.Count; index++)
+            foreach (GuardDuty guard in _guards)
             {
-                Watcher guard = _guards[index].Guard;
-                if (!guard.CanSee(position, _grid))
-                {
-                    continue;
-                }
-
-                isSeen = true;
-                float distance = (position - guard.Position).sqrMagnitude;
-                if (distance < _guardTargetDistances[index])
-                {
-                    _guardTargetDistances[index] = distance;
-                    _guardTargets[index] = position;
-                }
+                isSeen |= guard.Watch(spy, position);
             }
 
             return isSeen;
@@ -198,7 +176,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             foreach (GuardDuty guard in _guards)
             {
-                if (guard.IsChasing)
+                if (!guard.IsPatrolling)
                 {
                     continue;
                 }
