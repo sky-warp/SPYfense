@@ -91,87 +91,30 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool TryFindPath(Vector2Int start, Vector2Int goal, List<Vector2Int> path)
         {
-            path.Clear();
-            if (!IsWalkable(start) || !IsWalkable(goal))
-            {
-                return false;
-            }
-
-            _frontier.Clear();
-            _cameFrom.Clear();
-            _frontier.Enqueue(start);
-            _cameFrom[start] = start;
-
-            while (_frontier.Count > 0 && !_cameFrom.ContainsKey(goal))
-            {
-                Vector2Int current = _frontier.Dequeue();
-                foreach (Vector2Int direction in Directions)
-                {
-                    Vector2Int next = current + direction;
-                    if (IsWalkable(next) && !_cameFrom.ContainsKey(next))
-                    {
-                        _cameFrom[next] = current;
-                        _frontier.Enqueue(next);
-                    }
-                }
-            }
-
-            if (!_cameFrom.ContainsKey(goal))
-            {
-                return false;
-            }
-
-            for (Vector2Int cell = goal; cell != start; cell = _cameFrom[cell])
-            {
-                path.Add(cell);
-            }
-
-            path.Add(start);
-            path.Reverse();
-            return true;
+            return TryFindPath(start, goal, path, true);
         }
 
-        public float QueryCorridorFacing(Vector2Int cell, float facing, int turns)
+        public bool TryFindFloorPath(Vector2Int start, Vector2Int goal, List<Vector2Int> path)
         {
-            int current = -1;
+            return TryFindPath(start, goal, path, false);
+        }
+
+        public float QueryCorridorFacing(Vector2Int cell, float facing)
+        {
+            float corridorFacing = facing;
             float smallestDelta = float.PositiveInfinity;
-            for (int index = 0; index < Directions.Length; index++)
+            foreach (Vector2Int direction in Directions)
             {
-                float delta = Mathf.Abs(Mathf.DeltaAngle(facing, AngleOf(Directions[index])));
-                if (IsFloor(cell + Directions[index]) && delta < smallestDelta)
+                float directionFacing = AngleOf(direction);
+                float delta = Mathf.Abs(Mathf.DeltaAngle(facing, directionFacing));
+                if (IsFloor(cell + direction) && delta < smallestDelta)
                 {
                     smallestDelta = delta;
-                    current = index;
+                    corridorFacing = directionFacing;
                 }
             }
 
-            if (current < 0)
-            {
-                return facing;
-            }
-
-            int step = turns > 0 ? 1 : -1;
-            for (int turn = 0; turn < Mathf.Abs(turns); turn++)
-            {
-                do
-                {
-                    current = (current + step + Directions.Length) % Directions.Length;
-                }
-                while (!IsFloor(cell + Directions[current]));
-            }
-
-            return AngleOf(Directions[current]);
-        }
-
-        public Vector2Int QueryFloorRunEnd(Vector2Int cell, Vector2Int direction)
-        {
-            Vector2Int last = cell;
-            while (IsFloor(last + direction))
-            {
-                last += direction;
-            }
-
-            return last;
+            return corridorFacing;
         }
 
         public bool TryFindWallEdge(Vector2 point, float maxDistance, out Vector2 position, out Vector2 inward)
@@ -246,6 +189,53 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return position;
+        }
+
+        private bool TryFindPath(Vector2Int start, Vector2Int goal, List<Vector2Int> path, bool canCrossRoom)
+        {
+            path.Clear();
+            if (!IsPassable(start, canCrossRoom) || !IsPassable(goal, canCrossRoom))
+            {
+                return false;
+            }
+
+            _frontier.Clear();
+            _cameFrom.Clear();
+            _frontier.Enqueue(start);
+            _cameFrom[start] = start;
+
+            while (_frontier.Count > 0 && !_cameFrom.ContainsKey(goal))
+            {
+                Vector2Int current = _frontier.Dequeue();
+                foreach (Vector2Int direction in Directions)
+                {
+                    Vector2Int next = current + direction;
+                    if (IsPassable(next, canCrossRoom) && !_cameFrom.ContainsKey(next))
+                    {
+                        _cameFrom[next] = current;
+                        _frontier.Enqueue(next);
+                    }
+                }
+            }
+
+            if (!_cameFrom.ContainsKey(goal))
+            {
+                return false;
+            }
+
+            for (Vector2Int cell = goal; cell != start; cell = _cameFrom[cell])
+            {
+                path.Add(cell);
+            }
+
+            path.Add(start);
+            path.Reverse();
+            return true;
+        }
+
+        private bool IsPassable(Vector2Int cell, bool canCrossRoom)
+        {
+            return canCrossRoom ? IsWalkable(cell) : IsFloor(cell);
         }
 
         private void AddRoomCells(Rect roomRect)

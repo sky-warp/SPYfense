@@ -3,6 +3,7 @@ using _Project.Code.Data.Gameplay;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using VContainer;
 
@@ -21,17 +22,49 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly List<Color> _previewColors = new();
         private readonly List<Watcher> _watchers = new();
         private readonly List<RectTransform> _watcherViews = new();
+        private readonly List<Vector2> _routePoints = new();
+        private readonly List<Image> _patrolDots = new();
 
         private GameplayConfig _config;
         private PrepPhase _prepPhase;
+        private ToolSettings _guardSettings;
         private ToolPlacement _candidate;
         private bool _hasCandidate;
+        private Watcher _routingGuard;
+        private RectTransform _routeGhost;
+        private RectTransform _patrolDotLayer;
+        private int _visibleDotCount;
 
         [Inject]
         public void Construct(GameplayConfig config, PrepPhase prepPhase)
         {
             _config = config;
             _prepPhase = prepPhase;
+            _config.TryGetTool(ToolKind.Guard, out _guardSettings);
+        }
+
+        private void Update()
+        {
+            if (_routingGuard != null && IsCancelPressed())
+            {
+                _prepPhase.CancelRoute();
+            }
+
+            if (_prepPhase.RoutingGuard != _routingGuard)
+            {
+                SwitchRouting();
+            }
+
+            if (_routingGuard != null)
+            {
+                TrackRoute();
+                return;
+            }
+
+            if (_prepPhase.IsFinished && _visibleDotCount > 0)
+            {
+                ShowPatrolDots();
+            }
         }
 
         public IReadOnlyList<Vector2> QueryTileCenters()
@@ -84,6 +117,7 @@ namespace _Project.Code.App.Game.GameLevel
             preview.GetComponentsInChildren(true, _previewGraphics);
             foreach (Graphic graphic in _previewGraphics)
             {
+                graphic.raycastTarget = false;
                 _previewColors.Add(graphic.color);
             }
 
@@ -126,26 +160,137 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            GameObject clicked = eventData.pointerPressRaycast.gameObject;
-            if (clicked == null)
+            if (_routingGuard == null || eventData.button != PointerEventData.InputButton.Left)
             {
                 return;
             }
 
-            for (int index = 0; index < _watcherViews.Count; index++)
-            {
-                if (clicked.transform.IsChildOf(_watcherViews[index]) && _prepPhase.TryTurn(_watchers[index]))
-                {
-                    SyncView(_watcherViews[index], _watchers[index]);
-                    return;
-                }
-            }
+            _prepPhase.TryConfirmRoute(ScreenToLocal(eventData.position));
         }
 
         public void Discard(RectTransform preview)
         {
             Destroy(preview.gameObject);
             ClearCandidate();
+        }
+
+        private void SwitchRouting()
+        {
+            if (_routingGuard != null)
+            {
+                EndRouting();
+            }
+
+            _routingGuard = _prepPhase.RoutingGuard;
+            if (_routingGuard != null)
+            {
+                _routeGhost = SpawnPreview(_guardSettings);
+            }
+
+            ShowPatrolDots();
+        }
+
+        private void EndRouting()
+        {
+            Discard(_routeGhost);
+            _routeGhost = null;
+            _routePoints.Clear();
+
+            int index = _watchers.IndexOf(_routingGuard);
+            if (index >= 0 && !IsPlaced(_routingGuard))
+            {
+                Destroy(_watcherViews[index].gameObject);
+                _watchers.RemoveAt(index);
+                _watcherViews.RemoveAt(index);
+            }
+
+            _routingGuard = null;
+        }
+
+        private void TrackRoute()
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null)
+            {
+                return;
+            }
+
+            Vector2 point = ScreenToLocal(mouse.position.ReadValue());
+            ToolPlacement routeEnd = _prepPhase.QueryRoute(point, _routeGhost.rect.size, QueryBounds(), _routePoints);
+            ShowCandidate(_routeGhost, routeEnd, _guardSettings.FacingOffset);
+            ShowPatrolDots();
+        }
+
+        private bool IsPlaced(Watcher watcher)
+        {
+            IReadOnlyList<Watcher> placed = _prepPhase.Watchers;
+            for (int index = 0; index < placed.Count; index++)
+            {
+                if (placed[index] == watcher)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void ShowPatrolDots()
+        {
+            int dotCount = 0;
+            if (!_prepPhase.IsFinished)
+            {
+                IReadOnlyList<Watcher> placed = _prepPhase.Watchers;
+                for (int index = 0; index < placed.Count; index++)
+                {
+                    dotCount = PlaceRouteDots(placed[index].PatrolRoute, dotCount);
+                }
+
+                dotCount = PlaceRouteDots(_routePoints, dotCount);
+            }
+
+            for (int index = dotCount; index < _visibleDotCount; index++)
+            {
+                _patrolDots[index].enabled = false;
+            }
+
+            _visibleDotCount = dotCount;
+        }
+
+        private int PlaceRouteDots(IReadOnlyList<Vector2> route, int dotCount)
+        {
+            for (int index = 1; index < route.Count; index++)
+            {
+                if (dotCount == _patrolDots.Count)
+                {
+                    _patrolDots.Add(CreatePatrolDot());
+                }
+
+                Image dot = _patrolDots[dotCount];
+                dot.rectTransform.position = ToWorld(route[index]);
+                dot.enabled = true;
+                dotCount++;
+            }
+
+            return dotCount;
+        }
+
+        private Image CreatePatrolDot()
+        {
+            if (_patrolDotLayer == null)
+            {
+                _patrolDotLayer = new GameObject("PatrolDots", typeof(RectTransform)).GetComponent<RectTransform>();
+                _patrolDotLayer.SetParent(_placedTools.parent, false);
+                _patrolDotLayer.SetSiblingIndex(_placedTools.GetSiblingIndex());
+            }
+
+            Image dot = new GameObject("PatrolDot", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            dot.rectTransform.SetParent(_patrolDotLayer, false);
+            dot.rectTransform.sizeDelta = Vector2.one * (_config.PatrolDotSize * _config.CellSize);
+            dot.sprite = _config.PatrolDotSprite;
+            dot.color = _config.PatrolDotColor;
+            dot.raycastTarget = false;
+            return dot;
         }
 
         private void LateUpdate()
@@ -229,6 +374,14 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             Gizmos.DrawLine(previous, origin);
+        }
+
+        private static bool IsCancelPressed()
+        {
+            Mouse mouse = Mouse.current;
+            Keyboard keyboard = Keyboard.current;
+            return (mouse != null && mouse.rightButton.wasPressedThisFrame) ||
+                   (keyboard != null && keyboard.escapeKey.wasPressedThisFrame);
         }
 
         private static Vector2 Direction(float angle)

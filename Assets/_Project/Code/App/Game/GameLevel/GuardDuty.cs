@@ -12,15 +12,16 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly LevelGrid _grid;
         private readonly GameplayConfig _config;
         private readonly Vector2 _post;
-        private readonly Vector2 _patrolStart;
-        private readonly Vector2 _patrolEnd;
+        private readonly float _postFacing;
+        private readonly IReadOnlyList<Vector2> _patrolRoute;
         private readonly List<Vector2Int> _cells = new();
         private readonly List<Vector2> _route = new();
 
         private Vector2 _lastSeenSpy;
         private int _routeIndex;
+        private int _patrolIndex;
+        private int _patrolStep = 1;
         private bool _isReturning;
-        private bool _isPatrollingToEnd = true;
 
         public GuardDuty(Watcher guard, LevelGrid grid, GameplayConfig config)
         {
@@ -28,11 +29,8 @@ namespace _Project.Code.App.Game.GameLevel
             _grid = grid;
             _config = config;
             _post = guard.Position;
-
-            Vector2Int axis = ToAxis(guard.Facing);
-            Vector2 halfExtents = guard.Footprint.size * 0.5f;
-            _patrolEnd = QueryPatrolLimit(axis, halfExtents);
-            _patrolStart = QueryPatrolLimit(-axis, halfExtents);
+            _postFacing = guard.Facing;
+            _patrolRoute = guard.PatrolRoute;
         }
 
         public Watcher Guard => _guard;
@@ -76,10 +74,40 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
-            Vector2 patrolTarget = _isPatrollingToEnd ? _patrolEnd : _patrolStart;
-            if (MoveTowards(patrolTarget, deltaTime))
+            Patrol(deltaTime);
+        }
+
+        private void Patrol(float deltaTime)
+        {
+            if (_patrolRoute.Count < 2)
             {
-                _isPatrollingToEnd = !_isPatrollingToEnd;
+                HoldPost(deltaTime);
+                return;
+            }
+
+            if (MoveTowards(_patrolRoute[_patrolIndex], deltaTime))
+            {
+                AdvancePatrol();
+            }
+        }
+
+        private void AdvancePatrol()
+        {
+            int nextIndex = _patrolIndex + _patrolStep;
+            if (nextIndex < 0 || nextIndex >= _patrolRoute.Count)
+            {
+                _patrolStep = -_patrolStep;
+                nextIndex = _patrolIndex + _patrolStep;
+            }
+
+            _patrolIndex = nextIndex;
+        }
+
+        private void HoldPost(float deltaTime)
+        {
+            if (MoveTowards(_post, deltaTime))
+            {
+                _guard.MoveTo(_guard.Position, Mathf.MoveTowardsAngle(_guard.Facing, _postFacing, _config.GuardTurnSpeed * deltaTime));
             }
         }
 
@@ -98,7 +126,8 @@ namespace _Project.Code.App.Game.GameLevel
             if (_isReturning)
             {
                 _isReturning = false;
-                _isPatrollingToEnd = true;
+                _patrolIndex = 0;
+                _patrolStep = 1;
                 return;
             }
 
@@ -146,33 +175,6 @@ namespace _Project.Code.App.Game.GameLevel
             _route.Add(target);
             _routeIndex = 0;
             return true;
-        }
-
-        private Vector2 QueryPatrolLimit(Vector2Int axis, Vector2 halfExtents)
-        {
-            Vector2 lastCenter = _grid.CenterOf(_grid.QueryFloorRunEnd(_grid.CellAt(_post), axis));
-            float halfAlongAxis = axis.x != 0 ? halfExtents.x : halfExtents.y;
-            float reach = Mathf.Max(0f, _grid.CellSize * 0.5f - halfAlongAxis);
-            Vector2 limit = _post;
-
-            if (axis.x != 0)
-            {
-                limit.x = lastCenter.x + axis.x * reach;
-            }
-            else
-            {
-                limit.y = lastCenter.y + axis.y * reach;
-            }
-
-            return limit;
-        }
-
-        private static Vector2Int ToAxis(float facing)
-        {
-            float radians = facing * Mathf.Deg2Rad;
-            float x = Mathf.Cos(radians);
-            float y = Mathf.Sin(radians);
-            return Mathf.Abs(x) >= Mathf.Abs(y) ? new Vector2Int(x >= 0f ? 1 : -1, 0) : new Vector2Int(0, y >= 0f ? 1 : -1);
         }
     }
 }

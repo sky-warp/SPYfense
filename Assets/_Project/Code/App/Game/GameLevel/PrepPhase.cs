@@ -12,6 +12,8 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly GameplayConfig _config;
         private readonly Dictionary<ToolKind, int> _stock = new();
         private readonly List<Watcher> _watchers = new();
+        private readonly List<Vector2Int> _routeCells = new();
+        private readonly List<Vector2> _confirmedRoute = new();
 
         public PrepPhase(LevelGrid grid, GameplayConfig config, IReadOnlyList<ToolStock> stock)
         {
@@ -26,6 +28,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool IsFinished { get; private set; }
         public IReadOnlyList<Watcher> Watchers => _watchers;
+        public Watcher RoutingGuard { get; private set; }
 
         public int GetStock(ToolKind kind)
         {
@@ -34,7 +37,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool CanDrag(ToolKind kind)
         {
-            return !IsFinished && GetStock(kind) > 0;
+            return !IsFinished && RoutingGuard == null && GetStock(kind) > 0;
         }
 
         public ToolPlacement QueryPlacement(ToolKind kind, Vector2 point, Vector2 size, float facing, Rect bounds)
@@ -53,23 +56,51 @@ namespace _Project.Code.App.Game.GameLevel
             _stock[placement.Kind] = GetStock(placement.Kind) - 1;
             watcher = new Watcher(placement.Kind, CreateCone(placement.Kind, placement.Position, placement.Angle), placement.Footprint);
             _watchers.Add(watcher);
+            if (placement.Kind == ToolKind.Guard)
+            {
+                RoutingGuard = watcher;
+            }
+
             return true;
         }
 
-        public float QueryTurnedFacing(Vector2 point, float facing, int turns)
+        public ToolPlacement QueryRoute(Vector2 point, Vector2 size, Rect bounds, List<Vector2> route)
         {
-            return _grid.QueryCorridorFacing(_grid.CellAt(point), facing, turns);
+            if (!TryBuildRoute(point, route))
+            {
+                float facing = RoutingGuard != null ? RoutingGuard.Facing : _config.GuardDefaultFacing;
+                return CreateFree(ToolKind.Guard, point, size, facing, bounds);
+            }
+
+            Vector2 end = route[route.Count - 1];
+            float endFacing = QueryStepFacing(route, route.Count - 1, RoutingGuard.Facing);
+            return new ToolPlacement(ToolKind.Guard, end, endFacing, CreateFootprint(ToolKind.Guard, end, size, endFacing), true);
         }
 
-        public bool TryTurn(Watcher watcher)
+        public bool TryConfirmRoute(Vector2 point)
         {
-            if (IsFinished || watcher.Kind != ToolKind.Guard)
+            if (!TryBuildRoute(point, _confirmedRoute))
             {
                 return false;
             }
 
-            watcher.MoveTo(watcher.Position, QueryTurnedFacing(watcher.Position, watcher.Facing, 1));
+            Watcher guard = RoutingGuard;
+            guard.SetPatrolRoute(_confirmedRoute);
+            guard.MoveTo(guard.Position, QueryStepFacing(_confirmedRoute, 1, guard.Facing));
+            RoutingGuard = null;
             return true;
+        }
+
+        public void CancelRoute()
+        {
+            if (RoutingGuard == null)
+            {
+                return;
+            }
+
+            _watchers.Remove(RoutingGuard);
+            _stock[ToolKind.Guard] = GetStock(ToolKind.Guard) + 1;
+            RoutingGuard = null;
         }
 
         public VisionCone CreateCone(ToolKind kind, Vector2 position, float facing)
@@ -84,7 +115,31 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Finish()
         {
+            RoutingGuard = null;
             IsFinished = true;
+        }
+
+        private bool TryBuildRoute(Vector2 point, List<Vector2> route)
+        {
+            route.Clear();
+            if (RoutingGuard == null || IsFinished)
+            {
+                return false;
+            }
+
+            Vector2 start = RoutingGuard.Position;
+            if (!_grid.TryFindFloorPath(_grid.CellAt(start), _grid.CellAt(point), _routeCells))
+            {
+                return false;
+            }
+
+            route.Add(start);
+            for (int index = 1; index < _routeCells.Count; index++)
+            {
+                route.Add(_grid.CenterOf(_routeCells[index]));
+            }
+
+            return true;
         }
 
         private ToolPlacement QueryCamera(Vector2 point, Vector2 size, Rect bounds)
@@ -112,7 +167,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             Rect cellRect = _grid.RectOf(cell);
             Vector2 position = ClampCenter(point, size, cellRect);
-            float corridorFacing = _grid.QueryCorridorFacing(cell, facing, 0);
+            float corridorFacing = _grid.QueryCorridorFacing(cell, facing);
             Rect footprint = CreateFootprint(ToolKind.Guard, position, size, corridorFacing);
             bool isValid = Contains(cellRect, footprint) && Contains(bounds, footprint) && !OverlapsPlaced(footprint);
             return new ToolPlacement(ToolKind.Guard, position, corridorFacing, footprint, isValid);
@@ -151,6 +206,17 @@ namespace _Project.Code.App.Game.GameLevel
                    inner.yMin >= outer.yMin - FitTolerance &&
                    inner.xMax <= outer.xMax + FitTolerance &&
                    inner.yMax <= outer.yMax + FitTolerance;
+        }
+
+        private static float QueryStepFacing(IReadOnlyList<Vector2> route, int stepIndex, float fallbackFacing)
+        {
+            if (stepIndex < 1 || stepIndex >= route.Count)
+            {
+                return fallbackFacing;
+            }
+
+            Vector2 step = route[stepIndex] - route[stepIndex - 1];
+            return Mathf.Atan2(step.y, step.x) * Mathf.Rad2Deg;
         }
 
         private static Vector2 ClampCenter(Vector2 point, Vector2 size, Rect area)

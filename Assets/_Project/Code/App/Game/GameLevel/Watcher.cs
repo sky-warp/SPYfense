@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _Project.Code.Data.Gameplay;
 using UnityEngine;
 
@@ -5,11 +6,14 @@ namespace _Project.Code.App.Game.GameLevel
 {
     public sealed class Watcher
     {
+        private readonly List<Vector2> _patrolRoute = new();
+
         public Watcher(ToolKind kind, VisionCone cone, Rect footprint)
         {
             Kind = kind;
             Cone = cone;
             Footprint = footprint;
+            _patrolRoute.Add(cone.Origin);
         }
 
         public ToolKind Kind { get; }
@@ -17,6 +21,7 @@ namespace _Project.Code.App.Game.GameLevel
         public VisionCone Cone { get; private set; }
         public Vector2 Position => Cone.Origin;
         public float Facing => Cone.Facing;
+        public IReadOnlyList<Vector2> PatrolRoute => _patrolRoute;
 
         public bool CanSee(Vector2 point, LevelGrid grid)
         {
@@ -26,6 +31,12 @@ namespace _Project.Code.App.Game.GameLevel
         public void MoveTo(Vector2 position, float facing)
         {
             Cone = Cone.MoveTo(position, facing);
+        }
+
+        public void SetPatrolRoute(IReadOnlyList<Vector2> route)
+        {
+            _patrolRoute.Clear();
+            _patrolRoute.AddRange(route);
         }
     }
 }

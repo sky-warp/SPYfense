@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SpyConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.Spies.SpyConfig
   _prefab: {fileID: 2735043199449689698, guid: ee12d4a6b2da84723a57647e3b6a405f, type: 3}
-  _moveSpeed: 120
+  _moveSpeed: 200
