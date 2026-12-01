@@ -17,7 +17,8 @@ namespace _Project.Code.App.Game.GameLevel
         private bool _isFollowing;
 
         [Inject]
-        public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config, ISubscriber<StartLevelMessage> startLevelSubscriber)
+        public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config,
+            ISubscriber<StartLevelMessage> startLevelSubscriber)
         {
             _grid = grid;
             _levelView = levelView;
@@ -58,11 +59,30 @@ namespace _Project.Code.App.Game.GameLevel
             TurnTowards(toCursor);
         }
 
+        private void OnDrawGizmos()
+        {
+            if (_grid == null || _levelView == null || _config == null)
+            {
+                return;
+            }
+
+            _levelView.DrawViewCone(QueryCone(), _config.AvatarGizmoColor);
+        }
+
+        public VisionCone QueryCone()
+        {
+            Vector2 position = _levelView.ToLocal(transform.position);
+            float facing = transform.localEulerAngles.z - _config.AvatarFacingOffset;
+            return new VisionCone(position, facing, _config.AvatarFieldOfView,
+                _config.AvatarViewRange * _grid.CellSize);
+        }
+
         private void TurnTowards(Vector2 direction)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + _config.AvatarFacingOffset;
             Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
-            transform.localRotation = Quaternion.RotateTowards(transform.localRotation, targetRotation, _config.AvatarTurnSpeed * Time.deltaTime);
+            transform.localRotation = Quaternion.RotateTowards(transform.localRotation, targetRotation,
+                _config.AvatarTurnSpeed * Time.deltaTime);
         }
     }
 }

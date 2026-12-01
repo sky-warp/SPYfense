@@ -13,14 +13,17 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly PrepPhase _prepPhase;
         private readonly LevelGrid _grid;
         private readonly LevelView _levelView;
+        private readonly CoreAvatarView _coreAvatarView;
         private readonly GameplayConfig _config;
         private readonly SpyWaveSpawner _spyWaveSpawner;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private readonly IPublisher<SpySpottedMessage> _spySpottedPublisher;
         private readonly List<SpyAgent> _spies = new();
         private readonly List<GuardDuty> _guards = new();
+        private readonly List<VisionCone> _visionCones = new();
 
         private IDisposable _startLevelSubscription;
+        private VisionCone _avatarCone;
         private bool _isWatching;
         private bool _isFogOfWarDisabled;
 
@@ -28,6 +31,7 @@ namespace _Project.Code.App.Game.GameLevel
             PrepPhase prepPhase,
             LevelGrid grid,
             LevelView levelView,
+            CoreAvatarView coreAvatarView,
             GameplayConfig config,
             SpyWaveSpawner spyWaveSpawner,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
@@ -36,11 +40,14 @@ namespace _Project.Code.App.Game.GameLevel
             _prepPhase = prepPhase;
             _grid = grid;
             _levelView = levelView;
+            _coreAvatarView = coreAvatarView;
             _config = config;
             _spyWaveSpawner = spyWaveSpawner;
             _startLevelSubscriber = startLevelSubscriber;
             _spySpottedPublisher = spySpottedPublisher;
         }
+
+        public bool IsFogOfWarShown => _isWatching && !_isFogOfWarDisabled;
 
         public void Initialize()
         {
@@ -62,6 +69,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             RemoveMissingSpies();
+            _avatarCone = _coreAvatarView.QueryCone();
             foreach (SpyAgent spy in _spies)
             {
                 Vector2 position = _levelView.ToLocal(spy.transform.position);
@@ -86,6 +94,19 @@ namespace _Project.Code.App.Game.GameLevel
             _isFogOfWarDisabled = !_isFogOfWarDisabled;
         }
 
+        public IReadOnlyList<VisionCone> QueryVisionCones()
+        {
+            _visionCones.Clear();
+            IReadOnlyList<Watcher> watchers = _prepPhase.Watchers;
+            for (int index = 0; index < watchers.Count; index++)
+            {
+                _visionCones.Add(watchers[index].Cone);
+            }
+
+            _visionCones.Add(_coreAvatarView.QueryCone());
+            return _visionCones;
+        }
+
         private void StartWatching()
         {
             foreach (Watcher watcher in _prepPhase.Watchers)
@@ -108,7 +129,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void Observe(SpyAgent spy, Vector2 position)
         {
             bool isSeenByCamera = IsSeenByCamera(position);
-            bool isSeen = ReportToGuards(spy, position) || isSeenByCamera;
+            bool isSeen = ReportToGuards(spy, position) || isSeenByCamera || IsSeenByAvatar(position);
 
             if (isSeen != spy.IsSpotted)
             {
@@ -156,6 +177,11 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return false;
+        }
+
+        private bool IsSeenByAvatar(Vector2 position)
+        {
+            return _avatarCone.CanSee(position, _grid);
         }
 
         private bool ReportToGuards(SpyAgent spy, Vector2 position)

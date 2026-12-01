@@ -91,10 +91,21 @@ namespace _Project.Code.App.Game.GameLevel
             return QueryRect((RectTransform)_rootCanvas.transform);
         }
 
+        public Rect QueryRect(RectTransform target)
+        {
+            target.GetWorldCorners(_corners);
+            Vector2 min = ToLocal(_corners[0]);
+            Vector2 max = ToLocal(_corners[2]);
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
         public Vector2 ScreenToLocal(Vector2 screenPoint)
         {
-            Camera eventCamera = _rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _rootCanvas.worldCamera;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screenPoint, eventCamera, out Vector2 localPoint);
+            Camera eventCamera = _rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? null
+                : _rootCanvas.worldCamera;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screenPoint, eventCamera,
+                out Vector2 localPoint);
             return localPoint;
         }
 
@@ -172,6 +183,26 @@ namespace _Project.Code.App.Game.GameLevel
         {
             Destroy(preview.gameObject);
             ClearCandidate();
+        }
+
+        public void DrawViewCone(VisionCone cone, Color color)
+        {
+            Gizmos.color = color;
+            float firstAngle = cone.Facing - cone.FieldOfView * 0.5f;
+            int segments = _config.GizmoSegments;
+            Vector3 origin = ToWorld(cone.Origin);
+            Vector3 previous = ToWorld(cone.Origin + Direction(firstAngle) * cone.Range);
+            Gizmos.DrawLine(origin, previous);
+
+            for (int segment = 1; segment <= segments; segment++)
+            {
+                float angle = firstAngle + cone.FieldOfView * segment / segments;
+                Vector3 next = ToWorld(cone.Origin + Direction(angle) * cone.Range);
+                Gizmos.DrawLine(previous, next);
+                previous = next;
+            }
+
+            Gizmos.DrawLine(previous, origin);
         }
 
         private void SwitchRouting()
@@ -313,18 +344,26 @@ namespace _Project.Code.App.Game.GameLevel
 
             foreach (Watcher watcher in _prepPhase.Watchers)
             {
-                DrawViewCone(watcher.Kind, watcher.Cone);
+                DrawViewCone(watcher.Cone, QueryGizmoColor(watcher.Kind));
             }
 
             if (_hasCandidate)
             {
-                DrawViewCone(_candidate.Kind, _prepPhase.CreateCone(_candidate.Kind, _candidate.Position, _candidate.Angle));
+                DrawViewCone(_prepPhase.CreateCone(_candidate.Kind, _candidate.Position, _candidate.Angle),
+                    QueryGizmoColor(_candidate.Kind));
             }
+        }
+
+        private Color QueryGizmoColor(ToolKind kind)
+        {
+            return _config.TryGetTool(kind, out ToolSettings settings) ? settings.GizmoColor : Color.white;
         }
 
         private void SyncView(RectTransform view, Watcher watcher)
         {
-            float facingOffset = _config.TryGetTool(watcher.Kind, out ToolSettings settings) ? settings.FacingOffset : 0f;
+            float facingOffset = _config.TryGetTool(watcher.Kind, out ToolSettings settings)
+                ? settings.FacingOffset
+                : 0f;
             view.position = ToWorld(watcher.Position);
             view.localRotation = Quaternion.Euler(0f, 0f, watcher.Facing + facingOffset);
         }
@@ -346,34 +385,6 @@ namespace _Project.Code.App.Game.GameLevel
             _hasCandidate = false;
             _previewGraphics.Clear();
             _previewColors.Clear();
-        }
-
-        private Rect QueryRect(RectTransform target)
-        {
-            target.GetWorldCorners(_corners);
-            Vector2 min = ToLocal(_corners[0]);
-            Vector2 max = ToLocal(_corners[2]);
-            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-        }
-
-        private void DrawViewCone(ToolKind kind, VisionCone cone)
-        {
-            Gizmos.color = _config.TryGetTool(kind, out ToolSettings settings) ? settings.GizmoColor : Color.white;
-            float firstAngle = cone.Facing - cone.FieldOfView * 0.5f;
-            int segments = _config.GizmoSegments;
-            Vector3 origin = ToWorld(cone.Origin);
-            Vector3 previous = ToWorld(cone.Origin + Direction(firstAngle) * cone.Range);
-            Gizmos.DrawLine(origin, previous);
-
-            for (int segment = 1; segment <= segments; segment++)
-            {
-                float angle = firstAngle + cone.FieldOfView * segment / segments;
-                Vector3 next = ToWorld(cone.Origin + Direction(angle) * cone.Range);
-                Gizmos.DrawLine(previous, next);
-                previous = next;
-            }
-
-            Gizmos.DrawLine(previous, origin);
         }
 
         private static bool IsCancelPressed()

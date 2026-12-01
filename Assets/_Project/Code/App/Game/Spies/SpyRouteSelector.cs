@@ -33,8 +33,10 @@ namespace _Project.Code.App.Game.Spies
                 if (route == null || (hasAlternativeToPrevious && ReferenceEquals(route, _previousRoute)))
                     continue;
 
-                if (route.SelectionWeight <= 0f || float.IsNaN(route.SelectionWeight) || float.IsInfinity(route.SelectionWeight))
-                    throw new ArgumentException("Outbound route weights must be positive finite values.", nameof(routes));
+                if (route.SelectionWeight <= 0f || float.IsNaN(route.SelectionWeight) ||
+                    float.IsInfinity(route.SelectionWeight))
+                    throw new ArgumentException("Outbound route weights must be positive finite values.",
+                        nameof(routes));
 
                 totalWeight += route.SelectionWeight;
             }

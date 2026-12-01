@@ -41,12 +41,19 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(0f)] public float LastKnownPositionDuration { get; private set; } = 10f;
         [field: SerializeField, Min(0f)] public float LastKnownPositionFadeDuration { get; private set; } = 1f;
 
+        [field: Header("Fog of war")]
+        [field: SerializeField] public Color FogColor { get; private set; } = new(0.02f, 0.03f, 0.06f, 0.85f);
+        [field: SerializeField, Range(1, 32)] public int FogTexelsPerCell { get; private set; } = 16;
+
         [field: Header("Avatar")]
         [field: SerializeField, Min(0f)] public float AvatarSpeed { get; private set; } = 3f;
         [field: SerializeField, Min(0f)] public float AvatarTurnSpeed { get; private set; } = 720f;
         [field: SerializeField, Range(0.05f, 0.49f)] public float AvatarHalfSize { get; private set; } = 0.4f;
         [field: SerializeField] public float AvatarFacingOffset { get; private set; } = -90f;
         [field: SerializeField, Min(0f)] public float AvatarStopDistance { get; private set; } = 0.05f;
+        [field: SerializeField, Range(1f, 360f)] public float AvatarFieldOfView { get; private set; } = 120f;
+        [field: SerializeField, Min(0f)] public float AvatarViewRange { get; private set; } = 2f;
+        [field: SerializeField] public Color AvatarGizmoColor { get; private set; } = new(1f, 0.35f, 1f, 1f);
 
         [field: Header("Cheats")]
         [field: SerializeField] public bool CheatsEnabled { get; private set; } = true;

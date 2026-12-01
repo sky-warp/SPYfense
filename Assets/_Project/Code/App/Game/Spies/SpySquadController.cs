@@ -17,21 +17,27 @@ namespace _Project.Code.App.Game.Spies
 
         private readonly ISubscriber<LevelReadyMessage> _levelReadySubscriber;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
+
         private readonly IPublisher<SpyEscapedMessage> _spyEscapedPublisher;
+
         private readonly LevelBoard _board;
         private readonly SpyWaveSpawner _waveSpawner;
         private readonly SpyRouteSelector _routeSelector;
         private readonly SpySpawnConfig _spawnConfig;
         private readonly GameplaySession _gameplaySession;
+
         private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
-        private readonly List<SpyAgent> _spies = new List<SpyAgent>();
-        private readonly HashSet<SpyAgent> _escapedSpies = new HashSet<SpyAgent>();
+        private readonly List<SpyAgent> _spies = new();
+        private readonly HashSet<SpyAgent> _escapedSpies = new();
 
         private IDisposable _levelReadySubscription;
         private IDisposable _startLevelSubscription;
+
         private CancellationTokenSource _outboundCancellation;
+
         private EntrancePoint _selectedExit;
         private SpyAgent _leader;
+
         private bool _isBoardValid;
         private bool _isLevelReady;
         private bool _hasStartBeenPressed;
@@ -60,6 +66,7 @@ namespace _Project.Code.App.Game.Spies
         public void Initialize()
         {
             _isBoardValid = _board.TryBuildRouteGraph(out string error);
+            
             if (!_isBoardValid)
             {
                 Debug.LogError($"Spy wave disabled: {error}");
@@ -143,6 +150,7 @@ namespace _Project.Code.App.Game.Spies
             {
                 if (_gameplaySession.IsRunning && _leader != null && spy != _leader)
                     await EscortLeaderAsync(spy, _leader, _gameplaySession.Token);
+                
                 return;
             }
 
@@ -159,6 +167,7 @@ namespace _Project.Code.App.Game.Spies
         private void StartLeaderReturn(SpyAgent firstArrivedSpy)
         {
             _leader = FindEarliestSpyAtTarget(firstArrivedSpy);
+            
             if (!_board.TryGetNearestExitRoute(out _selectedExit, out IReadOnlyList<Vector2> route, out string error))
             {
                 Debug.LogError($"Unable to route spy from TargetRoom to an entrance: {error}");
@@ -167,6 +176,7 @@ namespace _Project.Code.App.Game.Spies
             }
 
             _outboundCancellation.Cancel();
+            
             EscapeThroughEntranceAsync(_leader, route, _gameplaySession.Token).Forget();
         }
 
@@ -178,6 +188,7 @@ namespace _Project.Code.App.Game.Spies
                 {
                     WalkableTile spyTile = _board.FindNearestTile(spy.Position);
                     WalkableTile leaderTile = _board.FindNearestTile(leader.Position);
+                    
                     if (spyTile == null || leaderTile == null)
                         return;
 
@@ -201,11 +212,14 @@ namespace _Project.Code.App.Game.Spies
                     return;
 
                 int escortOrder = Math.Max(1, _spies.IndexOf(spy));
+                
                 float spacingDelay = FollowDistance / _spawnConfig.SpyConfig.MoveSpeed * escortOrder;
+                
                 if (spacingDelay > 0f)
                     await UniTask.Delay(TimeSpan.FromSeconds(spacingDelay), cancellationToken: cancellationToken);
 
                 WalkableTile currentTile = _board.FindNearestTile(spy.Position);
+                
                 if (currentTile == null || !_board.TryGetExitRoute(
                         spy.Position,
                         currentTile,
@@ -227,6 +241,7 @@ namespace _Project.Code.App.Game.Spies
         private SpyAgent FindEarliestSpyAtTarget(SpyAgent fallback)
         {
             Vector2 targetPosition = _board.GetBoardPosition(_board.TargetRoom.RectTransform);
+            
             SpyAgent earliestArrivedSpy = fallback;
 
             foreach (SpyAgent candidate in _spies)
@@ -262,7 +277,9 @@ namespace _Project.Code.App.Game.Spies
                 return;
 
             spy.gameObject.SetActive(false);
+            
             UnityEngine.Object.Destroy(spy.gameObject);
+            
             _spyEscapedPublisher.Publish(new SpyEscapedMessage());
         }
     }

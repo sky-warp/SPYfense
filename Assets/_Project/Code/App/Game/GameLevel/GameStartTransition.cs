@@ -34,7 +34,8 @@ namespace _Project.Code.App.Game.GameLevel
         private void StartTransition()
         {
             DOTween
-                .ToAlpha(() => _transitionImage.color, color => _transitionImage.color = color, 0f, _transitionConfig.FadeOutDuration)
+                .ToAlpha(() => _transitionImage.color, color => _transitionImage.color = color, 0f,
+                    _transitionConfig.FadeOutDuration)
                 .SetDelay(_transitionConfig.FadeOutDelay)
                 .SetEase(_transitionConfig.FadeOutEase)
                 .SetLink(gameObject)

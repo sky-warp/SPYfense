@@ -36,7 +36,9 @@ namespace _Project.Code.App.Game.Spies
         public void Initialize(float moveSpeed, int spawnOrder)
         {
             if (moveSpeed <= 0f)
-                throw new ArgumentOutOfRangeException(nameof(moveSpeed), "Spy movement speed must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(moveSpeed),
+                    "Spy movement speed must be greater than zero.");
+
             if (spawnOrder < 0)
                 throw new ArgumentOutOfRangeException(nameof(spawnOrder), "Spy spawn order must be zero or greater.");
 
@@ -74,6 +76,7 @@ namespace _Project.Code.App.Game.Spies
                 throw new InvalidOperationException("SpyAgent must be initialized before it can move.");
 
             IsMoving = true;
+
             try
             {
                 foreach (Vector2 waypoint in waypoints)

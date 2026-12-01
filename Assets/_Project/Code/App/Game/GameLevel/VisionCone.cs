@@ -39,5 +39,10 @@ namespace _Project.Code.App.Game.GameLevel
             float angle = Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg;
             return Mathf.Abs(Mathf.DeltaAngle(Facing, angle)) <= FieldOfView * 0.5f;
         }
+
+        public bool CanSee(Vector2 point, LevelGrid grid)
+        {
+            return Contains(point) && grid.HasLineOfSight(Origin, point);
+        }
     }
 }

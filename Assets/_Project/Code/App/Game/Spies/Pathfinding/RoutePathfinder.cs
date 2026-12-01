@@ -158,7 +158,9 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 {
                     float cost = edgeCosts[row, column];
                     if (float.IsNaN(cost) || float.IsNegativeInfinity(cost) || cost < 0f)
-                        throw new ArgumentException("Route edge costs must be non-negative finite values or positive infinity for no edge.", nameof(edgeCosts));
+                        throw new ArgumentException(
+                            "Route edge costs must be non-negative finite values or positive infinity for no edge.",
+                            nameof(edgeCosts));
                 }
             }
         }

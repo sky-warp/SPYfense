@@ -23,6 +23,7 @@ namespace _Project.Code.App.Game.Spies
         public async UniTask SpawnWaveAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
         {
             SpyConfig spyConfig = _spawnConfig.SpyConfig;
+
             if (spyConfig == null || spyConfig.Prefab == null)
             {
                 Debug.LogError("SpySpawnConfig must reference a SpyConfig with a prefab.");
@@ -40,8 +41,11 @@ namespace _Project.Code.App.Game.Spies
                 cancellationToken.ThrowIfCancellationRequested();
 
                 GameObject instance = UnityEngine.Object.Instantiate(spyConfig.Prefab, _board.BoardRoot);
+                
                 instance.name = $"Spy {index + 1}";
+                
                 RectTransform rectTransform = instance.GetComponent<RectTransform>();
+                
                 SpyAgent agent = instance.GetComponent<SpyAgent>();
 
                 if (rectTransform == null || agent == null)
@@ -52,12 +56,15 @@ namespace _Project.Code.App.Game.Spies
                 }
 
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
+                
                 agent.Initialize(spyConfig.MoveSpeed, index);
+                
                 SpySpawned?.Invoke(agent);
                 onSpySpawned?.Invoke(agent);
 
                 if (index + 1 < _spawnConfig.SpyCount && _spawnConfig.SpawnInterval > 0f)
-                    await UniTask.Delay(TimeSpan.FromSeconds(_spawnConfig.SpawnInterval), cancellationToken: cancellationToken);
+                    await UniTask.Delay(TimeSpan.FromSeconds(_spawnConfig.SpawnInterval),
+                        cancellationToken: cancellationToken);
             }
         }
     }

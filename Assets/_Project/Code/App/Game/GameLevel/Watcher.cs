@@ -25,7 +25,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool CanSee(Vector2 point, LevelGrid grid)
         {
-            return Cone.Contains(point) && grid.HasLineOfSight(Position, point);
+            return Cone.CanSee(point, grid);
         }
 
         public void MoveTo(Vector2 position, float facing)
