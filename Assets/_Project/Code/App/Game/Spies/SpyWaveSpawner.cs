@@ -57,7 +57,7 @@ namespace _Project.Code.App.Game.Spies
 
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
                 
-                agent.Initialize(spyConfig.MoveSpeed, index);
+                agent.Initialize(spyConfig.MoveSpeed, spyConfig.ShotsToKill, spyConfig.WoundedHealthBarColor, index);
                 
                 SpySpawned?.Invoke(agent);
                 onSpySpawned?.Invoke(agent);

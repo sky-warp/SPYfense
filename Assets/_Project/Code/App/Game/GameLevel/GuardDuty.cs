@@ -30,6 +30,7 @@ namespace _Project.Code.App.Game.GameLevel
         private SpyAgent _sightedSpy;
         private Vector2 _sightedPosition;
         private float _sightedDistance = float.PositiveInfinity;
+        private float _shotCooldown;
         private Vector2 _lastSeenPosition;
         private Vector2Int _chasedCell;
         private int _routeIndex;
@@ -85,9 +86,11 @@ namespace _Project.Code.App.Game.GameLevel
         {
             bool hasSighting = !float.IsPositiveInfinity(_sightedDistance);
             _sightedDistance = float.PositiveInfinity;
+            _shotCooldown = Mathf.Max(0f, _shotCooldown - deltaTime);
 
             if (hasSighting)
             {
+                TryShoot(_sightedSpy);
                 Chase(_sightedSpy, _sightedPosition, deltaTime);
                 return;
             }
@@ -132,6 +135,17 @@ namespace _Project.Code.App.Game.GameLevel
             _lastSeenPosition = position;
             _route[_route.Count - 1] = position;
             FollowRoute(deltaTime);
+        }
+
+        private void TryShoot(SpyAgent spy)
+        {
+            if (_shotCooldown > 0f || spy.IsDead)
+            {
+                return;
+            }
+
+            _shotCooldown = _config.GuardShotInterval;
+            spy.TakeShot();
         }
 
         private void StartInvestigation(Vector2 target)

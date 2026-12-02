@@ -10,11 +10,16 @@ namespace _Project.Code.App.Game.Spies
     [DisallowMultipleComponent]
     public sealed class SpyAgent : MonoBehaviour
     {
+        [SerializeField] private Image _healthBar;
+
         private RectTransform _rectTransform;
         private Graphic[] _graphics;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
         private float _stunEndTime;
+        private int _shotsToKill;
+        private int _shotsLeft;
+        private Color _woundedHealthBarColor;
         private bool _initialized;
 
         public Vector2 Position => RectTransform.anchoredPosition;
@@ -35,17 +40,24 @@ namespace _Project.Code.App.Game.Spies
             }
         }
 
-        public void Initialize(float moveSpeed, int spawnOrder)
+        public void Initialize(float moveSpeed, int shotsToKill, Color woundedHealthBarColor, int spawnOrder)
         {
             if (moveSpeed <= 0f)
                 throw new ArgumentOutOfRangeException(nameof(moveSpeed),
                     "Spy movement speed must be greater than zero.");
 
+            if (shotsToKill < 1)
+                throw new ArgumentOutOfRangeException(nameof(shotsToKill), "Spy must need at least one shot to die.");
+
             if (spawnOrder < 0)
                 throw new ArgumentOutOfRangeException(nameof(spawnOrder), "Spy spawn order must be zero or greater.");
 
             _moveSpeed = moveSpeed;
+            _shotsToKill = shotsToKill;
+            _shotsLeft = shotsToKill;
+            _woundedHealthBarColor = woundedHealthBarColor;
             SpawnOrder = spawnOrder;
+            RefreshHealthBar();
             _initialized = true;
         }
 
@@ -58,6 +70,15 @@ namespace _Project.Code.App.Game.Spies
         public void Stun(float duration)
         {
             _stunEndTime = Mathf.Max(_stunEndTime, Time.time + duration);
+        }
+
+        public void TakeShot()
+        {
+            _shotsLeft--;
+            _healthBar.color = _woundedHealthBarColor;
+            RefreshHealthBar();
+            if (_shotsLeft <= 0)
+                Kill();
         }
 
         public void Kill()
@@ -124,6 +145,11 @@ namespace _Project.Code.App.Game.Spies
             {
                 IsMoving = false;
             }
+        }
+
+        private void RefreshHealthBar()
+        {
+            _healthBar.fillAmount = (float)_shotsLeft / _shotsToKill;
         }
     }
 }
