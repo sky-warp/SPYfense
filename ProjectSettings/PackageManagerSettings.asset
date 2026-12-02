@@ -36,6 +36,7 @@ MonoBehaviour:
     m_Name: package.openupm.com
     m_Url: https://package.openupm.com
     m_Scopes:
+    - com.coffee.ui-particle
     - jp.hadashikick.vcontainer
     m_IsDefault: 0
     m_IsUnityRegistry: 0

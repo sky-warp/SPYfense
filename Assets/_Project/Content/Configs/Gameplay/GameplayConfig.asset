@@ -53,6 +53,7 @@ MonoBehaviour:
   <LastKnownPositionPrefab>k__BackingField: {fileID: 36672337090802048, guid: 2714e89676ec64ed5bb085fe2909bfdb, type: 3}
   <LastKnownPositionDuration>k__BackingField: 10
   <LastKnownPositionFadeDuration>k__BackingField: 1
+  <FogMistPrefab>k__BackingField: {fileID: 1951913158119696877, guid: 51d68a5e73f5c43e99491c5454707172, type: 3}
   <AvatarSpeed>k__BackingField: 3
   <AvatarTurnSpeed>k__BackingField: 720
   <AvatarHalfSize>k__BackingField: 0.4

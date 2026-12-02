@@ -1,4 +1,5 @@
 using System;
+using Coffee.UIExtensions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -44,6 +45,9 @@ namespace _Project.Code.Data.Gameplay
         [field: Header("Fog of war")]
         [field: SerializeField] public Color FogColor { get; private set; } = new(0.02f, 0.03f, 0.06f, 0.85f);
         [field: SerializeField, Range(1, 32)] public int FogTexelsPerCell { get; private set; } = 16;
+        [field: SerializeField] public UIParticle FogMistPrefab { get; private set; }
+        [field: SerializeField, Min(0.1f)] public float FogMistEdgeSoftness { get; private set; } = 1f;
+        [field: SerializeField, Min(0f)] public float FogMistMargin { get; private set; } = 2f;
 
         [field: Header("Avatar")]
         [field: SerializeField, Min(0f)] public float AvatarSpeed { get; private set; } = 3f;
