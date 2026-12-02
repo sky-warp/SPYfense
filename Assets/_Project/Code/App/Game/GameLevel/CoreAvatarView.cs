@@ -15,6 +15,7 @@ namespace _Project.Code.App.Game.GameLevel
         private ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private IDisposable _startLevelSubscription;
         private bool _isFollowing;
+        private float _scanEndTime;
 
         [Inject]
         public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config,
@@ -73,8 +74,20 @@ namespace _Project.Code.App.Game.GameLevel
         {
             Vector2 position = _levelView.ToLocal(transform.position);
             float facing = transform.localEulerAngles.z - _config.AvatarFacingOffset;
+
+            if (Time.time < _scanEndTime)
+            {
+                return new VisionCone(position, facing, _config.ScanFieldOfView, _config.ScanRange * _grid.CellSize,
+                    _config.ScanSeesThroughWalls);
+            }
+
             return new VisionCone(position, facing, _config.AvatarFieldOfView,
                 _config.AvatarViewRange * _grid.CellSize);
+        }
+
+        public void Scan(float duration)
+        {
+            _scanEndTime = Time.time + duration;
         }
 
         private void TurnTowards(Vector2 direction)

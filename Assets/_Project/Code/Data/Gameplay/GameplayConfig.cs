@@ -18,7 +18,6 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Range(0f, 1f)] public float TintStrength { get; private set; } = 0.35f;
         [field: SerializeField, Range(0f, 1f)] public float PreviewAlpha { get; private set; } = 0.75f;
         [field: SerializeField, Range(0f, 1f)] public float EmptySlotAlpha { get; private set; } = 0.4f;
-        [field: SerializeField] public string SlotLabelFormat { get; private set; } = "{0}\n\nx{1}";
         [field: SerializeField, Min(0f)] public float PlacePunchScale { get; private set; } = 0.15f;
         [field: SerializeField, Min(0f)] public float PlacePunchDuration { get; private set; } = 0.2f;
         [field: SerializeField, Min(1)] public int GizmoSegments { get; private set; } = 16;
@@ -58,6 +57,14 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Range(1f, 360f)] public float AvatarFieldOfView { get; private set; } = 120f;
         [field: SerializeField, Min(0f)] public float AvatarViewRange { get; private set; } = 2f;
         [field: SerializeField] public Color AvatarGizmoColor { get; private set; } = new(1f, 0.35f, 1f, 1f);
+
+        [field: Header("Abilities")]
+        [field: SerializeField] public AbilitySettings Stun { get; private set; } = new("Stun", "<Mouse>/rightButton");
+        [field: SerializeField] public AbilitySettings Scan { get; private set; } = new("Scan", "<Keyboard>/space");
+        [field: SerializeField, Range(1f, 360f)] public float ScanFieldOfView { get; private set; } = 360f;
+        [field: SerializeField, Min(0f)] public float ScanRange { get; private set; } = 4f;
+        [field: SerializeField] public bool ScanSeesThroughWalls { get; private set; } = true;
+        [field: SerializeField] public Color AbilityCooldownColor { get; private set; } = new(0f, 0f, 0f, 0.6f);
 
         [field: Header("Cheats")]
         [field: SerializeField] public bool CheatsEnabled { get; private set; } = true;

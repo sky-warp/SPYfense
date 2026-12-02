@@ -15,14 +15,12 @@ MonoBehaviour:
   <CellSize>k__BackingField: 100
   <Tools>k__BackingField:
   - <Kind>k__BackingField: 0
-    <DisplayName>k__BackingField: Camera
     <Prefab>k__BackingField: {fileID: 7288129195956079719, guid: c6b5207ced2f447c9860faf2ade78343, type: 3}
     <FacingOffset>k__BackingField: 90
     <FieldOfView>k__BackingField: 100
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 1, g: 0.85, b: 0.2, a: 1}
   - <Kind>k__BackingField: 1
-    <DisplayName>k__BackingField: Guard
     <Prefab>k__BackingField: {fileID: 6801895908615237431, guid: 0a78d496943c34ac692f1651b0fbd09f, type: 3}
     <FacingOffset>k__BackingField: 0
     <FieldOfView>k__BackingField: 60
@@ -33,10 +31,6 @@ MonoBehaviour:
   <TintStrength>k__BackingField: 0.35
   <PreviewAlpha>k__BackingField: 0.75
   <EmptySlotAlpha>k__BackingField: 0.4
-  <SlotLabelFormat>k__BackingField: '{0}
-
-
-    x{1}'
   <PlacePunchScale>k__BackingField: 0.15
   <PlacePunchDuration>k__BackingField: 0.2
   <GizmoSegments>k__BackingField: 16

@@ -14,6 +14,7 @@ namespace _Project.Code.App.Game.Spies
         private Graphic[] _graphics;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
+        private float _stunEndTime;
         private bool _initialized;
 
         public Vector2 Position => RectTransform.anchoredPosition;
@@ -22,6 +23,7 @@ namespace _Project.Code.App.Game.Spies
         public bool IsSpotted { get; private set; }
         public bool IsRevealed { get; private set; } = true;
         public bool IsDead { get; private set; }
+        public bool IsStunned => Time.time < _stunEndTime;
 
         private RectTransform RectTransform
         {
@@ -51,6 +53,11 @@ namespace _Project.Code.App.Game.Spies
         {
             IsSpotted = isSpotted;
             _speedMultiplier = isSpotted ? speedMultiplier : 1f;
+        }
+
+        public void Stun(float duration)
+        {
+            _stunEndTime = Mathf.Max(_stunEndTime, Time.time + duration);
         }
 
         public void Kill()
@@ -101,10 +108,13 @@ namespace _Project.Code.App.Game.Spies
                     cancellationToken.ThrowIfCancellationRequested();
                     if (IsDead)
                         throw new OperationCanceledException("Spy was neutralized.");
-                    RectTransform.anchoredPosition = Vector2.MoveTowards(
-                        RectTransform.anchoredPosition,
-                        destination,
-                        _moveSpeed * _speedMultiplier * Time.deltaTime);
+                    
+                    if (!IsStunned)
+                        RectTransform.anchoredPosition = Vector2.MoveTowards(
+                            RectTransform.anchoredPosition,
+                            destination,
+                            _moveSpeed * _speedMultiplier * Time.deltaTime);
+                    
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 

@@ -18,6 +18,7 @@ namespace _Project.Code.App.Game.GameLevel
         private ToolSettings _settings;
         private RectTransform _preview;
         private ToolPlacement _placement;
+        private string _labelFormat;
         private int _shownStock = -1;
 
         [Inject]
@@ -27,6 +28,11 @@ namespace _Project.Code.App.Game.GameLevel
             _levelView = levelView;
             _config = config;
             _config.TryGetTool(_kind, out _settings);
+        }
+
+        private void Awake()
+        {
+            _labelFormat = _label.text;
         }
 
         private void Update()
@@ -100,8 +106,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             int count = _prepPhase.GetStock(_kind);
             _shownStock = count;
-            string displayName = _settings != null ? _settings.DisplayName : _kind.ToString();
-            _label.text = string.Format(_config.SlotLabelFormat, displayName, count);
+            _label.text = string.Format(_labelFormat, count);
             _canvasGroup.alpha = count > 0 ? 1f : _config.EmptySlotAlpha;
         }
     }

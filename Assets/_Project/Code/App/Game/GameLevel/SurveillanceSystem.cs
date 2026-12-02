@@ -89,6 +89,19 @@ namespace _Project.Code.App.Game.GameLevel
             }
         }
 
+        public void Stun(VisionCone cone, float duration)
+        {
+            RemoveMissingSpies();
+            
+            foreach (SpyAgent spy in _spies)
+            {
+                if (cone.CanSee(_levelView.ToLocal(spy.transform.position), _grid))
+                {
+                    spy.Stun(duration);
+                }
+            }
+        }
+
         public void ToggleFogOfWar()
         {
             _isFogOfWarDisabled = !_isFogOfWarDisabled;
@@ -223,6 +236,7 @@ namespace _Project.Code.App.Game.GameLevel
             for (int index = _spies.Count - 1; index >= 0; index--)
             {
                 SpyAgent spy = _spies[index];
+                
                 if (spy == null || !spy.gameObject.activeInHierarchy)
                 {
                     _spies.RemoveAt(index);

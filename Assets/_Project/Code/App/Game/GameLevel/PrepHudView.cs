@@ -7,6 +7,9 @@ namespace _Project.Code.App.Game.GameLevel
 {
     public sealed class PrepHudView : MonoBehaviour
     {
+        [SerializeField] private GameObject[] _hiddenOnStart;
+        [SerializeField] private GameObject[] _shownOnStart;
+
         private PrepPhase _prepPhase;
         private ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private IDisposable _startLevelSubscription;
@@ -20,6 +23,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Start()
         {
+            SetActive(_shownOnStart, false);
             _startLevelSubscription = _startLevelSubscriber.Subscribe(_ => FinishPrep());
         }
 
@@ -31,7 +35,16 @@ namespace _Project.Code.App.Game.GameLevel
         private void FinishPrep()
         {
             _prepPhase.Finish();
-            gameObject.SetActive(false);
+            SetActive(_hiddenOnStart, false);
+            SetActive(_shownOnStart, true);
+        }
+
+        private static void SetActive(GameObject[] targets, bool isActive)
+        {
+            foreach (GameObject target in targets)
+            {
+                target.SetActive(isActive);
+            }
         }
     }
 }

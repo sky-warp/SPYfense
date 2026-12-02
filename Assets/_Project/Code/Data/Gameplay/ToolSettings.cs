@@ -7,7 +7,6 @@ namespace _Project.Code.Data.Gameplay
     public sealed class ToolSettings
     {
         [field: SerializeField] public ToolKind Kind { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
         [field: SerializeField] public RectTransform Prefab { get; private set; }
         [field: SerializeField] public float FacingOffset { get; private set; }
         [field: SerializeField, Range(1f, 360f)] public float FieldOfView { get; private set; } = 90f;

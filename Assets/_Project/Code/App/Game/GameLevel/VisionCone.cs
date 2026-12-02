@@ -4,22 +4,31 @@ namespace _Project.Code.App.Game.GameLevel
 {
     public readonly struct VisionCone
     {
+        private const float FullCircle = 360f;
+
         public VisionCone(Vector2 origin, float facing, float fieldOfView, float range)
+            : this(origin, facing, fieldOfView, range, false)
+        {
+        }
+
+        public VisionCone(Vector2 origin, float facing, float fieldOfView, float range, bool seesThroughWalls)
         {
             Origin = origin;
             Facing = facing;
             FieldOfView = fieldOfView;
             Range = range;
+            SeesThroughWalls = seesThroughWalls;
         }
 
         public Vector2 Origin { get; }
         public float Facing { get; }
         public float FieldOfView { get; }
         public float Range { get; }
+        public bool SeesThroughWalls { get; }
 
         public VisionCone MoveTo(Vector2 origin, float facing)
         {
-            return new VisionCone(origin, facing, FieldOfView, Range);
+            return new VisionCone(origin, facing, FieldOfView, Range, SeesThroughWalls);
         }
 
         public bool Contains(Vector2 point)
@@ -31,7 +40,7 @@ namespace _Project.Code.App.Game.GameLevel
                 return false;
             }
 
-            if (sqrDistance <= Mathf.Epsilon)
+            if (sqrDistance <= Mathf.Epsilon || FieldOfView >= FullCircle)
             {
                 return true;
             }
@@ -42,7 +51,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool CanSee(Vector2 point, LevelGrid grid)
         {
-            return Contains(point) && grid.HasLineOfSight(Origin, point);
+            return Contains(point) && (SeesThroughWalls || grid.HasLineOfSight(Origin, point));
         }
     }
 }
