@@ -18,7 +18,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly SpyWaveSpawner _spyWaveSpawner;
         private readonly ProjectileSystem _projectiles;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
-        private readonly IPublisher<SpySpottedMessage> _spySpottedPublisher;
+        private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly List<SpyAgent> _spies = new();
         private readonly List<GuardDuty> _guards = new();
         private readonly List<VisionCone> _visionCones = new();
@@ -37,7 +37,7 @@ namespace _Project.Code.App.Game.GameLevel
             SpyWaveSpawner spyWaveSpawner,
             ProjectileSystem projectiles,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
-            IPublisher<SpySpottedMessage> spySpottedPublisher)
+            IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
         {
             _prepPhase = prepPhase;
             _grid = grid;
@@ -47,7 +47,7 @@ namespace _Project.Code.App.Game.GameLevel
             _spyWaveSpawner = spyWaveSpawner;
             _projectiles = projectiles;
             _startLevelSubscriber = startLevelSubscriber;
-            _spySpottedPublisher = spySpottedPublisher;
+            _lastKnownPositionPublisher = lastKnownPositionPublisher;
         }
 
         public bool IsFogOfWarShown => _isWatching && !_isFogOfWarDisabled;
@@ -131,7 +131,7 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 if (watcher.Kind == ToolKind.Guard)
                 {
-                    _guards.Add(new GuardDuty(watcher, _grid, _config, _projectiles));
+                    _guards.Add(new GuardDuty(watcher, _grid, _config, _projectiles, _lastKnownPositionPublisher));
                 }
             }
 
@@ -177,7 +177,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void OnSpotted(Vector2 position, bool isSeenByCamera)
         {
-            _spySpottedPublisher.Publish(new SpySpottedMessage(position));
+            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(position));
             if (isSeenByCamera)
             {
                 DispatchNearestGuard(position);
@@ -220,7 +220,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             foreach (GuardDuty guard in _guards)
             {
-                if (!guard.IsPatrolling)
+                if (!guard.IsAvailable)
                 {
                     continue;
                 }

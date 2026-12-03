@@ -11,25 +11,25 @@ namespace _Project.Code.App.Game.GameLevel
     {
         private GameplayConfig _config;
         private LevelView _levelView;
-        private ISubscriber<SpySpottedMessage> _spySpottedSubscriber;
-        private IDisposable _spySpottedSubscription;
+        private ISubscriber<LastKnownPositionMessage> _lastKnownPositionSubscriber;
+        private IDisposable _lastKnownPositionSubscription;
 
         [Inject]
-        public void Construct(GameplayConfig config, LevelView levelView, ISubscriber<SpySpottedMessage> spySpottedSubscriber)
+        public void Construct(GameplayConfig config, LevelView levelView, ISubscriber<LastKnownPositionMessage> lastKnownPositionSubscriber)
         {
             _config = config;
             _levelView = levelView;
-            _spySpottedSubscriber = spySpottedSubscriber;
+            _lastKnownPositionSubscriber = lastKnownPositionSubscriber;
         }
 
         private void Start()
         {
-            _spySpottedSubscription = _spySpottedSubscriber.Subscribe(message => Show(message.Position));
+            _lastKnownPositionSubscription = _lastKnownPositionSubscriber.Subscribe(message => Show(message.Position));
         }
 
         private void OnDestroy()
         {
-            _spySpottedSubscription?.Dispose();
+            _lastKnownPositionSubscription?.Dispose();
         }
 
         private void Show(Vector2 position)

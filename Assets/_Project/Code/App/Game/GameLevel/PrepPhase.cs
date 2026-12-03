@@ -74,12 +74,12 @@ namespace _Project.Code.App.Game.GameLevel
 
             Vector2 end = route[route.Count - 1];
             float endFacing = QueryStepFacing(route, route.Count - 1, RoutingGuard.Facing);
-            return new ToolPlacement(ToolKind.Guard, end, endFacing, CreateFootprint(ToolKind.Guard, end, size, endFacing), true);
+            return new ToolPlacement(ToolKind.Guard, end, endFacing, CreateFootprint(ToolKind.Guard, end, size, endFacing), IsLongEnough(route));
         }
 
         public bool TryConfirmRoute(Vector2 point)
         {
-            if (!TryBuildRoute(point, _confirmedRoute))
+            if (!TryBuildRoute(point, _confirmedRoute) || !IsLongEnough(_confirmedRoute))
             {
                 return false;
             }
@@ -140,6 +140,11 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return true;
+        }
+
+        private bool IsLongEnough(IReadOnlyList<Vector2> route)
+        {
+            return route.Count - 1 >= _config.GuardMinRouteLength;
         }
 
         private ToolPlacement QueryCamera(Vector2 point, Vector2 size, Rect bounds)

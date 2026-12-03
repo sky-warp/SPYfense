@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
+using MessagePipe;
 using UnityEngine;
 
 namespace _Project.Code.App.Game.GameLevel
@@ -11,7 +12,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             Patrol,
             Investigate,
-            Chase,
+            Aim,
             Return
         }
 
@@ -21,35 +22,41 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly LevelGrid _grid;
         private readonly GameplayConfig _config;
         private readonly ProjectileSystem _projectiles;
+        private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly IReadOnlyList<Vector2> _patrolRoute;
         private readonly float _postFacing;
         private readonly List<Vector2Int> _cells = new();
         private readonly List<Vector2> _route = new();
 
         private GuardMode _mode = GuardMode.Patrol;
-        private SpyAgent _chasedSpy;
+        private SpyAgent _targetSpy;
         private SpyAgent _sightedSpy;
         private Vector2 _sightedPosition;
         private float _sightedDistance = float.PositiveInfinity;
         private float _shotCooldown;
         private Vector2 _lastSeenPosition;
-        private Vector2Int _chasedCell;
         private int _routeIndex;
         private int _patrolIndex;
         private int _patrolStep = 1;
 
-        public GuardDuty(Watcher guard, LevelGrid grid, GameplayConfig config, ProjectileSystem projectiles)
+        public GuardDuty(
+            Watcher guard,
+            LevelGrid grid,
+            GameplayConfig config,
+            ProjectileSystem projectiles,
+            IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
         {
             _guard = guard;
             _grid = grid;
             _config = config;
             _projectiles = projectiles;
+            _lastKnownPositionPublisher = lastKnownPositionPublisher;
             _patrolRoute = guard.PatrolRoute;
             _postFacing = guard.Facing;
         }
 
         public Watcher Guard => _guard;
-        public bool IsPatrolling => _mode == GuardMode.Patrol;
+        public bool IsAvailable => _mode == GuardMode.Patrol || _mode == GuardMode.Return;
 
         public int QueryRouteLength(Vector2 target)
         {
@@ -63,7 +70,7 @@ namespace _Project.Code.App.Game.GameLevel
                 return false;
             }
 
-            float distance = ReferenceEquals(spy, _chasedSpy) ? -1f : (position - _guard.Position).sqrMagnitude;
+            float distance = ReferenceEquals(spy, _targetSpy) ? -1f : (position - _guard.Position).sqrMagnitude;
             if (distance < _sightedDistance)
             {
                 _sightedDistance = distance;
@@ -76,7 +83,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Investigate(Vector2 target)
         {
-            if (!IsPatrolling)
+            if (!IsAvailable)
             {
                 return;
             }
@@ -92,15 +99,13 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (hasSighting)
             {
-                TryShoot(_sightedSpy, _sightedPosition);
-                Chase(_sightedSpy, _sightedPosition, deltaTime);
+                Aim(_sightedSpy, _sightedPosition, deltaTime);
                 return;
             }
 
-            if (_mode == GuardMode.Chase)
+            if (_mode == GuardMode.Aim)
             {
-                _chasedSpy = null;
-                StartInvestigation(_lastSeenPosition);
+                LoseTarget();
             }
 
             if (_mode == GuardMode.Patrol)
@@ -123,20 +128,27 @@ namespace _Project.Code.App.Game.GameLevel
             _mode = GuardMode.Patrol;
         }
 
-        private void Chase(SpyAgent spy, Vector2 position, float deltaTime)
+        private void Aim(SpyAgent spy, Vector2 position, float deltaTime)
         {
-            Vector2Int spyCell = _grid.CellAt(position);
-            if (_mode != GuardMode.Chase || !ReferenceEquals(spy, _chasedSpy) || spyCell != _chasedCell)
+            _mode = GuardMode.Aim;
+            _targetSpy = spy;
+            _lastSeenPosition = position;
+            _guard.MoveTo(_guard.Position, TurnTowards(position - _guard.Position, deltaTime));
+            TryShoot(spy, position);
+        }
+
+        private void LoseTarget()
+        {
+            bool isTargetDead = _targetSpy.IsDead;
+            _targetSpy = null;
+            if (isTargetDead)
             {
-                SetRoute(position);
-                _chasedCell = spyCell;
+                StartReturn();
+                return;
             }
 
-            _mode = GuardMode.Chase;
-            _chasedSpy = spy;
-            _lastSeenPosition = position;
-            _route[_route.Count - 1] = position;
-            FollowRoute(deltaTime);
+            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(_lastSeenPosition));
+            StartInvestigation(_lastSeenPosition);
         }
 
         private void TryShoot(SpyAgent spy, Vector2 target)

@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public readonly struct SpySpottedMessage
+    public readonly struct LastKnownPositionMessage
     {
-        public SpySpottedMessage(Vector2 position)
+        public LastKnownPositionMessage(Vector2 position)
         {
             Position = position;
         }
