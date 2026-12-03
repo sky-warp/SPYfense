@@ -25,44 +25,46 @@ namespace _Project.Code.App.Game.GameLevel
             _levelView = levelView;
             _config = config;
             _startLevelSubscriber = startLevelSubscriber;
+            MovesByKeyboard = config.AvatarMovesByKeyboard;
         }
 
         private void Start()
         {
+            _config.AvatarMoveInput.Enable();
             _startLevelSubscription = _startLevelSubscriber.Subscribe(_ => _isFollowing = true);
         }
 
         private void OnDestroy()
         {
             _startLevelSubscription?.Dispose();
+            _config.AvatarMoveInput.Disable();
         }
 
         private void Update()
         {
-            Pointer pointer = Pointer.current;
-
-            if (!_isFollowing || pointer == null)
+            if (!_isFollowing)
             {
                 return;
             }
 
             float cellSize = _grid.CellSize;
+            float step = _config.AvatarSpeed * cellSize * Time.deltaTime;
 
             Vector2 position = _levelView.ToLocal(transform.position);
-            Vector2 cursor = _levelView.ScreenToLocal(pointer.position.ReadValue());
-            Vector2 toCursor = cursor - position;
+            Vector2 offset = MovesByKeyboard
+                ? _config.AvatarMoveInput.ReadValue<Vector2>() * step
+                : QueryCursorOffset(position, step);
 
-            if (toCursor.magnitude <= _config.AvatarStopDistance * cellSize)
+            if (offset == Vector2.zero)
             {
                 return;
             }
 
-            Vector2 target = Vector2.MoveTowards(position, cursor, _config.AvatarSpeed * cellSize * Time.deltaTime);
             Vector2 halfExtents = new(_config.AvatarHalfSize * cellSize, _config.AvatarHalfSize * cellSize);
 
-            transform.position = _levelView.ToWorld(_grid.Slide(position, target, halfExtents));
+            transform.position = _levelView.ToWorld(_grid.Slide(position, position + offset, halfExtents));
 
-            TurnTowards(toCursor);
+            TurnTowards(offset);
         }
 
         private void OnDrawGizmos()
@@ -74,6 +76,8 @@ namespace _Project.Code.App.Game.GameLevel
 
             _levelView.DrawViewCone(QueryCone(), _config.AvatarGizmoColor);
         }
+
+        public bool MovesByKeyboard { get; set; }
 
         public VisionCone QueryCone()
         {
@@ -93,6 +97,23 @@ namespace _Project.Code.App.Game.GameLevel
         public void Scan(float duration)
         {
             _scanEndTime = Time.time + duration;
+        }
+
+        private Vector2 QueryCursorOffset(Vector2 position, float step)
+        {
+            Pointer pointer = Pointer.current;
+            if (pointer == null)
+            {
+                return Vector2.zero;
+            }
+
+            Vector2 toCursor = _levelView.ScreenToLocal(pointer.position.ReadValue()) - position;
+            if (toCursor.magnitude <= _config.AvatarStopDistance * _grid.CellSize)
+            {
+                return Vector2.zero;
+            }
+
+            return Vector2.ClampMagnitude(toCursor, step);
         }
 
         private void TurnTowards(Vector2 direction)
