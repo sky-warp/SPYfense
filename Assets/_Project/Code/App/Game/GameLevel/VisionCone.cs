@@ -53,5 +53,18 @@ namespace _Project.Code.App.Game.GameLevel
         {
             return Contains(point) && (SeesThroughWalls || grid.HasLineOfSight(Origin, point));
         }
+
+        public Vector2 QueryReach(float angle, LevelGrid grid)
+        {
+            Vector2 direction = ToDirection(angle);
+            float distance = SeesThroughWalls ? Range : grid.QuerySightDistance(Origin, direction, Range);
+            return Origin + direction * distance;
+        }
+
+        public static Vector2 ToDirection(float angle)
+        {
+            float radians = angle * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+        }
     }
 }

@@ -191,13 +191,13 @@ namespace _Project.Code.App.Game.GameLevel
             float firstAngle = cone.Facing - cone.FieldOfView * 0.5f;
             int segments = _config.GizmoSegments;
             Vector3 origin = ToWorld(cone.Origin);
-            Vector3 previous = ToWorld(cone.Origin + Direction(firstAngle) * cone.Range);
+            Vector3 previous = ToWorld(cone.Origin + VisionCone.ToDirection(firstAngle) * cone.Range);
             Gizmos.DrawLine(origin, previous);
 
             for (int segment = 1; segment <= segments; segment++)
             {
                 float angle = firstAngle + cone.FieldOfView * segment / segments;
-                Vector3 next = ToWorld(cone.Origin + Direction(angle) * cone.Range);
+                Vector3 next = ToWorld(cone.Origin + VisionCone.ToDirection(angle) * cone.Range);
                 Gizmos.DrawLine(previous, next);
                 previous = next;
             }
@@ -393,12 +393,6 @@ namespace _Project.Code.App.Game.GameLevel
             Keyboard keyboard = Keyboard.current;
             return (mouse != null && mouse.rightButton.wasPressedThisFrame) ||
                    (keyboard != null && keyboard.escapeKey.wasPressedThisFrame);
-        }
-
-        private static Vector2 Direction(float angle)
-        {
-            float radians = angle * Mathf.Deg2Rad;
-            return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
         }
     }
 }

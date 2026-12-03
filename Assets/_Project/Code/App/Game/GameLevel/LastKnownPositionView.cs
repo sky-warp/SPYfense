@@ -15,7 +15,8 @@ namespace _Project.Code.App.Game.GameLevel
         private IDisposable _lastKnownPositionSubscription;
 
         [Inject]
-        public void Construct(GameplayConfig config, LevelView levelView, ISubscriber<LastKnownPositionMessage> lastKnownPositionSubscriber)
+        public void Construct(GameplayConfig config, LevelView levelView,
+            ISubscriber<LastKnownPositionMessage> lastKnownPositionSubscriber)
         {
             _config = config;
             _levelView = levelView;
@@ -43,12 +44,14 @@ namespace _Project.Code.App.Game.GameLevel
             hologram.position = _levelView.ToWorld(position);
 
             CanvasGroup canvasGroup = hologram.GetComponent<CanvasGroup>();
+
             if (canvasGroup == null)
             {
                 canvasGroup = hologram.gameObject.AddComponent<CanvasGroup>();
             }
 
             float fadeDuration = Mathf.Min(_config.LastKnownPositionFadeDuration, _config.LastKnownPositionDuration);
+
             DOTween
                 .To(() => canvasGroup.alpha, alpha => canvasGroup.alpha = alpha, 0f, fadeDuration)
                 .SetDelay(_config.LastKnownPositionDuration - fadeDuration)

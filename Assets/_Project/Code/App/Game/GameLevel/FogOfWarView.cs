@@ -1,36 +1,24 @@
-using System;
 using System.Collections.Generic;
 using _Project.Code.Data.Gameplay;
-using Coffee.UIExtensions;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    [RequireComponent(typeof(RawImage))]
-    public sealed class FogOfWarView : MonoBehaviour
+    [RequireComponent(typeof(Mask))]
+    public sealed class FogOfWarView : Graphic
     {
-        private static readonly Color32 FoggedTexel = new(255, 255, 255, 255);
-        private static readonly Color32 ClearTexel = new(255, 255, 255, 0);
-        private static readonly int FogMistMaskId = Shader.PropertyToID("_FogMistMask");
-        private static readonly int FogMistRectId = Shader.PropertyToID("_FogMistRect");
-        private static readonly int FogMistLodId = Shader.PropertyToID("_FogMistLod");
+        private const int VisionMaskStencil = 1;
 
-        private readonly Vector3[] _corners = new Vector3[4];
+        [SerializeField] private MaskableGraphic _shade;
 
         private LevelGrid _grid;
         private LevelView _levelView;
         private GameplayConfig _config;
         private SurveillanceSystem _surveillanceSystem;
-
-        private RawImage _image;
-        private Texture2D _texture;
-        private Color32[] _coveredTexels;
-        private Color32[] _texels;
-        private Rect _area;
-        private Vector2 _texelSize;
-        private UIParticle _mist;
+        private Material _shadeMaterial;
 
         [Inject]
         public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config, SurveillanceSystem surveillanceSystem)
@@ -41,143 +29,94 @@ namespace _Project.Code.App.Game.GameLevel
             _surveillanceSystem = surveillanceSystem;
         }
 
-        private void Start()
+        protected override void Start()
         {
-            _area = _levelView.QueryRect((RectTransform)transform);
-            float texelLength = _grid.CellSize / _config.FogTexelsPerCell;
-            int width = Mathf.Max(1, Mathf.CeilToInt(_area.width / texelLength));
-            int height = Mathf.Max(1, Mathf.CeilToInt(_area.height / texelLength));
-            _texelSize = new Vector2(_area.width / width, _area.height / height);
-
-            _texture = new Texture2D(width, height, TextureFormat.RGBA32, true)
-            {
-                filterMode = FilterMode.Trilinear,
-                wrapMode = TextureWrapMode.Clamp
-            };
-            _texels = new Color32[width * height];
-            _coveredTexels = CreateCoveredTexels(width, height);
-
-            _image = GetComponent<RawImage>();
-            _image.texture = _texture;
-            _image.color = _config.FogColor;
-
-            float mistLod = Mathf.Log(_config.FogTexelsPerCell * _config.FogMistEdgeSoftness, 2f);
-            Shader.SetGlobalTexture(FogMistMaskId, _texture);
-            Shader.SetGlobalFloat(FogMistLodId, Mathf.Max(0f, mistLod));
-            _mist = CreateMist();
-        }
-
-        private void LateUpdate()
-        {
-            bool isShown = _surveillanceSystem.IsFogOfWarShown;
-            _image.enabled = isShown;
-            ShowMist(isShown);
-            if (!isShown)
+            base.Start();
+            if (!Application.isPlaying)
             {
                 return;
             }
 
-            Array.Copy(_coveredTexels, _texels, _texels.Length);
+            _shadeMaterial = StencilMaterial.Add(_shade.material, VisionMaskStencil, StencilOp.Keep,
+                CompareFunction.NotEqual, ColorWriteMask.All, VisionMaskStencil, 0);
+            _shade.color = _config.FogColor;
+            _shade.maskable = false;
+            _shade.material = _shadeMaterial;
+        }
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying)
+            {
+                return;
+            }
+
+            bool isShown = IsShown;
+            _shade.enabled = isShown;
+            if (isShown)
+            {
+                SetVerticesDirty();
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            StencilMaterial.Remove(_shadeMaterial);
+            base.OnDestroy();
+        }
+
+        private bool IsShown => _surveillanceSystem != null && _surveillanceSystem.IsFogOfWarShown;
+
+        protected override void OnPopulateMesh(VertexHelper vertices)
+        {
+            vertices.Clear();
+            if (!IsShown)
+            {
+                return;
+            }
+
+            Matrix4x4 levelToLocal = rectTransform.worldToLocalMatrix * _levelView.transform.localToWorldMatrix;
+            AddRoom(vertices, levelToLocal);
             IReadOnlyList<VisionCone> cones = _surveillanceSystem.QueryVisionCones();
             for (int index = 0; index < cones.Count; index++)
             {
-                ClearVisibleTexels(cones[index]);
-            }
-
-            _texture.SetPixels32(_texels);
-            _texture.Apply(true);
-            PushMistRect();
-        }
-
-        private void OnDestroy()
-        {
-            Destroy(_texture);
-        }
-
-        private UIParticle CreateMist()
-        {
-            if (_config.FogMistPrefab == null)
-            {
-                return null;
-            }
-
-            UIParticle mist = Instantiate(_config.FogMistPrefab, transform);
-            mist.transform.position = _levelView.ToWorld(_area.center);
-            mist.scale = _grid.CellSize;
-
-            float margin = _config.FogMistMargin * 2f;
-            Vector3 emitterSize = new(_area.width / _grid.CellSize + margin, _area.height / _grid.CellSize + margin, 1f);
-            foreach (ParticleSystem system in mist.GetComponentsInChildren<ParticleSystem>(true))
-            {
-                ParticleSystem.ShapeModule shape = system.shape;
-                shape.scale = emitterSize;
-            }
-
-            mist.gameObject.SetActive(false);
-            return mist;
-        }
-
-        private void ShowMist(bool isShown)
-        {
-            if (_mist != null && _mist.gameObject.activeSelf != isShown)
-            {
-                _mist.gameObject.SetActive(isShown);
+                AddCone(vertices, cones[index], levelToLocal);
             }
         }
 
-        private void PushMistRect()
+        private void AddRoom(VertexHelper vertices, Matrix4x4 levelToLocal)
         {
-            Transform canvasTransform = _image.canvas.rootCanvas.transform;
-            _image.rectTransform.GetWorldCorners(_corners);
-            Vector3 min = canvasTransform.InverseTransformPoint(_corners[0]);
-            Vector3 max = canvasTransform.InverseTransformPoint(_corners[2]);
-            Shader.SetGlobalVector(FogMistRectId, new Vector4(min.x, min.y, 1f / (max.x - min.x), 1f / (max.y - min.y)));
+            Rect room = _grid.RoomRect;
+            int firstIndex = vertices.currentVertCount;
+            AddVertex(vertices, levelToLocal, room.min);
+            AddVertex(vertices, levelToLocal, new Vector2(room.xMin, room.yMax));
+            AddVertex(vertices, levelToLocal, room.max);
+            AddVertex(vertices, levelToLocal, new Vector2(room.xMax, room.yMin));
+            vertices.AddTriangle(firstIndex, firstIndex + 1, firstIndex + 2);
+            vertices.AddTriangle(firstIndex + 2, firstIndex + 3, firstIndex);
         }
 
-        private Color32[] CreateCoveredTexels(int width, int height)
+        private void AddCone(VertexHelper vertices, VisionCone cone, Matrix4x4 levelToLocal)
         {
-            Color32[] texels = new Color32[width * height];
-            for (int y = 0; y < height; y++)
+            int rayCount = Mathf.CeilToInt(cone.FieldOfView / _config.FogRayAngle);
+            float firstAngle = cone.Facing - cone.FieldOfView * 0.5f;
+            int originIndex = vertices.currentVertCount;
+            AddVertex(vertices, levelToLocal, cone.Origin);
+
+            for (int ray = 0; ray <= rayCount; ray++)
             {
-                for (int x = 0; x < width; x++)
+                float angle = firstAngle + cone.FieldOfView * ray / rayCount;
+                AddVertex(vertices, levelToLocal, cone.QueryReach(angle, _grid));
+                if (ray > 0)
                 {
-                    bool isRoom = _grid.IsRoom(_grid.CellAt(TexelCenter(x, y)));
-                    texels[y * width + x] = isRoom ? ClearTexel : FoggedTexel;
-                }
-            }
-
-            return texels;
-        }
-
-        private void ClearVisibleTexels(VisionCone cone)
-        {
-            int width = _texture.width;
-            int height = _texture.height;
-            int xMin = ToTexel(cone.Origin.x - cone.Range - _area.xMin, _texelSize.x, width);
-            int xMax = ToTexel(cone.Origin.x + cone.Range - _area.xMin, _texelSize.x, width);
-            int yMin = ToTexel(cone.Origin.y - cone.Range - _area.yMin, _texelSize.y, height);
-            int yMax = ToTexel(cone.Origin.y + cone.Range - _area.yMin, _texelSize.y, height);
-
-            for (int y = yMin; y <= yMax; y++)
-            {
-                for (int x = xMin; x <= xMax; x++)
-                {
-                    if (cone.CanSee(TexelCenter(x, y), _grid))
-                    {
-                        _texels[y * width + x] = ClearTexel;
-                    }
+                    vertices.AddTriangle(originIndex, originIndex + ray, originIndex + ray + 1);
                 }
             }
         }
 
-        private Vector2 TexelCenter(int x, int y)
+        private void AddVertex(VertexHelper vertices, Matrix4x4 levelToLocal, Vector2 point)
         {
-            return new Vector2(_area.xMin + (x + 0.5f) * _texelSize.x, _area.yMin + (y + 0.5f) * _texelSize.y);
-        }
-
-        private static int ToTexel(float offset, float texelLength, int texelCount)
-        {
-            return Mathf.Clamp(Mathf.FloorToInt(offset / texelLength), 0, texelCount - 1);
+            vertices.AddVert(levelToLocal.MultiplyPoint3x4(point), color, Vector4.zero);
         }
     }
 }

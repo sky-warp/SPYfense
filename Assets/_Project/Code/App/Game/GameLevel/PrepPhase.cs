@@ -10,7 +10,9 @@ namespace _Project.Code.App.Game.GameLevel
 
         private readonly LevelGrid _grid;
         private readonly GameplayConfig _config;
+        
         private readonly Dictionary<ToolKind, int> _stock = new();
+        
         private readonly List<Watcher> _watchers = new();
         private readonly List<Vector2Int> _routeCells = new();
         private readonly List<Vector2> _confirmedRoute = new();
@@ -48,14 +50,18 @@ namespace _Project.Code.App.Game.GameLevel
         public bool TryPlace(ToolPlacement placement, out Watcher watcher)
         {
             watcher = null;
+            
             if (!placement.IsValid || !CanDrag(placement.Kind) || OverlapsPlaced(placement.Footprint))
             {
                 return false;
             }
 
             _stock[placement.Kind] = GetStock(placement.Kind) - 1;
-            watcher = new Watcher(placement.Kind, CreateCone(placement.Kind, placement.Position, placement.Angle), placement.Footprint);
+            
+            watcher = new Watcher(placement.Kind, CreateCone(placement.Kind, placement.Position, placement.Angle),
+                placement.Footprint);
             _watchers.Add(watcher);
+            
             if (placement.Kind == ToolKind.Guard)
             {
                 RoutingGuard = watcher;
@@ -74,7 +80,9 @@ namespace _Project.Code.App.Game.GameLevel
 
             Vector2 end = route[route.Count - 1];
             float endFacing = QueryStepFacing(route, route.Count - 1, RoutingGuard.Facing);
-            return new ToolPlacement(ToolKind.Guard, end, endFacing, CreateFootprint(ToolKind.Guard, end, size, endFacing), IsLongEnough(route));
+            
+            return new ToolPlacement(ToolKind.Guard, end, endFacing,
+                CreateFootprint(ToolKind.Guard, end, size, endFacing), IsLongEnough(route));
         }
 
         public bool TryConfirmRoute(Vector2 point)
@@ -85,8 +93,10 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             Watcher guard = RoutingGuard;
+           
             guard.SetPatrolRoute(_confirmedRoute);
             guard.MoveTo(guard.Position, QueryStepFacing(_confirmedRoute, 1, guard.Facing));
+            
             RoutingGuard = null;
             return true;
         }
@@ -100,6 +110,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             _watchers.Remove(RoutingGuard);
             _stock[ToolKind.Guard] = GetStock(ToolKind.Guard) + 1;
+            
             RoutingGuard = null;
         }
 
@@ -150,7 +161,8 @@ namespace _Project.Code.App.Game.GameLevel
         private ToolPlacement QueryCamera(Vector2 point, Vector2 size, Rect bounds)
         {
             float cellSize = _grid.CellSize;
-            if (!_grid.TryFindWallEdge(point, _config.CameraSnapDistance * cellSize, out Vector2 wallPoint, out Vector2 inward))
+            if (!_grid.TryFindWallEdge(point, _config.CameraSnapDistance * cellSize, out Vector2 wallPoint,
+                    out Vector2 inward))
             {
                 return CreateFree(ToolKind.Camera, point, size, 0f, bounds);
             }
@@ -158,7 +170,8 @@ namespace _Project.Code.App.Game.GameLevel
             Vector2 position = wallPoint + inward * (_config.CameraWallInset * cellSize);
             float angle = Mathf.Atan2(inward.y, inward.x) * Mathf.Rad2Deg;
             Rect footprint = CreateFootprint(ToolKind.Camera, position, size, angle);
-            bool isValid = Contains(bounds, footprint) && !footprint.Overlaps(_grid.RoomRect) && !OverlapsPlaced(footprint);
+            bool isValid = Contains(bounds, footprint) && !footprint.Overlaps(_grid.RoomRect) &&
+                           !OverlapsPlaced(footprint);
             return new ToolPlacement(ToolKind.Camera, position, angle, footprint, isValid);
         }
 
@@ -226,7 +239,8 @@ namespace _Project.Code.App.Game.GameLevel
 
         private static Vector2 ClampCenter(Vector2 point, Vector2 size, Rect area)
         {
-            return new Vector2(ClampAxis(point.x, size.x, area.xMin, area.xMax), ClampAxis(point.y, size.y, area.yMin, area.yMax));
+            return new Vector2(ClampAxis(point.x, size.x, area.xMin, area.xMax),
+                ClampAxis(point.y, size.y, area.yMin, area.yMax));
         }
 
         private static float ClampAxis(float value, float size, float min, float max)

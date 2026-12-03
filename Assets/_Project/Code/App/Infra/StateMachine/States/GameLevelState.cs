@@ -27,7 +27,8 @@ namespace _Project.Code.App.Infra.StateMachine.States
         public async UniTask Enter()
         {
             await _sceneManager.LoadLevel();
-            _restartLevelSubscription = _restartLevelSubscriber.Subscribe(_ => _stateMachine.EnterState<GameLevelState>().Forget());
+            _restartLevelSubscription =
+                _restartLevelSubscriber.Subscribe(_ => _stateMachine.EnterState<GameLevelState>().Forget());
         }
 
         public void Exit()

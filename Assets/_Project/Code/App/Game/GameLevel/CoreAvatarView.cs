@@ -40,15 +40,18 @@ namespace _Project.Code.App.Game.GameLevel
         private void Update()
         {
             Pointer pointer = Pointer.current;
+
             if (!_isFollowing || pointer == null)
             {
                 return;
             }
 
             float cellSize = _grid.CellSize;
+
             Vector2 position = _levelView.ToLocal(transform.position);
             Vector2 cursor = _levelView.ScreenToLocal(pointer.position.ReadValue());
             Vector2 toCursor = cursor - position;
+
             if (toCursor.magnitude <= _config.AvatarStopDistance * cellSize)
             {
                 return;
@@ -56,7 +59,9 @@ namespace _Project.Code.App.Game.GameLevel
 
             Vector2 target = Vector2.MoveTowards(position, cursor, _config.AvatarSpeed * cellSize * Time.deltaTime);
             Vector2 halfExtents = new(_config.AvatarHalfSize * cellSize, _config.AvatarHalfSize * cellSize);
+
             transform.position = _levelView.ToWorld(_grid.Slide(position, target, halfExtents));
+
             TurnTowards(toCursor);
         }
 
@@ -93,6 +98,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void TurnTowards(Vector2 direction)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + _config.AvatarFacingOffset;
+
             Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
             transform.localRotation = Quaternion.RotateTowards(transform.localRotation, targetRotation,
                 _config.AvatarTurnSpeed * Time.deltaTime);

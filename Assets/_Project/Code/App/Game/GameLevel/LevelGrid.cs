@@ -7,7 +7,6 @@ namespace _Project.Code.App.Game.GameLevel
     public sealed class LevelGrid
     {
         private const float MaxStepInCells = 0.45f;
-        private const float SightStepInCells = 0.25f;
 
         private static readonly Vector2Int[] Directions = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
 
@@ -73,20 +72,45 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool HasLineOfSight(Vector2 from, Vector2 to)
         {
-            Vector2 offset = to - from;
-            float distance = offset.magnitude;
-            Vector2 direction = distance > Mathf.Epsilon ? offset / distance : Vector2.zero;
-            float step = CellSize * SightStepInCells;
+            float distance = Vector2.Distance(from, to);
+            return IsWalkable(CellAt(to)) && QuerySightDistance(from, (to - from).normalized, distance) >= distance;
+        }
 
-            for (float travelled = step; travelled < distance; travelled += step)
+        public float QuerySightDistance(Vector2 origin, Vector2 direction, float maxDistance)
+        {
+            Vector2Int cell = CellAt(origin);
+            Vector2Int step = new(direction.x >= 0f ? 1 : -1, direction.y >= 0f ? 1 : -1);
+            float nextX = QueryBoundaryDistance(origin.x, cell.x, step.x, direction.x);
+            float nextY = QueryBoundaryDistance(origin.y, cell.y, step.y, direction.y);
+            float cellCrossX = QueryCellCrossDistance(direction.x);
+            float cellCrossY = QueryCellCrossDistance(direction.y);
+
+            while (true)
             {
-                if (!IsWalkable(CellAt(from + direction * travelled)))
+                float travelled;
+                if (nextX < nextY)
                 {
-                    return false;
+                    travelled = nextX;
+                    cell.x += step.x;
+                    nextX += cellCrossX;
+                }
+                else
+                {
+                    travelled = nextY;
+                    cell.y += step.y;
+                    nextY += cellCrossY;
+                }
+
+                if (travelled >= maxDistance)
+                {
+                    return maxDistance;
+                }
+
+                if (!IsWalkable(cell))
+                {
+                    return travelled;
                 }
             }
-
-            return IsWalkable(CellAt(to));
         }
 
         public bool TryFindPath(Vector2Int start, Vector2Int goal, List<Vector2Int> path)
@@ -231,6 +255,21 @@ namespace _Project.Code.App.Game.GameLevel
             path.Add(start);
             path.Reverse();
             return true;
+        }
+
+        private float QueryBoundaryDistance(float origin, int cell, int step, float direction)
+        {
+            if (direction == 0f)
+            {
+                return float.PositiveInfinity;
+            }
+
+            return ((cell + 0.5f * step) * CellSize - origin) / direction;
+        }
+
+        private float QueryCellCrossDistance(float direction)
+        {
+            return direction == 0f ? float.PositiveInfinity : CellSize / Mathf.Abs(direction);
         }
 
         private bool IsPassable(Vector2Int cell, bool canCrossRoom)

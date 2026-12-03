@@ -24,17 +24,22 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly ProjectileSystem _projectiles;
         private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly IReadOnlyList<Vector2> _patrolRoute;
-        private readonly float _postFacing;
+
         private readonly List<Vector2Int> _cells = new();
         private readonly List<Vector2> _route = new();
 
         private GuardMode _mode = GuardMode.Patrol;
+
         private SpyAgent _targetSpy;
         private SpyAgent _sightedSpy;
+
         private Vector2 _sightedPosition;
+        private Vector2 _lastSeenPosition;
+
         private float _sightedDistance = float.PositiveInfinity;
         private float _shotCooldown;
-        private Vector2 _lastSeenPosition;
+        private readonly float _postFacing;
+
         private int _routeIndex;
         private int _patrolIndex;
         private int _patrolStep = 1;
@@ -71,6 +76,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             float distance = ReferenceEquals(spy, _targetSpy) ? -1f : (position - _guard.Position).sqrMagnitude;
+            
             if (distance < _sightedDistance)
             {
                 _sightedDistance = distance;
