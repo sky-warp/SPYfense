@@ -16,6 +16,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private LevelStartButtonView _levelStartButtonView;
         [SerializeField] private LevelBoard _levelBoard;
         [SerializeField] private SpyConfig _spyConfig;
+        [SerializeField] private ProjectileConfig _projectileConfig;
         [SerializeField] private SpySpawnConfig _spySpawnConfig;
         [SerializeField] private GameOverView _gameOverView;
         [SerializeField] private LevelConfig _levelConfig;
@@ -38,6 +39,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_levelBoard);
             builder.RegisterComponent(_gameOverView);
             builder.RegisterInstance(_spyConfig);
+            builder.RegisterInstance(_projectileConfig);
             builder.RegisterInstance(_spySpawnConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped);
@@ -67,6 +69,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_lastKnownPositionView);
             builder.RegisterComponent(_fogOfWarView);
             builder.RegisterComponent(_restartButtonView);
+            builder.Register<ProjectileSystem>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<LevelCheats>(Lifetime.Scoped);
 

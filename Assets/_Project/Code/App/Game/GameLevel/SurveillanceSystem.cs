@@ -16,6 +16,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly CoreAvatarView _coreAvatarView;
         private readonly GameplayConfig _config;
         private readonly SpyWaveSpawner _spyWaveSpawner;
+        private readonly ProjectileSystem _projectiles;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private readonly IPublisher<SpySpottedMessage> _spySpottedPublisher;
         private readonly List<SpyAgent> _spies = new();
@@ -34,6 +35,7 @@ namespace _Project.Code.App.Game.GameLevel
             CoreAvatarView coreAvatarView,
             GameplayConfig config,
             SpyWaveSpawner spyWaveSpawner,
+            ProjectileSystem projectiles,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
             IPublisher<SpySpottedMessage> spySpottedPublisher)
         {
@@ -43,6 +45,7 @@ namespace _Project.Code.App.Game.GameLevel
             _coreAvatarView = coreAvatarView;
             _config = config;
             _spyWaveSpawner = spyWaveSpawner;
+            _projectiles = projectiles;
             _startLevelSubscriber = startLevelSubscriber;
             _spySpottedPublisher = spySpottedPublisher;
         }
@@ -87,6 +90,8 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 guard.Tick(deltaTime);
             }
+
+            _projectiles.Tick(deltaTime, _spies);
         }
 
         public void Stun(VisionCone cone, float duration)
@@ -126,7 +131,7 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 if (watcher.Kind == ToolKind.Guard)
                 {
-                    _guards.Add(new GuardDuty(watcher, _grid, _config));
+                    _guards.Add(new GuardDuty(watcher, _grid, _config, _projectiles));
                 }
             }
 

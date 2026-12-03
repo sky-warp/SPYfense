@@ -20,6 +20,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly Watcher _guard;
         private readonly LevelGrid _grid;
         private readonly GameplayConfig _config;
+        private readonly ProjectileSystem _projectiles;
         private readonly IReadOnlyList<Vector2> _patrolRoute;
         private readonly float _postFacing;
         private readonly List<Vector2Int> _cells = new();
@@ -37,11 +38,12 @@ namespace _Project.Code.App.Game.GameLevel
         private int _patrolIndex;
         private int _patrolStep = 1;
 
-        public GuardDuty(Watcher guard, LevelGrid grid, GameplayConfig config)
+        public GuardDuty(Watcher guard, LevelGrid grid, GameplayConfig config, ProjectileSystem projectiles)
         {
             _guard = guard;
             _grid = grid;
             _config = config;
+            _projectiles = projectiles;
             _patrolRoute = guard.PatrolRoute;
             _postFacing = guard.Facing;
         }
@@ -90,7 +92,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (hasSighting)
             {
-                TryShoot(_sightedSpy);
+                TryShoot(_sightedSpy, _sightedPosition);
                 Chase(_sightedSpy, _sightedPosition, deltaTime);
                 return;
             }
@@ -137,7 +139,7 @@ namespace _Project.Code.App.Game.GameLevel
             FollowRoute(deltaTime);
         }
 
-        private void TryShoot(SpyAgent spy)
+        private void TryShoot(SpyAgent spy, Vector2 target)
         {
             if (_shotCooldown > 0f || spy.IsDead)
             {
@@ -145,7 +147,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             _shotCooldown = _config.GuardShotInterval;
-            spy.TakeShot();
+            _projectiles.Fire(_guard.Position, target);
         }
 
         private void StartInvestigation(Vector2 target)
@@ -191,7 +193,8 @@ namespace _Project.Code.App.Game.GameLevel
         {
             if (MoveTowards(_patrolRoute[0], deltaTime))
             {
-                _guard.MoveTo(_guard.Position, Mathf.MoveTowardsAngle(_guard.Facing, _postFacing, _config.GuardTurnSpeed * deltaTime));
+                _guard.MoveTo(_guard.Position,
+                    Mathf.MoveTowardsAngle(_guard.Facing, _postFacing, _config.GuardTurnSpeed * deltaTime));
             }
         }
 
