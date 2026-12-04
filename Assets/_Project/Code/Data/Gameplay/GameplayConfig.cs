@@ -111,8 +111,6 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField]
         public bool CheatsEnabled { get; private set; } = true;
 
-        [field: SerializeField] public Key FogOfWarCheatKey { get; private set; } = Key.Backquote;
-
         public bool TryGetTool(ToolKind kind, out ToolSettings settings)
         {
             foreach (ToolSettings tool in Tools)

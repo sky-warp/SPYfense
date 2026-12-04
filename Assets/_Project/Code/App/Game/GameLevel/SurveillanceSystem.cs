@@ -26,7 +26,6 @@ namespace _Project.Code.App.Game.GameLevel
         private IDisposable _startLevelSubscription;
         private VisionCone _avatarCone;
         private bool _isWatching;
-        private bool _isFogOfWarDisabled;
 
         public SurveillanceSystem(
             PrepPhase prepPhase,
@@ -50,7 +49,9 @@ namespace _Project.Code.App.Game.GameLevel
             _lastKnownPositionPublisher = lastKnownPositionPublisher;
         }
 
-        public bool IsFogOfWarShown => _isWatching && !_isFogOfWarDisabled;
+        public bool IsFogOfWarEnabled { get; set; } = true;
+
+        public bool IsFogOfWarShown => _isWatching && IsFogOfWarEnabled;
 
         public void Initialize()
         {
@@ -107,11 +108,6 @@ namespace _Project.Code.App.Game.GameLevel
             }
         }
 
-        public void ToggleFogOfWar()
-        {
-            _isFogOfWarDisabled = !_isFogOfWarDisabled;
-        }
-
         public IReadOnlyList<VisionCone> QueryVisionCones()
         {
             _visionCones.Clear();
@@ -158,7 +154,7 @@ namespace _Project.Code.App.Game.GameLevel
                 }
             }
 
-            spy.Reveal(isSeen || _isFogOfWarDisabled || _grid.IsRoom(_grid.CellAt(position)));
+            spy.Reveal(isSeen || !IsFogOfWarEnabled || _grid.IsRoom(_grid.CellAt(position)));
         }
 
         private bool IsTouchedByGuard(Vector2 position)

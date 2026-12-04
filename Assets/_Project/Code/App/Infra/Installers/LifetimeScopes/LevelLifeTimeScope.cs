@@ -28,7 +28,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private FogOfWarView _fogOfWarView;
         [SerializeField] private RestartButtonView _restartButtonView;
         [SerializeField] private AbilityBarView _abilityBarView;
-        [SerializeField] private MovementCheatView _movementCheatView;
+        [SerializeField] private CheatsView _cheatsView;
         [SerializeField] private TargetItem _targetItem;
 
         protected override void Configure(IContainerBuilder builder)
@@ -74,8 +74,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_restartButtonView);
             builder.Register<ProjectileSystem>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
-            builder.RegisterEntryPoint<LevelCheats>(Lifetime.Scoped);
-            builder.RegisterComponent(_movementCheatView);
+            builder.RegisterComponent(_cheatsView);
 
             builder.RegisterComponent(_abilityBarView);
             builder.RegisterEntryPoint<CoreAbilities>(Lifetime.Scoped);
