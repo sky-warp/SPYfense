@@ -12,8 +12,6 @@ namespace _Project.Code.App.Game.GameLevel
     public sealed class LevelView : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] private Canvas _rootCanvas;
-        [SerializeField] private RectTransform _tileContainer;
-        [SerializeField] private RectTransform _targetRoom;
         [SerializeField] private RectTransform _placedTools;
         [SerializeField] private RectTransform _dragLayer;
 
@@ -65,25 +63,6 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 ShowPatrolDots();
             }
-        }
-
-        public IReadOnlyList<Vector2> QueryTileCenters()
-        {
-            List<Vector2> centers = new(_tileContainer.childCount);
-            foreach (Transform child in _tileContainer)
-            {
-                if (child.gameObject.activeSelf && child is RectTransform tile)
-                {
-                    centers.Add(ToLocal(tile.TransformPoint(tile.rect.center)));
-                }
-            }
-
-            return centers;
-        }
-
-        public Rect QueryRoomRect()
-        {
-            return QueryRect(_targetRoom);
         }
 
         public Rect QueryBounds()

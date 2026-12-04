@@ -26,6 +26,7 @@ namespace _Project.Code.App.Game.GameLevel
             _config = config;
             _startLevelSubscriber = startLevelSubscriber;
             MovesByKeyboard = config.AvatarMovesByKeyboard;
+            transform.position = levelView.ToWorld(grid.RoomRect.center);
         }
 
         private void Start()

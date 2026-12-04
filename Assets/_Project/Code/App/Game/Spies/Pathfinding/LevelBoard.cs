@@ -8,8 +8,6 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
     public sealed class LevelBoard : MonoBehaviour
     {
         [SerializeField] private RectTransform _boardRoot;
-        [SerializeField] private Transform _tileContainer;
-        [SerializeField] private RoomTarget _targetRoom;
         [SerializeField, Min(0f)] private float _adjacencyTolerance = 1f;
 
         private readonly List<WalkableTile> _tiles = new();
@@ -18,6 +16,8 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         private readonly Dictionary<WalkableTile, int> _tileIndices = new();
         private float[,] _edgeCosts;
 
+        private RectTransform _environment;
+        private RoomTarget _targetRoom;
         private Rect _targetRoomInterior;
         private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
         private float _outboundRoutesMoveSpeed;
@@ -27,6 +27,36 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         public EntrancePoint SpawnEntrance { get; private set; }
 
         public bool IsBuilt { get; private set; }
+
+        public void Load(RectTransform environment)
+        {
+            if (environment == null)
+            {
+                throw new ArgumentNullException(nameof(environment), "LevelConfig must reference an environment prefab.");
+            }
+
+            _environment = Instantiate(environment, _boardRoot);
+            _environment.SetAsFirstSibling();
+            _targetRoom = _environment.GetComponentInChildren<RoomTarget>(true);
+        }
+
+        public IReadOnlyList<Vector2> QueryTileCenters()
+        {
+            WalkableTile[] tiles = _environment.GetComponentsInChildren<WalkableTile>(true);
+            List<Vector2> centers = new(tiles.Length);
+
+            foreach (WalkableTile tile in tiles)
+            {
+                centers.Add(GetTilePosition(tile));
+            }
+
+            return centers;
+        }
+
+        public Rect QueryRoomRect()
+        {
+            return GetBoardBounds(_targetRoom.RectTransform);
+        }
 
         public bool TryBuildRouteGraph(out string error)
         {
@@ -41,11 +71,11 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             _outboundRoutes = null;
             _outboundRoutesMoveSpeed = 0f;
 
-            if (_boardRoot == null || _tileContainer == null || _targetRoom == null)
-                return Fail("LevelBoard requires a board root, tile container, and target room.", out error);
+            if (_boardRoot == null || _environment == null || _targetRoom == null)
+                return Fail("LevelBoard requires a board root and a loaded environment with a target room.", out error);
 
-            _tileContainer.GetComponentsInChildren(true, _tiles);
-            _entrances.AddRange(GetComponentsInChildren<EntrancePoint>(true));
+            _environment.GetComponentsInChildren(true, _tiles);
+            _entrances.AddRange(_environment.GetComponentsInChildren<EntrancePoint>(true));
 
             if (_tiles.Count == 0)
                 return Fail("LevelBoard has no walkable tiles.", out error);

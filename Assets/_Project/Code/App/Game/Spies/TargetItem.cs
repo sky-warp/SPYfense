@@ -1,3 +1,4 @@
+using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,21 +12,16 @@ namespace _Project.Code.App.Game.Spies
         [SerializeField] private Image _healthBar;
 
         private GameplayConfig _config;
-        private RectTransform _rectTransform;
-        private Vector2 _homePosition;
+        private Vector3 _homePosition;
         private float _health;
 
         [Inject]
-        public void Construct(GameplayConfig config)
+        public void Construct(GameplayConfig config, LevelBoard board)
         {
             _config = config;
             _health = config.ItemHealth;
-        }
-
-        private void Awake()
-        {
-            _rectTransform = (RectTransform)transform;
-            _homePosition = _rectTransform.anchoredPosition;
+            _homePosition = board.TargetRoom.RectTransform.position;
+            transform.position = _homePosition;
         }
 
         private void LateUpdate()
@@ -56,7 +52,7 @@ namespace _Project.Code.App.Game.Spies
         {
             Drop();
             IsAtHome = true;
-            _rectTransform.anchoredPosition = _homePosition;
+            transform.position = _homePosition;
         }
 
         public void Wear(float deltaTime)

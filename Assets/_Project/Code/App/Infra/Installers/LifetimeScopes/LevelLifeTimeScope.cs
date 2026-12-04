@@ -30,6 +30,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
         protected override void Configure(IContainerBuilder builder)
         {
+            _levelBoard.Load(_levelConfig.Environment);
+
             builder
                 .RegisterComponent(_transitionImage);
 
@@ -87,7 +89,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         private LevelGrid CreateLevelGrid(IObjectResolver resolver)
         {
             GameplayConfig gameplayConfig = resolver.Resolve<GameplayConfig>();
-            return new LevelGrid(gameplayConfig.CellSize, _levelView.QueryTileCenters(), _levelView.QueryRoomRect());
+            return new LevelGrid(gameplayConfig.CellSize, _levelBoard.QueryTileCenters(), _levelBoard.QueryRoomRect());
         }
     }
 }
