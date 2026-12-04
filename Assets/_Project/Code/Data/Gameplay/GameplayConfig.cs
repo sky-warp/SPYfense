@@ -93,6 +93,17 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField] public bool ScanSeesThroughWalls { get; private set; } = true;
         [field: SerializeField] public Color AbilityCooldownColor { get; private set; } = new(0f, 0f, 0f, 0.6f);
 
+        [field: Header("Target item")]
+        [field: SerializeField]
+        public InputAction InteractInput { get; private set; } =
+            new("Interact", InputActionType.Button, "<Mouse>/leftButton");
+
+        [field: SerializeField, Min(0f)] public float InteractRadius { get; private set; } = 0.5f;
+        [field: SerializeField, Min(0f)] public float ItemPickUpReach { get; private set; } = 1.5f;
+        [field: SerializeField, Min(1f)] public float ItemHealth { get; private set; } = 50f;
+        [field: SerializeField, Min(0f)] public float ItemHealthLossPerSecond { get; private set; } = 1f;
+        [field: SerializeField, Min(0f)] public float EscapeWindow { get; private set; } = 2f;
+
         [field: Header("Cheats")]
         [field: SerializeField]
         public bool CheatsEnabled { get; private set; } = true;

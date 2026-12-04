@@ -15,7 +15,7 @@ namespace _Project.Code.App.Infra.Installers
             builder.RegisterMessageBroker<StartGameMessage>(options);
             builder.RegisterMessageBroker<StartLevelMessage>(options);
             builder.RegisterMessageBroker<LevelReadyMessage>(options);
-            builder.RegisterMessageBroker<SpyEscapedMessage>(options);
+            builder.RegisterMessageBroker<LevelLostMessage>(options);
             builder.RegisterMessageBroker<LastKnownPositionMessage>(options);
             builder.RegisterMessageBroker<RestartLevelMessage>(options);
         }

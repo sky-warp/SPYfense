@@ -3,6 +3,7 @@ using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
 using MessagePipe;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using VContainer.Unity;
 
 namespace _Project.Code.App.Game.GameLevel
@@ -11,9 +12,11 @@ namespace _Project.Code.App.Game.GameLevel
     {
         private readonly GameplayConfig _config;
         private readonly CoreAvatarView _coreAvatarView;
+        private readonly LevelView _levelView;
         private readonly SurveillanceSystem _surveillanceSystem;
         private readonly AbilityBarView _abilityBarView;
         private readonly GameplaySession _gameplaySession;
+        private readonly SpySquadController _spySquad;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
         private IDisposable _startLevelSubscription;
@@ -23,16 +26,20 @@ namespace _Project.Code.App.Game.GameLevel
         public CoreAbilities(
             GameplayConfig config,
             CoreAvatarView coreAvatarView,
+            LevelView levelView,
             SurveillanceSystem surveillanceSystem,
             AbilityBarView abilityBarView,
             GameplaySession gameplaySession,
+            SpySquadController spySquad,
             ISubscriber<StartLevelMessage> startLevelSubscriber)
         {
             _config = config;
             _coreAvatarView = coreAvatarView;
+            _levelView = levelView;
             _surveillanceSystem = surveillanceSystem;
             _abilityBarView = abilityBarView;
             _gameplaySession = gameplaySession;
+            _spySquad = spySquad;
             _startLevelSubscriber = startLevelSubscriber;
         }
 
@@ -46,6 +53,7 @@ namespace _Project.Code.App.Game.GameLevel
             _startLevelSubscription?.Dispose();
             _config.Stun.Input.Disable();
             _config.Scan.Input.Disable();
+            _config.InteractInput.Disable();
         }
 
         public void Tick()
@@ -68,12 +76,19 @@ namespace _Project.Code.App.Game.GameLevel
                 _coreAvatarView.Scan(_config.Scan.Duration);
                 _abilityBarView.PlayScanCooldown(_config.Scan.Cooldown);
             }
+
+            Pointer pointer = Pointer.current;
+            if (pointer != null && _config.InteractInput.WasPressedThisFrame())
+            {
+                _spySquad.Interact(_levelView.ScreenToLocal(pointer.position.ReadValue()));
+            }
         }
 
         private void EnableInput()
         {
             _config.Stun.Input.Enable();
             _config.Scan.Input.Enable();
+            _config.InteractInput.Enable();
         }
 
         private static bool TryCast(AbilitySettings ability, float time, ref float readyTime)

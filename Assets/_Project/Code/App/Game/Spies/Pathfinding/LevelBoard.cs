@@ -203,48 +203,53 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return true;
         }
 
-        public bool TryGetNearestExitRoute(out EntrancePoint entrance, out IReadOnlyList<Vector2> route,
-            out string error)
+        public bool TryGetNearestExitRoute(Vector2 startPosition, out IReadOnlyList<Vector2> route, out string error)
         {
-            entrance = null;
             route = Array.Empty<Vector2>();
             if (!IsBuilt)
                 return Fail("LevelBoard route graph has not been built.", out error);
 
+            IReadOnlyList<WalkableTile> startTiles = IsInTargetRoom(startPosition)
+                ? _targetRoom.AccessTiles
+                : new[] { FindNearestTile(startPosition) };
+
             float bestCost = float.PositiveInfinity;
             List<Vector2> bestRoute = null;
-            Vector2 targetPosition = GetBoardPosition(_targetRoom.RectTransform);
 
-            foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
+            foreach (WalkableTile startTile in startTiles)
             {
                 foreach (EntrancePoint candidate in _entrances)
                 {
-                    if (!TryGetTilePath(accessTile, candidate.ConnectedTile, _targetRoom.AccessTiles,
+                    if (!TryGetTilePath(startTile, candidate.ConnectedTile, _targetRoom.AccessTiles,
                             out IReadOnlyList<WalkableTile> tiles))
                         continue;
 
                     Vector2 entrancePosition = GetBoardPosition(candidate.RectTransform);
-                    float cost = Vector2.Distance(targetPosition, GetTilePosition(accessTile)) + GetPathCost(tiles) +
+                    float cost = Vector2.Distance(startPosition, GetTilePosition(startTile)) + GetPathCost(tiles) +
                                  Vector2.Distance(GetTilePosition(candidate.ConnectedTile), entrancePosition);
                     if (cost >= bestCost)
                         continue;
 
-                    List<Vector2> candidateRoute = CreateRoute(targetPosition, tiles, entrancePosition);
+                    List<Vector2> candidateRoute = CreateRoute(startPosition, tiles, entrancePosition);
                     if (CrossesTargetRoom(candidateRoute))
                         continue;
 
                     bestCost = cost;
-                    entrance = candidate;
                     bestRoute = candidateRoute;
                 }
             }
 
-            if (entrance == null)
-                return Fail("TargetRoom cannot reach any entrance.", out error);
+            if (bestRoute == null)
+                return Fail("No entrance can be reached from this position.", out error);
 
             route = bestRoute;
             error = null;
             return true;
+        }
+
+        public bool IsInTargetRoom(Vector2 boardPosition)
+        {
+            return _targetRoomInterior.Contains(boardPosition);
         }
 
         public bool TryGetTilePath(
@@ -286,35 +291,14 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return true;
         }
 
-        public bool TryGetExitRoute(
-            Vector2 startPosition,
-            WalkableTile startTile,
-            EntrancePoint entrance,
-            IReadOnlyList<WalkableTile> blockedIntermediateTiles,
-            out IReadOnlyList<Vector2> route)
-        {
-            route = Array.Empty<Vector2>();
-            if (!IsBuilt || entrance == null ||
-                !TryGetTilePath(startTile, entrance.ConnectedTile, blockedIntermediateTiles,
-                    out IReadOnlyList<WalkableTile> tiles))
-                return false;
-
-            List<Vector2> exitRoute = CreateRoute(startPosition, tiles, GetBoardPosition(entrance.RectTransform));
-            if (CrossesTargetRoom(exitRoute))
-                return false;
-
-            route = exitRoute;
-            return true;
-        }
-
         public Vector2 GetTilePosition(WalkableTile tile)
         {
             return GetBoardPosition(tile.RectTransform);
         }
 
-        public Vector2 GetBoardPosition(RectTransform rectTransform)
+        public Vector2 GetBoardPosition(Transform target)
         {
-            Vector3 localPosition = _boardRoot.InverseTransformPoint(rectTransform.position);
+            Vector3 localPosition = _boardRoot.InverseTransformPoint(target.position);
             return new Vector2(localPosition.x, localPosition.y);
         }
 

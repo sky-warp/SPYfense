@@ -23,7 +23,6 @@ namespace _Project.Code.App.Game.Spies
         private bool _initialized;
 
         public Vector2 Position => RectTransform.anchoredPosition;
-        public int SpawnOrder { get; private set; }
         public bool IsMoving { get; private set; }
         public bool IsSpotted { get; private set; }
         public bool IsRevealed { get; private set; } = true;
@@ -40,7 +39,7 @@ namespace _Project.Code.App.Game.Spies
             }
         }
 
-        public void Initialize(float moveSpeed, int shotsToKill, Color woundedHealthBarColor, int spawnOrder)
+        public void Initialize(float moveSpeed, int shotsToKill, Color woundedHealthBarColor)
         {
             if (moveSpeed <= 0f)
                 throw new ArgumentOutOfRangeException(nameof(moveSpeed),
@@ -49,14 +48,10 @@ namespace _Project.Code.App.Game.Spies
             if (shotsToKill < 1)
                 throw new ArgumentOutOfRangeException(nameof(shotsToKill), "Spy must need at least one shot to die.");
 
-            if (spawnOrder < 0)
-                throw new ArgumentOutOfRangeException(nameof(spawnOrder), "Spy spawn order must be zero or greater.");
-
             _moveSpeed = moveSpeed;
             _shotsToKill = shotsToKill;
             _shotsLeft = shotsToKill;
             _woundedHealthBarColor = woundedHealthBarColor;
-            SpawnOrder = spawnOrder;
             RefreshHealthBar();
             _initialized = true;
         }

@@ -29,6 +29,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private RestartButtonView _restartButtonView;
         [SerializeField] private AbilityBarView _abilityBarView;
         [SerializeField] private MovementCheatView _movementCheatView;
+        [SerializeField] private TargetItem _targetItem;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -45,7 +46,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.Register<GameplaySession>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped);
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
-            builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped);
+            builder.RegisterComponent(_targetItem);
+            builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<GameOverController>(Lifetime.Scoped);
 
             BindPrepPhase(builder);

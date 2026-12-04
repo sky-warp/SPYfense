@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.Spies.Pathfinding;
+using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.Spies;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
@@ -11,32 +12,34 @@ using VContainer.Unity;
 
 namespace _Project.Code.App.Game.Spies
 {
-    public sealed class SpySquadController : IInitializable, IDisposable
+    public sealed class SpySquadController : IInitializable, ITickable, IDisposable
     {
         private const float FollowDistance = 100f;
+        private const float ArrivalDistance = 1f;
 
         private readonly ISubscriber<LevelReadyMessage> _levelReadySubscriber;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
-        private readonly IPublisher<SpyEscapedMessage> _spyEscapedPublisher;
+        private readonly IPublisher<LevelLostMessage> _levelLostPublisher;
 
         private readonly LevelBoard _board;
         private readonly SpyWaveSpawner _waveSpawner;
         private readonly SpyRouteSelector _routeSelector;
         private readonly SpySpawnConfig _spawnConfig;
         private readonly GameplaySession _gameplaySession;
+        private readonly GameplayConfig _config;
+        private readonly TargetItem _item;
+        private readonly CoreAvatarView _avatar;
 
         private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
-        private readonly List<SpyAgent> _spies = new();
-        private readonly HashSet<SpyAgent> _escapedSpies = new();
 
         private IDisposable _levelReadySubscription;
         private IDisposable _startLevelSubscription;
 
-        private CancellationTokenSource _outboundCancellation;
+        private CancellationTokenSource _carryCancellation;
 
-        private EntrancePoint _selectedExit;
-        private SpyAgent _leader;
+        private SpyAgent _carrier;
+        private bool _isCarrierEscaping;
 
         private bool _isBoardValid;
         private bool _isLevelReady;
@@ -46,27 +49,33 @@ namespace _Project.Code.App.Game.Spies
         public SpySquadController(
             ISubscriber<LevelReadyMessage> levelReadySubscriber,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
-            IPublisher<SpyEscapedMessage> spyEscapedPublisher,
+            IPublisher<LevelLostMessage> levelLostPublisher,
             LevelBoard board,
             SpyWaveSpawner waveSpawner,
             SpyRouteSelector routeSelector,
             SpySpawnConfig spawnConfig,
-            GameplaySession gameplaySession)
+            GameplaySession gameplaySession,
+            GameplayConfig config,
+            TargetItem item,
+            CoreAvatarView avatar)
         {
             _levelReadySubscriber = levelReadySubscriber;
             _startLevelSubscriber = startLevelSubscriber;
-            _spyEscapedPublisher = spyEscapedPublisher;
+            _levelLostPublisher = levelLostPublisher;
             _board = board;
             _waveSpawner = waveSpawner;
             _routeSelector = routeSelector;
             _spawnConfig = spawnConfig;
             _gameplaySession = gameplaySession;
+            _config = config;
+            _item = item;
+            _avatar = avatar;
         }
 
         public void Initialize()
         {
             _isBoardValid = _board.TryBuildRouteGraph(out string error);
-            
+
             if (!_isBoardValid)
             {
                 Debug.LogError($"Spy wave disabled: {error}");
@@ -87,8 +96,58 @@ namespace _Project.Code.App.Game.Spies
         {
             _levelReadySubscription?.Dispose();
             _startLevelSubscription?.Dispose();
-            _outboundCancellation?.Cancel();
-            _outboundCancellation?.Dispose();
+            _carryCancellation?.Cancel();
+            _carryCancellation?.Dispose();
+        }
+
+        public void Tick()
+        {
+            if (!_hasStarted || !_gameplaySession.IsRunning)
+            {
+                return;
+            }
+
+            if (_carrier != null && (_carrier.IsDead || _carrier.IsStunned))
+            {
+                DropItem();
+            }
+
+            if (_item.Holder == _avatar.transform && _board.IsInTargetRoom(_board.GetBoardPosition(_avatar.transform)))
+            {
+                _item.ReturnHome();
+            }
+
+            if (_board.IsInTargetRoom(_board.GetBoardPosition(_item.transform)))
+            {
+                return;
+            }
+
+            _item.Wear(Time.deltaTime);
+            if (_item.IsBroken)
+            {
+                _levelLostPublisher.Publish(new LevelLostMessage());
+            }
+        }
+
+        public void Interact(Vector2 point)
+        {
+            float radius = _config.InteractRadius * _config.CellSize;
+            if (_isCarrierEscaping && IsWithin(point, _carrier.Position, radius))
+            {
+                _carrier.Kill();
+                DropItem();
+                return;
+            }
+
+            Vector2 itemPosition = _board.GetBoardPosition(_item.transform);
+            float reach = _config.ItemPickUpReach * _config.CellSize;
+            if (_item.Holder == null &&
+                !_item.IsAtHome &&
+                IsWithin(point, itemPosition, radius) &&
+                IsWithin(_board.GetBoardPosition(_avatar.transform), itemPosition, reach))
+            {
+                _item.PickUp(_avatar.transform);
+            }
         }
 
         private void OnLevelReady()
@@ -109,7 +168,6 @@ namespace _Project.Code.App.Game.Spies
                 return;
 
             _hasStarted = true;
-            _outboundCancellation = CancellationTokenSource.CreateLinkedTokenSource(_gameplaySession.Token);
             SpawnWaveAsync(_gameplaySession.Token).Forget();
         }
 
@@ -126,161 +184,145 @@ namespace _Project.Code.App.Game.Spies
 
         private void OnSpySpawned(SpyAgent spy)
         {
-            _spies.Add(spy);
-
-            if (_leader == null)
-            {
-                OutboundRouteCandidate route = _routeSelector.SelectNext(_outboundRoutes);
-                MoveToTargetAsync(spy, route.MovementPositions, _outboundCancellation.Token).Forget();
-            }
-            else
-                EscortLeaderAsync(spy, _leader, _gameplaySession.Token).Forget();
+            OutboundRouteCandidate route = _routeSelector.SelectNext(_outboundRoutes);
+            RunSpyAsync(spy, route.MovementPositions, _gameplaySession.Token).Forget();
         }
 
-        private async UniTask MoveToTargetAsync(
+        private async UniTask RunSpyAsync(
             SpyAgent spy,
-            IReadOnlyList<Vector2> route,
+            IReadOnlyList<Vector2> outboundRoute,
             CancellationToken cancellationToken)
         {
             try
             {
-                await spy.MoveAlongAsync(route, cancellationToken);
-            }
-            catch (OperationCanceledException)
-            {
-                if (_gameplaySession.IsRunning && _leader != null && spy != _leader)
-                    await EscortLeaderAsync(spy, _leader, _gameplaySession.Token);
-                
-                return;
-            }
-
-            if (!_gameplaySession.IsRunning)
-                return;
-
-            if (_leader == null)
-                StartLeaderReturn(spy);
-
-            if (_leader != null && spy != _leader)
-                await EscortLeaderAsync(spy, _leader, _gameplaySession.Token);
-        }
-
-        private void StartLeaderReturn(SpyAgent firstArrivedSpy)
-        {
-            _leader = FindEarliestSpyAtTarget(firstArrivedSpy);
-            
-            if (!_board.TryGetNearestExitRoute(out _selectedExit, out IReadOnlyList<Vector2> route, out string error))
-            {
-                Debug.LogError($"Unable to route spy from TargetRoom to an entrance: {error}");
-                _gameplaySession.Stop();
-                return;
-            }
-
-            _outboundCancellation.Cancel();
-            
-            EscapeThroughEntranceAsync(_leader, route, _gameplaySession.Token).Forget();
-        }
-
-        private async UniTask EscortLeaderAsync(SpyAgent spy, SpyAgent leader, CancellationToken cancellationToken)
-        {
-            try
-            {
-                while (!cancellationToken.IsCancellationRequested && leader != null && !_escapedSpies.Contains(leader))
+                foreach (Vector2 waypoint in outboundRoute)
                 {
-                    WalkableTile spyTile = _board.FindNearestTile(spy.Position);
-                    WalkableTile leaderTile = _board.FindNearestTile(leader.Position);
-                    
-                    if (spyTile == null || leaderTile == null)
-                        return;
-
-                    if (Vector2.Distance(spy.Position, leader.Position) <= FollowDistance)
-                        break;
-
-                    if (!_board.TryGetTilePath(
-                            spyTile,
-                            leaderTile,
-                            _board.TargetRoom.AccessTiles,
-                            out IReadOnlyList<WalkableTile> route) || route.Count < 2)
+                    if (!_item.IsAtHome)
                     {
-                        await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
-                        continue;
+                        break;
                     }
 
-                    await spy.MoveToAsync(_board.GetTilePosition(route[1]), cancellationToken);
+                    await spy.MoveToAsync(waypoint, cancellationToken);
                 }
 
-                if (cancellationToken.IsCancellationRequested || _selectedExit == null || leader == null)
-                    return;
-
-                int escortOrder = Math.Max(1, _spies.IndexOf(spy));
-                
-                float spacingDelay = FollowDistance / _spawnConfig.SpyConfig.MoveSpeed * escortOrder;
-                
-                if (spacingDelay > 0f)
-                    await UniTask.Delay(TimeSpan.FromSeconds(spacingDelay), cancellationToken: cancellationToken);
-
-                WalkableTile currentTile = _board.FindNearestTile(spy.Position);
-                
-                if (currentTile == null || !_board.TryGetExitRoute(
-                        spy.Position,
-                        currentTile,
-                        _selectedExit,
-                        _board.TargetRoom.AccessTiles,
-                        out IReadOnlyList<Vector2> returnRoute))
+                while (!spy.IsDead)
                 {
-                    Debug.LogError($"Unable to route escort spy '{spy.name}' to the selected entrance.", spy);
-                    return;
+                    if (spy != _carrier)
+                    {
+                        await ChaseItemAsync(spy, cancellationToken);
+                    }
+                    else if (await CarryOutAsync(spy))
+                    {
+                        Escape(spy);
+                        return;
+                    }
                 }
-
-                await EscapeThroughEntranceAsync(spy, returnRoute, cancellationToken);
             }
             catch (OperationCanceledException)
             {
             }
         }
 
-        private SpyAgent FindEarliestSpyAtTarget(SpyAgent fallback)
+        private async UniTask ChaseItemAsync(SpyAgent spy, CancellationToken cancellationToken)
         {
-            Vector2 targetPosition = _board.GetBoardPosition(_board.TargetRoom.RectTransform);
-            
-            SpyAgent earliestArrivedSpy = fallback;
+            Vector2 itemPosition = _board.GetBoardPosition(_item.transform);
+            bool isItemLying = _item.Holder == null;
 
-            foreach (SpyAgent candidate in _spies)
+            if (!IsWithin(spy.Position, itemPosition, isItemLying ? ArrivalDistance : FollowDistance))
             {
-                if (candidate == null || candidate.IsDead || (candidate.Position - targetPosition).sqrMagnitude > 1f)
-                    continue;
-
-                if (earliestArrivedSpy == null || candidate.SpawnOrder < earliestArrivedSpy.SpawnOrder)
-                    earliestArrivedSpy = candidate;
+                await StepTowardAsync(spy, itemPosition, cancellationToken);
+                return;
             }
 
-            return earliestArrivedSpy;
+            if (isItemLying && !spy.IsStunned)
+            {
+                PickUp(spy);
+                return;
+            }
+
+            await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
         }
 
-        private async UniTask EscapeThroughEntranceAsync(
-            SpyAgent spy,
-            IReadOnlyList<Vector2> route,
-            CancellationToken cancellationToken)
+        private async UniTask StepTowardAsync(SpyAgent spy, Vector2 destination, CancellationToken cancellationToken)
         {
+            WalkableTile spyTile = _board.FindNearestTile(spy.Position);
+            WalkableTile destinationTile = _board.FindNearestTile(destination);
+
+            if (spyTile == destinationTile ||
+                (_board.IsInTargetRoom(spy.Position) && _board.IsInTargetRoom(destination)))
+            {
+                await spy.MoveToAsync(destination, cancellationToken);
+                return;
+            }
+
+            Vector2 spyTilePosition = _board.GetTilePosition(spyTile);
+            if (!IsWithin(spy.Position, spyTilePosition, ArrivalDistance))
+            {
+                await spy.MoveToAsync(spyTilePosition, cancellationToken);
+                return;
+            }
+
+            if (_board.TryGetTilePath(spyTile, destinationTile, _board.TargetRoom.AccessTiles,
+                    out IReadOnlyList<WalkableTile> path) && path.Count > 1)
+            {
+                await spy.MoveToAsync(_board.GetTilePosition(path[1]), cancellationToken);
+                return;
+            }
+
+            await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+        }
+
+        private async UniTask<bool> CarryOutAsync(SpyAgent spy)
+        {
+            CancellationToken cancellationToken = _carryCancellation.Token;
+            if (!_board.TryGetNearestExitRoute(spy.Position, out IReadOnlyList<Vector2> route, out string error))
+            {
+                Debug.LogError($"Unable to route spy '{spy.name}' to an entrance: {error}", spy);
+                _gameplaySession.Stop();
+                return false;
+            }
+
             try
             {
                 await spy.MoveAlongAsync(route, cancellationToken);
+                _isCarrierEscaping = true;
+                await UniTask.Delay(TimeSpan.FromSeconds(_config.EscapeWindow), cancellationToken: cancellationToken);
+                return true;
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (_gameplaySession.IsRunning)
             {
-                return;
+                return false;
             }
+        }
 
-            if (!_gameplaySession.IsRunning)
-                return;
+        private void PickUp(SpyAgent spy)
+        {
+            _carryCancellation?.Dispose();
+            _carryCancellation = CancellationTokenSource.CreateLinkedTokenSource(_gameplaySession.Token);
+            _carrier = spy;
+            _item.PickUp(spy.transform);
+        }
 
-            if (!_escapedSpies.Add(spy))
-                return;
+        private void DropItem()
+        {
+            _carryCancellation?.Cancel();
+            _carrier = null;
+            _isCarrierEscaping = false;
+            _item.Drop();
+        }
 
+        private void Escape(SpyAgent spy)
+        {
+            _carrier = null;
+            _isCarrierEscaping = false;
             spy.gameObject.SetActive(false);
-            
             UnityEngine.Object.Destroy(spy.gameObject);
-            
-            _spyEscapedPublisher.Publish(new SpyEscapedMessage());
+            _levelLostPublisher.Publish(new LevelLostMessage());
+        }
+
+        private static bool IsWithin(Vector2 first, Vector2 second, float distance)
+        {
+            return (first - second).sqrMagnitude <= distance * distance;
         }
     }
 }
