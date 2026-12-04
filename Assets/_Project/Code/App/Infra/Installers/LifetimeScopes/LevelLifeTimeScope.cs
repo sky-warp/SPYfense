@@ -3,7 +3,6 @@ using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
-using _Project.Code.Data.Spies;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -15,9 +14,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private GameStartTransition _transitionImage;
         [SerializeField] private LevelStartButtonView _levelStartButtonView;
         [SerializeField] private LevelBoard _levelBoard;
-        [SerializeField] private SpyConfig _spyConfig;
         [SerializeField] private ProjectileConfig _projectileConfig;
-        [SerializeField] private SpySpawnConfig _spySpawnConfig;
         [SerializeField] private GameOverView _gameOverView;
         [SerializeField] private LevelConfig _levelConfig;
         [SerializeField] private LevelView _levelView;
@@ -40,9 +37,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder.RegisterComponent(_levelBoard);
             builder.RegisterComponent(_gameOverView);
-            builder.RegisterInstance(_spyConfig);
             builder.RegisterInstance(_projectileConfig);
-            builder.RegisterInstance(_spySpawnConfig);
+            builder.RegisterInstance(_levelConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped);
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);

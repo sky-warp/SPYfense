@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using _Project.Code.App.Game.Spies.Pathfinding;
+using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.Spies;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -9,24 +11,38 @@ namespace _Project.Code.App.Game.Spies
 {
     public sealed class SpyWaveSpawner
     {
-        private readonly SpySpawnConfig _spawnConfig;
+        private readonly LevelConfig _level;
         private readonly LevelBoard _board;
+        private readonly List<SpyAgent> _spies = new();
 
-        public SpyWaveSpawner(SpySpawnConfig spawnConfig, LevelBoard board)
+        public SpyWaveSpawner(LevelConfig level, LevelBoard board)
         {
-            _spawnConfig = spawnConfig;
+            _level = level;
             _board = board;
         }
 
         public event Action<SpyAgent> SpySpawned;
 
-        public async UniTask SpawnWaveAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
+        public async UniTask SpawnWavesAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
         {
-            SpyConfig spyConfig = _spawnConfig.SpyConfig;
+            foreach (SpyWave wave in _level.Waves)
+            {
+                await UniTask.WaitUntil(AreAllSpiesDown, cancellationToken: cancellationToken);
+                await UniTask.Delay(TimeSpan.FromSeconds(wave.StartDelay), cancellationToken: cancellationToken);
+                await SpawnWaveAsync(wave, onSpySpawned, cancellationToken);
+            }
+
+            await UniTask.WaitUntil(AreAllSpiesDown, cancellationToken: cancellationToken);
+        }
+
+        private async UniTask SpawnWaveAsync(SpyWave wave, Action<SpyAgent> onSpySpawned,
+            CancellationToken cancellationToken)
+        {
+            SpyConfig spyConfig = wave.Spy;
 
             if (spyConfig == null || spyConfig.Prefab == null)
             {
-                Debug.LogError("SpySpawnConfig must reference a SpyConfig with a prefab.");
+                Debug.LogError($"Every spy wave of '{_level.name}' must reference a SpyConfig with a prefab.");
                 return;
             }
 
@@ -36,16 +52,16 @@ namespace _Project.Code.App.Game.Spies
                 return;
             }
 
-            for (int index = 0; index < _spawnConfig.SpyCount; index++)
+            for (int index = 0; index < wave.Count; index++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
                 GameObject instance = UnityEngine.Object.Instantiate(spyConfig.Prefab, _board.BoardRoot);
-                
-                instance.name = $"Spy {index + 1}";
-                
+
+                instance.name = $"Spy {_spies.Count + 1}";
+
                 RectTransform rectTransform = instance.GetComponent<RectTransform>();
-                
+
                 SpyAgent agent = instance.GetComponent<SpyAgent>();
 
                 if (rectTransform == null || agent == null)
@@ -56,16 +72,32 @@ namespace _Project.Code.App.Game.Spies
                 }
 
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
-                
+
                 agent.Initialize(spyConfig.MoveSpeed, spyConfig.ShotsToKill, spyConfig.WoundedHealthBarColor);
-                
+                _spies.Add(agent);
+
                 SpySpawned?.Invoke(agent);
                 onSpySpawned?.Invoke(agent);
 
-                if (index + 1 < _spawnConfig.SpyCount && _spawnConfig.SpawnInterval > 0f)
-                    await UniTask.Delay(TimeSpan.FromSeconds(_spawnConfig.SpawnInterval),
+                if (index + 1 < wave.Count && wave.SpawnInterval > 0f)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(wave.SpawnInterval),
                         cancellationToken: cancellationToken);
+                }
             }
+        }
+
+        private bool AreAllSpiesDown()
+        {
+            foreach (SpyAgent spy in _spies)
+            {
+                if (spy != null && !spy.IsDead)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }

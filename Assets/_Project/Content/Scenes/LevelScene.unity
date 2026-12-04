@@ -5036,9 +5036,7 @@ MonoBehaviour:
   _transitionImage: {fileID: 1954112432}
   _levelStartButtonView: {fileID: 1353453237}
   _levelBoard: {fileID: 2565981033429095260}
-  _spyConfig: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
   _projectileConfig: {fileID: 11400000, guid: d154600f11004ecba5b31cde19a4dbee, type: 2}
-  _spySpawnConfig: {fileID: 11400000, guid: 2de9a3e75403441fa9da77d7c621aee6, type: 2}
   _gameOverView: {fileID: 779655942}
   _levelConfig: {fileID: 11400000, guid: 7ba6ff663efa24dc1bc84deef8c12370, type: 2}
   _levelView: {fileID: 2565981033429095261}

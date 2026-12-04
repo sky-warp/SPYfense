@@ -23,6 +23,7 @@ namespace _Project.Code.App.Game.Spies
         private bool _initialized;
 
         public Vector2 Position => RectTransform.anchoredPosition;
+        public float MoveSpeed => _moveSpeed;
         public bool IsMoving { get; private set; }
         public bool IsSpotted { get; private set; }
         public bool IsRevealed { get; private set; } = true;

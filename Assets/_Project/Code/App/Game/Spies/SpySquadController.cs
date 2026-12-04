@@ -4,7 +4,6 @@ using System.Threading;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
-using _Project.Code.Data.Spies;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UnityEngine;
@@ -25,13 +24,10 @@ namespace _Project.Code.App.Game.Spies
         private readonly LevelBoard _board;
         private readonly SpyWaveSpawner _waveSpawner;
         private readonly SpyRouteSelector _routeSelector;
-        private readonly SpySpawnConfig _spawnConfig;
         private readonly GameplaySession _gameplaySession;
         private readonly GameplayConfig _config;
         private readonly TargetItem _item;
         private readonly CoreAvatarView _avatar;
-
-        private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
 
         private IDisposable _levelReadySubscription;
         private IDisposable _startLevelSubscription;
@@ -53,7 +49,6 @@ namespace _Project.Code.App.Game.Spies
             LevelBoard board,
             SpyWaveSpawner waveSpawner,
             SpyRouteSelector routeSelector,
-            SpySpawnConfig spawnConfig,
             GameplaySession gameplaySession,
             GameplayConfig config,
             TargetItem item,
@@ -65,7 +60,6 @@ namespace _Project.Code.App.Game.Spies
             _board = board;
             _waveSpawner = waveSpawner;
             _routeSelector = routeSelector;
-            _spawnConfig = spawnConfig;
             _gameplaySession = gameplaySession;
             _config = config;
             _item = item;
@@ -81,12 +75,6 @@ namespace _Project.Code.App.Game.Spies
             _isBoardValid = _board.TryBuildRouteGraph(out string error);
 
             if (!_isBoardValid)
-            {
-                Debug.LogError($"Spy wave disabled: {error}");
-                return;
-            }
-
-            if (!_board.TryGetOutboundRoutes(_spawnConfig.SpyConfig.MoveSpeed, out _outboundRoutes, out error))
             {
                 Debug.LogError($"Spy wave disabled: {error}");
                 return;
@@ -172,14 +160,14 @@ namespace _Project.Code.App.Game.Spies
                 return;
 
             _hasStarted = true;
-            SpawnWaveAsync(_gameplaySession.Token).Forget();
+            SpawnWavesAsync(_gameplaySession.Token).Forget();
         }
 
-        private async UniTask SpawnWaveAsync(CancellationToken cancellationToken)
+        private async UniTask SpawnWavesAsync(CancellationToken cancellationToken)
         {
             try
             {
-                await _waveSpawner.SpawnWaveAsync(OnSpySpawned, cancellationToken);
+                await _waveSpawner.SpawnWavesAsync(OnSpySpawned, cancellationToken);
             }
             catch (OperationCanceledException)
             {
@@ -188,7 +176,15 @@ namespace _Project.Code.App.Game.Spies
 
         private void OnSpySpawned(SpyAgent spy)
         {
-            OutboundRouteCandidate route = _routeSelector.SelectNext(_outboundRoutes);
+            if (!_board.TryGetOutboundRoutes(spy.MoveSpeed, out IReadOnlyList<OutboundRouteCandidate> routes,
+                    out string error))
+            {
+                Debug.LogError($"Unable to route spy '{spy.name}' to the target room: {error}", spy);
+                _gameplaySession.Stop();
+                return;
+            }
+
+            OutboundRouteCandidate route = _routeSelector.SelectNext(routes);
             RunSpyAsync(spy, route.MovementPositions, _gameplaySession.Token).Forget();
         }
 
