@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e52696f3395924b5c88dc4c24f991140, type: 3}
   m_Name: GameplayConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.Gameplay.GameplayConfig
+  <Levels>k__BackingField:
+  - {fileID: 11400000, guid: 7ba6ff663efa24dc1bc84deef8c12370, type: 2}
+  <NextLevelDelay>k__BackingField: 1.5
   <CellSize>k__BackingField: 100
   <Tools>k__BackingField:
   - <Kind>k__BackingField: 0

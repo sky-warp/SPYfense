@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Infra.SceneManagment;
 using _Project.Code.App.Infra.Startup;
 using _Project.Code.Data.Gameplay;
@@ -34,6 +36,10 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder
                 .RegisterInstance(_gameplayConfig);
+
+            builder
+                .Register<LevelProgress>(Lifetime.Singleton)
+                .WithParameter<IReadOnlyList<LevelConfig>>(_gameplayConfig.Levels);
 
             SceneManagementBind(builder);
             

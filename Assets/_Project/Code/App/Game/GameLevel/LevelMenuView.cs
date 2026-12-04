@@ -12,6 +12,7 @@ namespace _Project.Code.App.Game.GameLevel
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private GameObject _pausedLabel;
         [SerializeField] private GameObject _lostLabel;
+        [SerializeField] private GameObject _wonLabel;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _mainMenuButton;
 
@@ -50,6 +51,11 @@ namespace _Project.Code.App.Game.GameLevel
             Show(_lostLabel);
         }
 
+        public void ShowWon()
+        {
+            Show(_wonLabel);
+        }
+
         public void Hide()
         {
             SetVisible(false);
@@ -59,6 +65,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             _pausedLabel.SetActive(label == _pausedLabel);
             _lostLabel.SetActive(label == _lostLabel);
+            _wonLabel.SetActive(label == _wonLabel);
             SetVisible(true);
         }
 

@@ -16,7 +16,6 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private LevelBoard _levelBoard;
         [SerializeField] private ProjectileConfig _projectileConfig;
         [SerializeField] private LevelMenuView _levelMenuView;
-        [SerializeField] private LevelConfig _levelConfig;
         [SerializeField] private LevelView _levelView;
         [SerializeField] private ToolSlotView[] _toolSlots;
         [SerializeField] private PrepHudView _prepHudView;
@@ -29,7 +28,9 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
         protected override void Configure(IContainerBuilder builder)
         {
-            _levelBoard.Load(_levelConfig.Environment);
+            LevelConfig level = Parent.Container.Resolve<LevelProgress>().Current;
+            _levelBoard.Load(level.Environment);
+            builder.RegisterInstance(level);
 
             builder
                 .RegisterComponent(_transitionImage);
@@ -39,7 +40,6 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_levelBoard);
             builder.RegisterComponent(_levelMenuView);
             builder.RegisterInstance(_projectileConfig);
-            builder.RegisterInstance(_levelConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped);
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
@@ -47,10 +47,10 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<LevelMenuController>(Lifetime.Scoped);
 
-            BindPrepPhase(builder);
+            BindPrepPhase(builder, level.Stock);
         }
 
-        private void BindPrepPhase(IContainerBuilder builder)
+        private void BindPrepPhase(IContainerBuilder builder, IReadOnlyList<ToolStock> stock)
         {
             builder
                 .RegisterComponent(_levelView);
@@ -60,7 +60,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder
                 .Register<PrepPhase>(Lifetime.Scoped)
-                .WithParameter<IReadOnlyList<ToolStock>>(_levelConfig.Stock);
+                .WithParameter(stock);
 
             builder.RegisterComponent(_prepHudView);
             builder.RegisterComponent(_coreAvatarView);

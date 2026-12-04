@@ -7,6 +7,12 @@ namespace _Project.Code.Data.Gameplay
     [CreateAssetMenu(fileName = "GameplayConfig", menuName = "Data/Gameplay/GameplayConfig")]
     public sealed class GameplayConfig : ScriptableObject
     {
+        [field: Header("Levels")]
+        [field: SerializeField]
+        public LevelConfig[] Levels { get; private set; } = Array.Empty<LevelConfig>();
+
+        [field: SerializeField, Min(0f)] public float NextLevelDelay { get; private set; } = 1.5f;
+
         [field: Header("Grid")]
         [field: SerializeField, Min(1f)]
         public float CellSize { get; private set; } = 100f;

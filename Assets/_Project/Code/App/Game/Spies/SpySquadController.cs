@@ -20,6 +20,7 @@ namespace _Project.Code.App.Game.Spies
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
         private readonly IPublisher<LevelLostMessage> _levelLostPublisher;
+        private readonly IPublisher<LevelWonMessage> _levelWonPublisher;
 
         private readonly LevelBoard _board;
         private readonly SpyWaveSpawner _waveSpawner;
@@ -46,6 +47,7 @@ namespace _Project.Code.App.Game.Spies
             ISubscriber<LevelReadyMessage> levelReadySubscriber,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
             IPublisher<LevelLostMessage> levelLostPublisher,
+            IPublisher<LevelWonMessage> levelWonPublisher,
             LevelBoard board,
             SpyWaveSpawner waveSpawner,
             SpyRouteSelector routeSelector,
@@ -57,6 +59,7 @@ namespace _Project.Code.App.Game.Spies
             _levelReadySubscriber = levelReadySubscriber;
             _startLevelSubscriber = startLevelSubscriber;
             _levelLostPublisher = levelLostPublisher;
+            _levelWonPublisher = levelWonPublisher;
             _board = board;
             _waveSpawner = waveSpawner;
             _routeSelector = routeSelector;
@@ -168,6 +171,7 @@ namespace _Project.Code.App.Game.Spies
             try
             {
                 await _waveSpawner.SpawnWavesAsync(OnSpySpawned, cancellationToken);
+                _levelWonPublisher.Publish(new LevelWonMessage());
             }
             catch (OperationCanceledException)
             {
