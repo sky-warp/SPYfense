@@ -72,6 +72,10 @@ namespace _Project.Code.App.Game.Spies
             _avatar = avatar;
         }
 
+        public bool IsAvatarCarrying => _item.Holder == _avatar.transform;
+
+        private bool IsItemLost => _carrier == null && !_item.IsAtHome;
+
         public void Initialize()
         {
             _isBoardValid = _board.TryBuildRouteGraph(out string error);
@@ -112,7 +116,7 @@ namespace _Project.Code.App.Game.Spies
                 DropItem();
             }
 
-            if (_item.Holder == _avatar.transform && _board.IsInTargetRoom(_board.GetBoardPosition(_avatar.transform)))
+            if (IsAvatarCarrying && _board.IsInTargetRoom(_board.GetBoardPosition(_avatar.transform)))
             {
                 _item.ReturnHome();
             }
@@ -207,14 +211,21 @@ namespace _Project.Code.App.Game.Spies
 
                 while (!spy.IsDead)
                 {
-                    if (spy != _carrier)
+                    if (spy == _carrier)
+                    {
+                        if (await CarryOutAsync(spy))
+                        {
+                            Escape(spy);
+                            return;
+                        }
+                    }
+                    else if (IsItemLost)
+                    {
+                        await WanderAsync(spy, cancellationToken);
+                    }
+                    else
                     {
                         await ChaseItemAsync(spy, cancellationToken);
-                    }
-                    else if (await CarryOutAsync(spy))
-                    {
-                        Escape(spy);
-                        return;
                     }
                 }
             }
@@ -243,7 +254,21 @@ namespace _Project.Code.App.Game.Spies
             await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
         }
 
-        private async UniTask StepTowardAsync(SpyAgent spy, Vector2 destination, CancellationToken cancellationToken)
+        private async UniTask WanderAsync(SpyAgent spy, CancellationToken cancellationToken)
+        {
+            Vector2 destination = _board.GetTilePosition(_board.QueryRandomTile());
+            while (IsItemLost && !IsWithin(spy.Position, destination, ArrivalDistance))
+            {
+                if (!await StepTowardAsync(spy, destination, cancellationToken))
+                {
+                    break;
+                }
+            }
+
+            await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+        }
+
+        private async UniTask<bool> StepTowardAsync(SpyAgent spy, Vector2 destination, CancellationToken cancellationToken)
         {
             WalkableTile spyTile = _board.FindNearestTile(spy.Position);
             WalkableTile destinationTile = _board.FindNearestTile(destination);
@@ -252,24 +277,25 @@ namespace _Project.Code.App.Game.Spies
                 (_board.IsInTargetRoom(spy.Position) && _board.IsInTargetRoom(destination)))
             {
                 await spy.MoveToAsync(destination, cancellationToken);
-                return;
+                return true;
             }
 
             Vector2 spyTilePosition = _board.GetTilePosition(spyTile);
             if (!IsWithin(spy.Position, spyTilePosition, ArrivalDistance))
             {
                 await spy.MoveToAsync(spyTilePosition, cancellationToken);
-                return;
+                return true;
             }
 
             if (_board.TryGetTilePath(spyTile, destinationTile, _board.TargetRoom.AccessTiles,
                     out IReadOnlyList<WalkableTile> path) && path.Count > 1)
             {
                 await spy.MoveToAsync(_board.GetTilePosition(path[1]), cancellationToken);
-                return;
+                return true;
             }
 
             await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+            return false;
         }
 
         private async UniTask<bool> CarryOutAsync(SpyAgent spy)

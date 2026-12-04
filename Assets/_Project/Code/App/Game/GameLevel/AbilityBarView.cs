@@ -6,16 +6,29 @@ using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
+    [RequireComponent(typeof(CanvasGroup))]
     public sealed class AbilityBarView : MonoBehaviour
     {
+        private const float ReadyAlpha = 1f;
+
         [SerializeField] private Image _stunCooldown;
         [SerializeField] private Image _scanCooldown;
+
+        private CanvasGroup _canvasGroup;
+        private float _blockedAlpha;
 
         [Inject]
         public void Construct(GameplayConfig config)
         {
+            _canvasGroup = GetComponent<CanvasGroup>();
+            _blockedAlpha = config.AbilityBlockedAlpha;
             ShowReady(_stunCooldown, config.AbilityCooldownColor);
             ShowReady(_scanCooldown, config.AbilityCooldownColor);
+        }
+
+        public void ShowBlocked(bool isBlocked)
+        {
+            _canvasGroup.alpha = isBlocked ? _blockedAlpha : ReadyAlpha;
         }
 
         public void PlayStunCooldown(float duration)

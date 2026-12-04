@@ -6071,6 +6071,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!225 &731000000000000010
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637801038}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1637801038
 GameObject:
   m_ObjectHideFlags: 0
@@ -6082,6 +6094,7 @@ GameObject:
   - component: {fileID: 1637801039}
   - component: {fileID: 1637801040}
   - component: {fileID: 1359902999}
+  - component: {fileID: 731000000000000010}
   m_Layer: 0
   m_Name: SpellsContainer
   m_TagString: Untagged

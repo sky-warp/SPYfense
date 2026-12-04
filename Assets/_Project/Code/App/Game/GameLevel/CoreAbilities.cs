@@ -22,6 +22,7 @@ namespace _Project.Code.App.Game.GameLevel
         private IDisposable _startLevelSubscription;
         private float _stunReadyTime;
         private float _scanReadyTime;
+        private bool _isBlocked;
 
         public CoreAbilities(
             GameplayConfig config,
@@ -64,14 +65,21 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             float time = Time.time;
-            
-            if (TryCast(_config.Stun, time, ref _stunReadyTime))
+            bool isBlocked = _spySquad.IsAvatarCarrying;
+
+            if (isBlocked != _isBlocked)
+            {
+                _isBlocked = isBlocked;
+                _abilityBarView.ShowBlocked(isBlocked);
+            }
+
+            if (!isBlocked && TryCast(_config.Stun, time, ref _stunReadyTime))
             {
                 _surveillanceSystem.Stun(_coreAvatarView.QueryCone(), _config.Stun.Duration);
                 _abilityBarView.PlayStunCooldown(_config.Stun.Cooldown);
             }
 
-            if (TryCast(_config.Scan, time, ref _scanReadyTime))
+            if (!isBlocked && TryCast(_config.Scan, time, ref _scanReadyTime))
             {
                 _coreAvatarView.Scan(_config.Scan.Duration);
                 _abilityBarView.PlayScanCooldown(_config.Scan.Cooldown);

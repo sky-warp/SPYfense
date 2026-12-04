@@ -252,6 +252,19 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return _targetRoomInterior.Contains(boardPosition);
         }
 
+        public WalkableTile QueryRandomTile()
+        {
+            int firstIndex = UnityEngine.Random.Range(0, _tiles.Count);
+            for (int offset = 0; offset < _tiles.Count; offset++)
+            {
+                WalkableTile tile = _tiles[(firstIndex + offset) % _tiles.Count];
+                if (!IsExitTile(tile))
+                    return tile;
+            }
+
+            return _tiles[firstIndex];
+        }
+
         public bool TryGetTilePath(
             WalkableTile start,
             WalkableTile destination,
@@ -419,6 +432,17 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             }
 
             return Rect.MinMaxRect(minimumX, minimumY, maximumX, maximumY);
+        }
+
+        private bool IsExitTile(WalkableTile tile)
+        {
+            foreach (EntrancePoint entrance in _entrances)
+            {
+                if (entrance.ConnectedTile == tile)
+                    return true;
+            }
+
+            return false;
         }
 
         private bool HasReachableExitFromTarget()

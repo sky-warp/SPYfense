@@ -93,6 +93,9 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField] public bool ScanSeesThroughWalls { get; private set; } = true;
         [field: SerializeField] public Color AbilityCooldownColor { get; private set; } = new(0f, 0f, 0f, 0.6f);
 
+        [field: SerializeField, Range(0f, 1f)]
+        public float AbilityBlockedAlpha { get; private set; } = 0.35f;
+
         [field: Header("Target item")]
         [field: SerializeField]
         public InputAction InteractInput { get; private set; } =
