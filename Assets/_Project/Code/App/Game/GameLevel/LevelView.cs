@@ -369,9 +369,7 @@ namespace _Project.Code.App.Game.GameLevel
         private static bool IsCancelPressed()
         {
             Mouse mouse = Mouse.current;
-            Keyboard keyboard = Keyboard.current;
-            return (mouse != null && mouse.rightButton.wasPressedThisFrame) ||
-                   (keyboard != null && keyboard.escapeKey.wasPressedThisFrame);
+            return mouse != null && mouse.rightButton.wasPressedThisFrame;
         }
     }
 }

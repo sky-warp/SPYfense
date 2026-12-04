@@ -15,7 +15,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private LevelStartButtonView _levelStartButtonView;
         [SerializeField] private LevelBoard _levelBoard;
         [SerializeField] private ProjectileConfig _projectileConfig;
-        [SerializeField] private GameOverView _gameOverView;
+        [SerializeField] private LevelMenuView _levelMenuView;
         [SerializeField] private LevelConfig _levelConfig;
         [SerializeField] private LevelView _levelView;
         [SerializeField] private ToolSlotView[] _toolSlots;
@@ -23,7 +23,6 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private CoreAvatarView _coreAvatarView;
         [SerializeField] private LastKnownPositionView _lastKnownPositionView;
         [SerializeField] private FogOfWarView _fogOfWarView;
-        [SerializeField] private RestartButtonView _restartButtonView;
         [SerializeField] private AbilityBarView _abilityBarView;
         [SerializeField] private CheatsView _cheatsView;
         [SerializeField] private TargetItem _targetItem;
@@ -38,7 +37,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_levelStartButtonView);
 
             builder.RegisterComponent(_levelBoard);
-            builder.RegisterComponent(_gameOverView);
+            builder.RegisterComponent(_levelMenuView);
             builder.RegisterInstance(_projectileConfig);
             builder.RegisterInstance(_levelConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
@@ -46,7 +45,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
             builder.RegisterComponent(_targetItem);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
-            builder.RegisterEntryPoint<GameOverController>(Lifetime.Scoped);
+            builder.RegisterEntryPoint<LevelMenuController>(Lifetime.Scoped);
 
             BindPrepPhase(builder);
         }
@@ -69,7 +68,6 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder.RegisterComponent(_lastKnownPositionView);
             builder.RegisterComponent(_fogOfWarView);
-            builder.RegisterComponent(_restartButtonView);
             builder.Register<ProjectileSystem>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
             builder.RegisterComponent(_cheatsView);

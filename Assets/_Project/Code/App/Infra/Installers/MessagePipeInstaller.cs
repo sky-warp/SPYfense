@@ -16,6 +16,7 @@ namespace _Project.Code.App.Infra.Installers
             builder.RegisterMessageBroker<StartLevelMessage>(options);
             builder.RegisterMessageBroker<LevelReadyMessage>(options);
             builder.RegisterMessageBroker<LevelLostMessage>(options);
+            builder.RegisterMessageBroker<ExitToMainMenuMessage>(options);
             builder.RegisterMessageBroker<LastKnownPositionMessage>(options);
             builder.RegisterMessageBroker<RestartLevelMessage>(options);
         }

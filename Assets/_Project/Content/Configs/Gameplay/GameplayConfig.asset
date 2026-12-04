@@ -49,9 +49,148 @@ MonoBehaviour:
   <LastKnownPositionPrefab>k__BackingField: {fileID: 36672337090802048, guid: 2714e89676ec64ed5bb085fe2909bfdb, type: 3}
   <LastKnownPositionDuration>k__BackingField: 10
   <LastKnownPositionFadeDuration>k__BackingField: 1
+  <FogColor>k__BackingField: {r: 0.02, g: 0.03, b: 0.06, a: 0.85}
+  <FogRayAngle>k__BackingField: 0.5
   <AvatarSpeed>k__BackingField: 3
   <AvatarTurnSpeed>k__BackingField: 720
   <AvatarHalfSize>k__BackingField: 0.4
   <AvatarFacingOffset>k__BackingField: -90
   <AvatarStopDistance>k__BackingField: 0.05
+  <AvatarFieldOfView>k__BackingField: 120
+  <AvatarViewRange>k__BackingField: 2
+  <AvatarGizmoColor>k__BackingField: {r: 1, g: 0.35, b: 1, a: 1}
+  <AvatarMovesByKeyboard>k__BackingField: 0
+  <AvatarMoveInput>k__BackingField:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: Vector2
+    m_Id: adb79601-4e1a-414e-aaa2-cb950ed3c59d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2DVector
+      m_Id: e6020e54-c604-423b-9f4f-dc9a56ec471a
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 4
+    - m_Name: Up
+      m_Id: c5f7efab-6fe7-40bf-8d56-fde2d80c67cf
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: Down
+      m_Id: 8845b766-3a25-440f-b3d8-2871c0c2d119
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: Left
+      m_Id: f1226b14-339b-49bf-a823-951d3e300a0b
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: Right
+      m_Id: bd770512-9c81-4419-9d90-ab9a59d5414b
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    m_Flags: 0
+  <Stun>k__BackingField:
+    <Input>k__BackingField:
+      m_Name: Stun
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: bf89aef7-6761-4198-a8bb-af6b30c530ac
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 60f32ee9-da22-4546-bc58-ec8898a732ed
+        m_Path: <Mouse>/rightButton
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Stun
+        m_Flags: 0
+      m_Flags: 0
+    <Duration>k__BackingField: 2
+    <Cooldown>k__BackingField: 15
+  <Scan>k__BackingField:
+    <Input>k__BackingField:
+      m_Name: Scan
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 2c55a143-18ec-43ff-89f5-743c328e7609
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 1c46f349-1b21-477e-b266-98e50e6aa40a
+        m_Path: <Keyboard>/space
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Scan
+        m_Flags: 0
+      m_Flags: 0
+    <Duration>k__BackingField: 2
+    <Cooldown>k__BackingField: 15
+  <ScanFieldOfView>k__BackingField: 360
+  <ScanRange>k__BackingField: 4
+  <ScanSeesThroughWalls>k__BackingField: 1
+  <AbilityCooldownColor>k__BackingField: {r: 0, g: 0, b: 0, a: 0.6}
+  <AbilityBlockedAlpha>k__BackingField: 0.35
+  <InteractInput>k__BackingField:
+    m_Name: Interact
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: c9295f93-86c1-4e34-8f87-e3a488968309
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: c692cf26-29da-476b-ac1e-0e149c8306d6
+      m_Path: <Mouse>/leftButton
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+  <InteractRadius>k__BackingField: 0.5
+  <ItemPickUpReach>k__BackingField: 1.5
+  <ItemHealth>k__BackingField: 50
+  <ItemHealthLossPerSecond>k__BackingField: 1
+  <EscapeWindow>k__BackingField: 2
+  <MenuInput>k__BackingField:
+    m_Name: Menu
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: b742c3a7-93c4-4774-8f36-93a383f01425
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2e2e827a-007d-49e2-88ff-999d84955968
+      m_Path: <Keyboard>/escape
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Menu
+      m_Flags: 0
+    m_Flags: 0
   <CheatsEnabled>k__BackingField: 1

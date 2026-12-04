@@ -107,6 +107,11 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(0f)] public float ItemHealthLossPerSecond { get; private set; } = 1f;
         [field: SerializeField, Min(0f)] public float EscapeWindow { get; private set; } = 2f;
 
+        [field: Header("Menu")]
+        [field: SerializeField]
+        public InputAction MenuInput { get; private set; } =
+            new("Menu", InputActionType.Button, "<Keyboard>/escape");
+
         [field: Header("Cheats")]
         [field: SerializeField]
         public bool CheatsEnabled { get; private set; } = true;

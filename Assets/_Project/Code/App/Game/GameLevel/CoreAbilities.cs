@@ -59,7 +59,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Tick()
         {
-            if (!_gameplaySession.IsRunning)
+            if (!_gameplaySession.IsRunning || _gameplaySession.IsPaused)
             {
                 return;
             }
