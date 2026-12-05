@@ -248,7 +248,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void ShowPatrolDots()
         {
             int dotCount = 0;
-            if (!_prepPhase.IsFinished)
+            if (!_prepPhase.IsFinished || _routingGuard != null)
             {
                 IReadOnlyList<Watcher> placed = _prepPhase.Watchers;
                 for (int index = 0; index < placed.Count; index++)

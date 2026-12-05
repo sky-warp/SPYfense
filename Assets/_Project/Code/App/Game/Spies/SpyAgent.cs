@@ -22,6 +22,8 @@ namespace _Project.Code.App.Game.Spies
         private Color _woundedHealthBarColor;
         private bool _initialized;
 
+        public event Action<SpyAgent> Killed;
+
         public Vector2 Position => RectTransform.anchoredPosition;
         public float MoveSpeed => _moveSpeed;
         public bool IsMoving { get; private set; }
@@ -79,8 +81,14 @@ namespace _Project.Code.App.Game.Spies
 
         public void Kill()
         {
+            if (IsDead)
+            {
+                return;
+            }
+
             IsDead = true;
             gameObject.SetActive(false);
+            Killed?.Invoke(this);
         }
 
         public void Reveal(bool isRevealed)

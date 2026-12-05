@@ -17,6 +17,8 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly AbilityBarView _abilityBarView;
         private readonly GameplaySession _gameplaySession;
         private readonly SpySquadController _spySquad;
+        private readonly PrepPhase _prepPhase;
+        private readonly ToolDrops _toolDrops;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
         private IDisposable _startLevelSubscription;
@@ -32,6 +34,8 @@ namespace _Project.Code.App.Game.GameLevel
             AbilityBarView abilityBarView,
             GameplaySession gameplaySession,
             SpySquadController spySquad,
+            PrepPhase prepPhase,
+            ToolDrops toolDrops,
             ISubscriber<StartLevelMessage> startLevelSubscriber)
         {
             _config = config;
@@ -41,6 +45,8 @@ namespace _Project.Code.App.Game.GameLevel
             _abilityBarView = abilityBarView;
             _gameplaySession = gameplaySession;
             _spySquad = spySquad;
+            _prepPhase = prepPhase;
+            _toolDrops = toolDrops;
             _startLevelSubscriber = startLevelSubscriber;
         }
 
@@ -65,7 +71,8 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             float time = Time.time;
-            bool isBlocked = _spySquad.IsAvatarCarrying;
+            bool isRouting = _prepPhase.RoutingGuard != null;
+            bool isBlocked = isRouting || _spySquad.IsAvatarCarrying;
 
             if (isBlocked != _isBlocked)
             {
@@ -86,9 +93,17 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             Pointer pointer = Pointer.current;
-            if (pointer != null && _config.InteractInput.WasPressedThisFrame())
+            if (!isRouting && pointer != null && _config.InteractInput.WasPressedThisFrame())
             {
-                _spySquad.Interact(_levelView.ScreenToLocal(pointer.position.ReadValue()));
+                Interact(_levelView.ScreenToLocal(pointer.position.ReadValue()));
+            }
+        }
+
+        private void Interact(Vector2 point)
+        {
+            if (!_spySquad.TryInteract(point))
+            {
+                _toolDrops.TryPickUp(point);
             }
         }
 

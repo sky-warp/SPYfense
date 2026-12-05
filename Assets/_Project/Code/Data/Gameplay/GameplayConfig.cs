@@ -113,6 +113,16 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(0f)] public float ItemHealthLossPerSecond { get; private set; } = 1f;
         [field: SerializeField, Min(0f)] public float EscapeWindow { get; private set; } = 2f;
 
+        [field: Header("Drops")]
+        [field: SerializeField, Range(0f, 1f)]
+        public float DropChance { get; private set; } = 0.3f;
+
+        [field: SerializeField, Range(0.05f, 1f)] public float DropScale { get; private set; } = 0.5f;
+        [field: SerializeField, Min(0f)] public float DropScatter { get; private set; } = 0.5f;
+        [field: SerializeField, Min(0f)] public float DropJumpPower { get; private set; } = 0.5f;
+        [field: SerializeField, Min(0f)] public float DropJumpDuration { get; private set; } = 0.4f;
+        [field: SerializeField, Min(0f)] public float DropPickUpReach { get; private set; } = 2f;
+
         [field: Header("Menu")]
         [field: SerializeField]
         public InputAction MenuInput { get; private set; } =

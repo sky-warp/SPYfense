@@ -37,9 +37,14 @@ namespace _Project.Code.App.Game.GameLevel
             return _stock.TryGetValue(kind, out int count) ? count : 0;
         }
 
+        public void AddStock(ToolKind kind)
+        {
+            _stock[kind] = GetStock(kind) + 1;
+        }
+
         public bool CanDrag(ToolKind kind)
         {
-            return !IsFinished && RoutingGuard == null && GetStock(kind) > 0;
+            return RoutingGuard == null && GetStock(kind) > 0;
         }
 
         public ToolPlacement QueryPlacement(ToolKind kind, Vector2 point, Vector2 size, float facing, Rect bounds)
@@ -133,7 +138,7 @@ namespace _Project.Code.App.Game.GameLevel
         private bool TryBuildRoute(Vector2 point, List<Vector2> route)
         {
             route.Clear();
-            if (RoutingGuard == null || IsFinished)
+            if (RoutingGuard == null)
             {
                 return false;
             }

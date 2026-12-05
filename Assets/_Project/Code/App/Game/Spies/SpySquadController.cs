@@ -124,14 +124,14 @@ namespace _Project.Code.App.Game.Spies
             }
         }
 
-        public void Interact(Vector2 point)
+        public bool TryInteract(Vector2 point)
         {
             float radius = _config.InteractRadius * _config.CellSize;
             if (_isCarrierEscaping && IsWithin(point, _carrier.Position, radius))
             {
                 _carrier.Kill();
                 DropItem();
-                return;
+                return true;
             }
 
             Vector2 itemPosition = _board.GetBoardPosition(_item.transform);
@@ -142,7 +142,10 @@ namespace _Project.Code.App.Game.Spies
                 IsWithin(_board.GetBoardPosition(_avatar.transform), itemPosition, reach))
             {
                 _item.PickUp(_avatar.transform);
+                return true;
             }
+
+            return false;
         }
 
         private void OnLevelReady()

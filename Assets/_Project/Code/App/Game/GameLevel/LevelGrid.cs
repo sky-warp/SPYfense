@@ -190,6 +190,12 @@ namespace _Project.Code.App.Game.GameLevel
                    IsWalkable(CellAt(new Vector2(center.x + halfExtents.x, center.y + halfExtents.y)));
         }
 
+        public Vector2 QueryLanding(Vector2 origin, Vector2 scatter, Vector2 halfExtents)
+        {
+            Vector2 landing = origin + scatter;
+            return IsAreaWalkable(landing, halfExtents) ? landing : CenterOf(CellAt(origin));
+        }
+
         public Vector2 Slide(Vector2 from, Vector2 to, Vector2 halfExtents)
         {
             Vector2 delta = to - from;

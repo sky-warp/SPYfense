@@ -72,6 +72,7 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
+            EnlistNewGuards();
             RemoveMissingSpies();
             _avatarCone = _coreAvatarView.QueryCone();
             foreach (SpyAgent spy in _spies)
@@ -123,15 +124,33 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void StartWatching()
         {
-            foreach (Watcher watcher in _prepPhase.Watchers)
+            _isWatching = true;
+        }
+
+        private void EnlistNewGuards()
+        {
+            IReadOnlyList<Watcher> watchers = _prepPhase.Watchers;
+            for (int index = 0; index < watchers.Count; index++)
             {
-                if (watcher.Kind == ToolKind.Guard)
+                Watcher watcher = watchers[index];
+                if (watcher.Kind == ToolKind.Guard && watcher != _prepPhase.RoutingGuard && !IsOnDuty(watcher))
                 {
                     _guards.Add(new GuardDuty(watcher, _grid, _config, _projectiles, _lastKnownPositionPublisher));
                 }
             }
+        }
 
-            _isWatching = true;
+        private bool IsOnDuty(Watcher watcher)
+        {
+            foreach (GuardDuty guard in _guards)
+            {
+                if (guard.Guard == watcher)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void OnSpySpawned(SpyAgent spy)

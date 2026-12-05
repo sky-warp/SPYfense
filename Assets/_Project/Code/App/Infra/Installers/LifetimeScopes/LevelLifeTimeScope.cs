@@ -71,6 +71,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.Register<ProjectileSystem>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
             builder.RegisterComponent(_cheatsView);
+            builder.RegisterEntryPoint<ToolDrops>(Lifetime.Scoped).AsSelf();
 
             builder.RegisterComponent(_abilityBarView);
             builder.RegisterEntryPoint<CoreAbilities>(Lifetime.Scoped);
