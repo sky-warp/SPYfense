@@ -12,7 +12,7 @@ namespace _Project.Code.App.Game.Spies
         [SerializeField] private Image _healthBar;
 
         private GameplayConfig _config;
-        private Vector3 _homePosition;
+        private Transform _home;
         private float _health;
 
         [Inject]
@@ -20,8 +20,8 @@ namespace _Project.Code.App.Game.Spies
         {
             _config = config;
             _health = config.ItemHealth;
-            _homePosition = board.TargetRoom.RectTransform.position;
-            transform.position = _homePosition;
+            _home = board.TargetRoom.RectTransform;
+            transform.position = _home.position;
         }
 
         private void LateUpdate()
@@ -52,7 +52,7 @@ namespace _Project.Code.App.Game.Spies
         {
             Drop();
             IsAtHome = true;
-            transform.position = _homePosition;
+            transform.position = _home.position;
         }
 
         public void Wear(float deltaTime)
