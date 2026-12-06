@@ -55,6 +55,8 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(1f)]
         public float SpottedSpeedMultiplier { get; private set; } = 1.5f;
 
+        [field: SerializeField, Min(0f)] public float StartleDuration { get; private set; } = 0.5f;
+
         [field: SerializeField] public RectTransform LastKnownPositionPrefab { get; private set; }
         [field: SerializeField, Min(0f)] public float LastKnownPositionDuration { get; private set; } = 10f;
         [field: SerializeField, Min(0f)] public float LastKnownPositionFadeDuration { get; private set; } = 1f;

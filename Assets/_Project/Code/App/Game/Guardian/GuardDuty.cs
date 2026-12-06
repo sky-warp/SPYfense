@@ -147,15 +147,15 @@ namespace _Project.Code.App.Game.Guardian
 
         private void LoseTarget()
         {
-            bool isTargetDead = _targetSpy.IsDead;
+            SpyAgent lostSpy = _targetSpy;
             _targetSpy = null;
-            if (isTargetDead)
+            if (lostSpy.IsDead)
             {
                 StartReturn();
                 return;
             }
 
-            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(_lastSeenPosition));
+            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(lostSpy, _lastSeenPosition));
             StartInvestigation(_lastSeenPosition);
         }
 

@@ -180,10 +180,10 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (isSeen != spy.IsSpotted)
             {
-                spy.SetSpotted(isSeen, _config.SpottedSpeedMultiplier);
+                spy.SetSpotted(isSeen, _config.SpottedSpeedMultiplier, _config.StartleDuration);
                 if (isSeen)
                 {
-                    OnSpotted(position, isSeenByCamera);
+                    OnSpotted(spy, position, isSeenByCamera);
                 }
             }
 
@@ -204,9 +204,9 @@ namespace _Project.Code.App.Game.GameLevel
             return false;
         }
 
-        private void OnSpotted(Vector2 position, bool isSeenByCamera)
+        private void OnSpotted(SpyAgent spy, Vector2 position, bool isSeenByCamera)
         {
-            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(position));
+            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(spy, position));
             if (isSeenByCamera)
             {
                 DispatchNearestGuard(position);

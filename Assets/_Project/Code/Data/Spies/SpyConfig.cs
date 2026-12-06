@@ -9,10 +9,20 @@ namespace _Project.Code.Data.Spies
         [SerializeField, Min(0.01f)] private float _moveSpeed = 200f;
         [SerializeField, Min(1)] private int _shotsToKill = 2;
         [SerializeField] private Color _woundedHealthBarColor = Color.red;
+        [SerializeField] private SpySprites _facingLeft;
+        [SerializeField] private SpySprites _facingRight;
+        [SerializeField] private SpySprites _facingDown;
+        [SerializeField] private SpySprites _facingUp;
+        [SerializeField, Min(0.01f)] private float _runFrameRate = 10f;
 
         public GameObject Prefab => _prefab;
         public float MoveSpeed => _moveSpeed;
         public int ShotsToKill => _shotsToKill;
         public Color WoundedHealthBarColor => _woundedHealthBarColor;
+        public SpySprites FacingLeft => _facingLeft;
+        public SpySprites FacingRight => _facingRight;
+        public SpySprites FacingDown => _facingDown;
+        public SpySprites FacingUp => _facingUp;
+        public float RunFrameRate => _runFrameRate;
     }
 }

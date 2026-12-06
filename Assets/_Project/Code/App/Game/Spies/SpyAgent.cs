@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.PauseSystem;
+using _Project.Code.Data.Spies;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,13 +13,17 @@ namespace _Project.Code.App.Game.Spies
     [DisallowMultipleComponent]
     public sealed class SpyAgent : MonoBehaviour, IPausable
     {
+        [SerializeField] private Image _body;
         [SerializeField] private Image _healthBar;
 
         private RectTransform _rectTransform;
         private Graphic[] _graphics;
+        private SpyAnimation _animation;
+        private Vector2 _lastPosition;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
         private float _stunTimeLeft;
+        private float _startleTimeLeft;
         private int _shotsToKill;
         private int _shotsLeft;
         private Color _woundedHealthBarColor;
@@ -32,7 +37,20 @@ namespace _Project.Code.App.Game.Spies
             if (!_isPaused)
             {
                 _stunTimeLeft = Mathf.Max(0f, _stunTimeLeft - Time.deltaTime);
+                _startleTimeLeft = Mathf.Max(0f, _startleTimeLeft - Time.deltaTime);
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (_isPaused || _animation == null)
+            {
+                return;
+            }
+
+            Vector2 position = Position;
+            ShowFrame(_animation.Advance(position - _lastPosition, Time.deltaTime, IsStunned, IsStartled));
+            _lastPosition = position;
         }
 
         public Vector2 Position => RectTransform.anchoredPosition;
@@ -42,6 +60,8 @@ namespace _Project.Code.App.Game.Spies
         public bool IsRevealed { get; private set; } = true;
         public bool IsDead { get; private set; }
         public bool IsStunned => _stunTimeLeft > 0f;
+        public bool IsStartled => _startleTimeLeft > 0f;
+        public Sprite StandingSprite => _animation?.StandingSprite;
 
         private RectTransform RectTransform
         {
@@ -53,27 +73,36 @@ namespace _Project.Code.App.Game.Spies
             }
         }
 
-        public void Initialize(float moveSpeed, int shotsToKill, Color woundedHealthBarColor)
+        public void Initialize(SpyConfig config)
         {
-            if (moveSpeed <= 0f)
-                throw new ArgumentOutOfRangeException(nameof(moveSpeed),
+            if (config.MoveSpeed <= 0f)
+                throw new ArgumentOutOfRangeException(nameof(config),
                     "Spy movement speed must be greater than zero.");
 
-            if (shotsToKill < 1)
-                throw new ArgumentOutOfRangeException(nameof(shotsToKill), "Spy must need at least one shot to die.");
+            if (config.ShotsToKill < 1)
+                throw new ArgumentOutOfRangeException(nameof(config), "Spy must need at least one shot to die.");
 
-            _moveSpeed = moveSpeed;
-            _shotsToKill = shotsToKill;
-            _shotsLeft = shotsToKill;
-            _woundedHealthBarColor = woundedHealthBarColor;
+            _moveSpeed = config.MoveSpeed;
+            _shotsToKill = config.ShotsToKill;
+            _shotsLeft = config.ShotsToKill;
+            _woundedHealthBarColor = config.WoundedHealthBarColor;
+            _animation = new SpyAnimation(config.FacingLeft, config.FacingRight, config.FacingDown, config.FacingUp,
+                config.RunFrameRate);
+            _lastPosition = Position;
+
+            ShowFrame(_animation.StandingSprite);
             RefreshHealthBar();
             _initialized = true;
         }
 
-        public void SetSpotted(bool isSpotted, float speedMultiplier)
+        public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration)
         {
             IsSpotted = isSpotted;
             _speedMultiplier = isSpotted ? speedMultiplier : 1f;
+            if (isSpotted)
+            {
+                _startleTimeLeft = startleDuration;
+            }
         }
 
         public void Stun(float duration)
@@ -154,13 +183,13 @@ namespace _Project.Code.App.Game.Spies
                     cancellationToken.ThrowIfCancellationRequested();
                     if (IsDead)
                         throw new OperationCanceledException("Spy was neutralized.");
-                    
-                    if (!IsStunned && !_isPaused)
+
+                    if (!IsStunned && !IsStartled && !_isPaused)
                         RectTransform.anchoredPosition = Vector2.MoveTowards(
                             RectTransform.anchoredPosition,
                             destination,
                             _moveSpeed * _speedMultiplier * Time.deltaTime);
-                    
+
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 
@@ -169,6 +198,14 @@ namespace _Project.Code.App.Game.Spies
             finally
             {
                 IsMoving = false;
+            }
+        }
+
+        private void ShowFrame(Sprite frame)
+        {
+            if (frame != null)
+            {
+                _body.sprite = frame;
             }
         }
 
