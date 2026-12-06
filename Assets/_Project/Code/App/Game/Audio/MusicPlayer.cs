@@ -1,5 +1,7 @@
 using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.Data.Audio;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 
 namespace _Project.Code.App.Game.Audio
@@ -8,14 +10,16 @@ namespace _Project.Code.App.Game.Audio
     {
         private const string VolumeKey = "MusicVolume";
 
-        private readonly AudioSource _audioSource;
+        private readonly AudioConfig _config;
 
+        private EventInstance _music;
+        private VCA _musicVca;
         private float _volume;
 
-        public MusicPlayer(AudioSource audioSource, AudioConfig config)
+        public MusicPlayer(AudioConfig config)
         {
-            _audioSource = audioSource;
-            Volume = PlayerPrefs.GetFloat(VolumeKey, config.DefaultMusicVolume);
+            _config = config;
+            _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, config.DefaultMusicVolume));
         }
 
         public float Volume
@@ -24,35 +28,65 @@ namespace _Project.Code.App.Game.Audio
             set
             {
                 _volume = Mathf.Clamp01(value);
-                _audioSource.volume = _volume;
+                ApplyVolume();
             }
         }
 
-        public void Play(AudioClip clip)
+        public void Play(EventReference music)
         {
-            _audioSource.clip = clip;
-            _audioSource.Play();
+            Stop();
+
+            if (music.IsNull)
+            {
+                return;
+            }
+
+            ApplyVolume();
+            _music = RuntimeManager.CreateInstance(music);
+            _music.start();
         }
 
         public void Stop()
         {
-            _audioSource.Stop();
+            if (!_music.isValid())
+            {
+                return;
+            }
+
+            _music.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            _music.release();
+            _music.clearHandle();
         }
 
         public void Pause()
         {
-            _audioSource.Pause();
+            _music.setPaused(true);
         }
 
         public void Resume()
         {
-            _audioSource.UnPause();
+            _music.setPaused(false);
         }
 
         public void WriteVolume()
         {
             PlayerPrefs.SetFloat(VolumeKey, _volume);
             PlayerPrefs.Save();
+        }
+
+        private void ApplyVolume()
+        {
+            if (!RuntimeManager.IsInitialized)
+            {
+                return;
+            }
+
+            if (!_musicVca.isValid())
+            {
+                RuntimeManager.StudioSystem.getVCA(_config.MusicVcaPath, out _musicVca);
+            }
+
+            _musicVca.setVolume(_volume);
         }
     }
 }

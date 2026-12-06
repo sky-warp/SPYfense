@@ -20,6 +20,10 @@ namespace _Project.Code.App.Infra.Installers
             builder
                 .Register<PlaceholderInitStep>(Lifetime.Singleton)
                 .As<InitStep>();
+
+            builder
+                .Register<AudioBanksInitStep>(Lifetime.Singleton)
+                .As<InitStep>();
         }
     }
 }

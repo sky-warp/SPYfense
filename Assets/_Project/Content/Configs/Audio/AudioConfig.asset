@@ -12,5 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bab2c547f423e45bf8a62354428740b2, type: 3}
   m_Name: AudioConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.Audio.AudioConfig
-  <LevelTheme>k__BackingField: {fileID: 8300000, guid: ad74526d952eb4ccf966da6dee0548fd, type: 3}
+  <LevelTheme>k__BackingField:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path:
+  <MusicVcaPath>k__BackingField: vca:/Music
   <DefaultMusicVolume>k__BackingField: 0.7

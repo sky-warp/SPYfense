@@ -19,7 +19,6 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private TransitionConfig _transitionConfig;
         [SerializeField] private GameplayConfig _gameplayConfig;
         [SerializeField] private AudioConfig _audioConfig;
-        [SerializeField] private AudioSource _musicSource;
 
         protected override void Awake()
         {
@@ -49,8 +48,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .RegisterInstance(_audioConfig);
 
             builder
-                .Register<MusicPlayer>(Lifetime.Singleton)
-                .WithParameter(_musicSource);
+                .Register<MusicPlayer>(Lifetime.Singleton);
 
             SceneManagementBind(builder);
             
