@@ -73,7 +73,7 @@ namespace _Project.Code.App.Game.Spies
             }
         }
 
-        public void Initialize(SpyConfig config)
+        public void Initialize(SpyConfig config, float cellSize)
         {
             if (config.MoveSpeed <= 0f)
                 throw new ArgumentOutOfRangeException(nameof(config),
@@ -82,7 +82,10 @@ namespace _Project.Code.App.Game.Spies
             if (config.ShotsToKill < 1)
                 throw new ArgumentOutOfRangeException(nameof(config), "Spy must need at least one shot to die.");
 
-            _moveSpeed = config.MoveSpeed;
+            if (cellSize <= 0f)
+                throw new ArgumentOutOfRangeException(nameof(cellSize), "Cell size must be greater than zero.");
+
+            _moveSpeed = config.MoveSpeed * cellSize;
             _shotsToKill = config.ShotsToKill;
             _shotsLeft = config.ShotsToKill;
             _woundedHealthBarColor = config.WoundedHealthBarColor;

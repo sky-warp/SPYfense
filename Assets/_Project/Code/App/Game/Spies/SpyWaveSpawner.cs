@@ -15,14 +15,16 @@ namespace _Project.Code.App.Game.Spies
     {
         private readonly LevelConfig _level;
         private readonly LevelBoard _board;
+        private readonly LevelGrid _grid;
         private readonly List<SpyAgent> _spies = new();
 
         private bool _isPaused;
 
-        public SpyWaveSpawner(LevelConfig level, LevelBoard board)
+        public SpyWaveSpawner(LevelConfig level, LevelBoard board, LevelGrid grid)
         {
             _level = level;
             _board = board;
+            _grid = grid;
         }
 
         public event Action<SpyAgent> SpySpawned;
@@ -101,7 +103,7 @@ namespace _Project.Code.App.Game.Spies
 
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
 
-                agent.Initialize(spyConfig);
+                agent.Initialize(spyConfig, _grid.CellSize);
                 if (_isPaused)
                 {
                     agent.Pause();
