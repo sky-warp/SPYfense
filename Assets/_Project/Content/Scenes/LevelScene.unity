@@ -2517,6 +2517,7 @@ MonoBehaviour:
   _levelStartButtonView: {fileID: 1353453237}
   _levelBoard: {fileID: 2565981033429095260}
   _projectileConfig: {fileID: 11400000, guid: d154600f11004ecba5b31cde19a4dbee, type: 2}
+  _guardConfig: {fileID: 11400000, guid: a397e5d88f554cf6bbfb1c1a4871c59b, type: 2}
   _levelMenuView: {fileID: 779655942}
   _levelView: {fileID: 2565981033429095261}
   _toolSlots:

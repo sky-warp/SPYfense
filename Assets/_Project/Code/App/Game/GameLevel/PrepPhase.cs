@@ -11,17 +11,19 @@ namespace _Project.Code.App.Game.GameLevel
 
         private readonly LevelGrid _grid;
         private readonly GameplayConfig _config;
-        
+        private readonly GuardConfig _guardConfig;
+
         private readonly Dictionary<ToolKind, int> _stock = new();
         
         private readonly List<Watcher> _watchers = new();
         private readonly List<Vector2Int> _routeCells = new();
         private readonly List<Vector2> _confirmedRoute = new();
 
-        public PrepPhase(LevelGrid grid, GameplayConfig config, IReadOnlyList<ToolStock> stock)
+        public PrepPhase(LevelGrid grid, GameplayConfig config, GuardConfig guardConfig, IReadOnlyList<ToolStock> stock)
         {
             _grid = grid;
             _config = config;
+            _guardConfig = guardConfig;
 
             foreach (ToolStock item in stock)
             {
@@ -48,9 +50,9 @@ namespace _Project.Code.App.Game.GameLevel
             return RoutingGuard == null && GetStock(kind) > 0;
         }
 
-        public ToolPlacement QueryPlacement(ToolKind kind, Vector2 point, Vector2 size, float facing, Rect bounds)
+        public ToolPlacement QueryPlacement(ToolKind kind, Vector2 point, Vector2 size, Rect bounds)
         {
-            return kind == ToolKind.Camera ? QueryCamera(point, size, bounds) : QueryGuard(point, size, facing, bounds);
+            return kind == ToolKind.Camera ? QueryCamera(point, size, bounds) : QueryGuard(point, size, bounds);
         }
 
         public bool TryPlace(ToolPlacement placement, out Watcher watcher)
@@ -80,7 +82,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             if (!TryBuildRoute(point, route))
             {
-                float facing = RoutingGuard != null ? RoutingGuard.Facing : _config.GuardDefaultFacing;
+                float facing = RoutingGuard != null ? RoutingGuard.Facing : _guardConfig.DefaultFacing;
                 return CreateFree(ToolKind.Guard, point, size, facing, bounds);
             }
 
@@ -161,7 +163,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         private bool IsLongEnough(IReadOnlyList<Vector2> route)
         {
-            return route.Count - 1 >= _config.GuardMinRouteLength;
+            return route.Count - 1 >= _guardConfig.MinRouteLength;
         }
 
         private ToolPlacement QueryCamera(Vector2 point, Vector2 size, Rect bounds)
@@ -181,8 +183,9 @@ namespace _Project.Code.App.Game.GameLevel
             return new ToolPlacement(ToolKind.Camera, position, angle, footprint, isValid);
         }
 
-        private ToolPlacement QueryGuard(Vector2 point, Vector2 size, float facing, Rect bounds)
+        private ToolPlacement QueryGuard(Vector2 point, Vector2 size, Rect bounds)
         {
+            float facing = _guardConfig.DefaultFacing;
             Vector2Int cell = _grid.CellAt(point);
             if (!_grid.IsFloor(cell))
             {

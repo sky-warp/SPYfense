@@ -39,15 +39,6 @@ MonoBehaviour:
   <GizmoSegments>k__BackingField: 16
   <CameraSnapDistance>k__BackingField: 0.3
   <CameraWallInset>k__BackingField: 0
-  <GuardDefaultFacing>k__BackingField: 0
-  <GuardSpeed>k__BackingField: 2
-  <GuardTurnSpeed>k__BackingField: 360
-  <GuardTouchDistance>k__BackingField: 0.6
-  <GuardShotInterval>k__BackingField: 1
-  <GuardMinRouteLength>k__BackingField: 5
-  <PatrolDotSprite>k__BackingField: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  <PatrolDotColor>k__BackingField: {r: 0.2, g: 1, b: 0.2, a: 0.85}
-  <PatrolDotSize>k__BackingField: 0.15
   <SpottedSpeedMultiplier>k__BackingField: 1.5
   <LastKnownPositionPrefab>k__BackingField: {fileID: 36672337090802048, guid: 2714e89676ec64ed5bb085fe2909bfdb, type: 3}
   <LastKnownPositionDuration>k__BackingField: 10

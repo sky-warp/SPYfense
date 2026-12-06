@@ -18,6 +18,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly LevelView _levelView;
         private readonly CoreAvatarView _coreAvatarView;
         private readonly GameplayConfig _config;
+        private readonly GuardConfig _guardConfig;
         private readonly SpyWaveSpawner _spyWaveSpawner;
         private readonly ProjectileSystem _projectiles;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
@@ -37,6 +38,7 @@ namespace _Project.Code.App.Game.GameLevel
             LevelView levelView,
             CoreAvatarView coreAvatarView,
             GameplayConfig config,
+            GuardConfig guardConfig,
             SpyWaveSpawner spyWaveSpawner,
             ProjectileSystem projectiles,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
@@ -47,6 +49,7 @@ namespace _Project.Code.App.Game.GameLevel
             _levelView = levelView;
             _coreAvatarView = coreAvatarView;
             _config = config;
+            _guardConfig = guardConfig;
             _spyWaveSpawner = spyWaveSpawner;
             _projectiles = projectiles;
             _startLevelSubscriber = startLevelSubscriber;
@@ -149,7 +152,7 @@ namespace _Project.Code.App.Game.GameLevel
                 Watcher watcher = watchers[index];
                 if (watcher.Kind == ToolKind.Guard && watcher != _prepPhase.RoutingGuard && !IsOnDuty(watcher))
                 {
-                    _guards.Add(new GuardDuty(watcher, _grid, _config, _projectiles, _lastKnownPositionPublisher));
+                    _guards.Add(new GuardDuty(watcher, _grid, _guardConfig, _projectiles, _lastKnownPositionPublisher));
                 }
             }
         }
@@ -192,7 +195,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         private bool IsTouchedByGuard(Vector2 position)
         {
-            float touchDistance = _config.GuardTouchDistance * _grid.CellSize;
+            float touchDistance = _guardConfig.TouchDistance * _grid.CellSize;
             foreach (GuardDuty guard in _guards)
             {
                 if ((guard.Guard.Position - position).sqrMagnitude <= touchDistance * touchDistance)

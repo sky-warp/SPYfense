@@ -22,7 +22,7 @@ namespace _Project.Code.App.Game.Guardian
 
         private readonly Watcher _guard;
         private readonly LevelGrid _grid;
-        private readonly GameplayConfig _config;
+        private readonly GuardConfig _config;
         private readonly ProjectileSystem _projectiles;
         private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly IReadOnlyList<Vector2> _patrolRoute;
@@ -49,7 +49,7 @@ namespace _Project.Code.App.Game.Guardian
         public GuardDuty(
             Watcher guard,
             LevelGrid grid,
-            GameplayConfig config,
+            GuardConfig config,
             ProjectileSystem projectiles,
             IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
         {
@@ -166,7 +166,7 @@ namespace _Project.Code.App.Game.Guardian
                 return;
             }
 
-            _shotCooldown = _config.GuardShotInterval;
+            _shotCooldown = _config.ShotInterval;
             _projectiles.Fire(_guard.Position, target);
         }
 
@@ -214,7 +214,7 @@ namespace _Project.Code.App.Game.Guardian
             if (MoveTowards(_patrolRoute[0], deltaTime))
             {
                 _guard.MoveTo(_guard.Position,
-                    Mathf.MoveTowardsAngle(_guard.Facing, _postFacing, _config.GuardTurnSpeed * deltaTime));
+                    Mathf.MoveTowardsAngle(_guard.Facing, _postFacing, _config.TurnSpeed * deltaTime));
             }
         }
 
@@ -237,7 +237,7 @@ namespace _Project.Code.App.Game.Guardian
                 return true;
             }
 
-            Vector2 next = Vector2.MoveTowards(position, target, _config.GuardSpeed * _grid.CellSize * deltaTime);
+            Vector2 next = Vector2.MoveTowards(position, target, _config.Speed * _grid.CellSize * deltaTime);
             _guard.MoveTo(next, TurnTowards(offset, deltaTime));
             return (target - next).sqrMagnitude <= ArrivalDistance * ArrivalDistance;
         }
@@ -250,7 +250,7 @@ namespace _Project.Code.App.Game.Guardian
             }
 
             float desiredFacing = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            return Mathf.MoveTowardsAngle(_guard.Facing, desiredFacing, _config.GuardTurnSpeed * deltaTime);
+            return Mathf.MoveTowardsAngle(_guard.Facing, desiredFacing, _config.TurnSpeed * deltaTime);
         }
 
         private int QueryNearestPatrolIndex()

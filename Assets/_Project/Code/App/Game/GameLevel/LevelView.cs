@@ -25,6 +25,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly List<Image> _patrolDots = new();
 
         private GameplayConfig _config;
+        private GuardConfig _guardConfig;
         private PrepPhase _prepPhase;
         private ToolSettings _guardSettings;
         private ToolPlacement _candidate;
@@ -35,9 +36,10 @@ namespace _Project.Code.App.Game.GameLevel
         private int _visibleDotCount;
 
         [Inject]
-        public void Construct(GameplayConfig config, PrepPhase prepPhase)
+        public void Construct(GameplayConfig config, GuardConfig guardConfig, PrepPhase prepPhase)
         {
             _config = config;
+            _guardConfig = guardConfig;
             _prepPhase = prepPhase;
             _config.TryGetTool(ToolKind.Guard, out _guardSettings);
         }
@@ -297,9 +299,9 @@ namespace _Project.Code.App.Game.GameLevel
 
             Image dot = new GameObject("PatrolDot", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             dot.rectTransform.SetParent(_patrolDotLayer, false);
-            dot.rectTransform.sizeDelta = Vector2.one * (_config.PatrolDotSize * _config.CellSize);
-            dot.sprite = _config.PatrolDotSprite;
-            dot.color = _config.PatrolDotColor;
+            dot.rectTransform.sizeDelta = Vector2.one * (_guardConfig.PatrolDotSize * _config.CellSize);
+            dot.sprite = _guardConfig.PatrolDotSprite;
+            dot.color = _guardConfig.PatrolDotColor;
             dot.raycastTarget = false;
             return dot;
         }

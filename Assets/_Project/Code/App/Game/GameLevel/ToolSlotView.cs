@@ -99,7 +99,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void Follow(Vector2 screenPoint)
         {
             Vector2 point = _levelView.ScreenToLocal(screenPoint);
-            _placement = _prepPhase.QueryPlacement(_kind, point, _preview.rect.size, _config.GuardDefaultFacing, _levelView.QueryBounds());
+            _placement = _prepPhase.QueryPlacement(_kind, point, _preview.rect.size, _levelView.QueryBounds());
             _levelView.ShowCandidate(_preview, _placement, _settings.FacingOffset);
         }
 
