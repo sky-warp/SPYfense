@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace _Project.Code.App.Game.GameLevel
+namespace _Project.Code.App.Game.GameLevel.Messages
 {
     public readonly struct LastKnownPositionMessage
     {

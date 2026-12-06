@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using _Project.Code.App.Game.GameLevel;
 using _Project.Code.Data.Gameplay;
 using UnityEngine;
 
-namespace _Project.Code.App.Game.GameLevel
+namespace _Project.Code.App.Game.Guardian
 {
     public sealed class Watcher
     {

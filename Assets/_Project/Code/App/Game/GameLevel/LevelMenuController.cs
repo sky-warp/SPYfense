@@ -1,6 +1,8 @@
 using System;
 using System.Threading;
+using _Project.Code.App.Game.GameLevel.Messages;
 using _Project.Code.App.Game.Spies;
+using _Project.Code.App.Game.Spies.Messages;
 using _Project.Code.Data.Gameplay;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
@@ -12,8 +14,10 @@ namespace _Project.Code.App.Game.GameLevel
     {
         private readonly ISubscriber<LevelLostMessage> _levelLostSubscriber;
         private readonly ISubscriber<LevelWonMessage> _levelWonSubscriber;
+
         private readonly IPublisher<RestartLevelMessage> _restartLevelPublisher;
         private readonly IPublisher<GameWonMessage> _gameWonPublisher;
+
         private readonly GameplaySession _gameplaySession;
         private readonly LevelProgress _levelProgress;
         private readonly PrepPhase _prepPhase;
