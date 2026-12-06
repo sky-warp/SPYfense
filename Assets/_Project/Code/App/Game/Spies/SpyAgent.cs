@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using _Project.Code.App.Game.GameLevel;
+using _Project.Code.App.Game.PauseSystem;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,7 +10,7 @@ using UnityEngine.UI;
 namespace _Project.Code.App.Game.Spies
 {
     [DisallowMultipleComponent]
-    public sealed class SpyAgent : MonoBehaviour
+    public sealed class SpyAgent : MonoBehaviour, IPausable
     {
         [SerializeField] private Image _healthBar;
 
@@ -16,13 +18,22 @@ namespace _Project.Code.App.Game.Spies
         private Graphic[] _graphics;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
-        private float _stunEndTime;
+        private float _stunTimeLeft;
         private int _shotsToKill;
         private int _shotsLeft;
         private Color _woundedHealthBarColor;
         private bool _initialized;
+        private bool _isPaused;
 
         public event Action<SpyAgent> Killed;
+
+        private void Update()
+        {
+            if (!_isPaused)
+            {
+                _stunTimeLeft = Mathf.Max(0f, _stunTimeLeft - Time.deltaTime);
+            }
+        }
 
         public Vector2 Position => RectTransform.anchoredPosition;
         public float MoveSpeed => _moveSpeed;
@@ -30,7 +41,7 @@ namespace _Project.Code.App.Game.Spies
         public bool IsSpotted { get; private set; }
         public bool IsRevealed { get; private set; } = true;
         public bool IsDead { get; private set; }
-        public bool IsStunned => Time.time < _stunEndTime;
+        public bool IsStunned => _stunTimeLeft > 0f;
 
         private RectTransform RectTransform
         {
@@ -67,7 +78,17 @@ namespace _Project.Code.App.Game.Spies
 
         public void Stun(float duration)
         {
-            _stunEndTime = Mathf.Max(_stunEndTime, Time.time + duration);
+            _stunTimeLeft = Mathf.Max(_stunTimeLeft, duration);
+        }
+
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
         }
 
         public void TakeShot()
@@ -134,7 +155,7 @@ namespace _Project.Code.App.Game.Spies
                     if (IsDead)
                         throw new OperationCanceledException("Spy was neutralized.");
                     
-                    if (!IsStunned)
+                    if (!IsStunned && !_isPaused)
                         RectTransform.anchoredPosition = Vector2.MoveTowards(
                             RectTransform.anchoredPosition,
                             destination,

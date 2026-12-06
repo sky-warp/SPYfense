@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using _Project.Code.App.Game.GameLevel;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.Spies;
@@ -9,11 +11,13 @@ using UnityEngine;
 
 namespace _Project.Code.App.Game.Spies
 {
-    public sealed class SpyWaveSpawner
+    public sealed class SpyWaveSpawner : IPausable
     {
         private readonly LevelConfig _level;
         private readonly LevelBoard _board;
         private readonly List<SpyAgent> _spies = new();
+
+        private bool _isPaused;
 
         public SpyWaveSpawner(LevelConfig level, LevelBoard board)
         {
@@ -23,12 +27,36 @@ namespace _Project.Code.App.Game.Spies
 
         public event Action<SpyAgent> SpySpawned;
 
+        public void Pause()
+        {
+            _isPaused = true;
+            foreach (SpyAgent spy in _spies)
+            {
+                if (spy != null)
+                {
+                    spy.Pause();
+                }
+            }
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
+            foreach (SpyAgent spy in _spies)
+            {
+                if (spy != null)
+                {
+                    spy.Resume();
+                }
+            }
+        }
+
         public async UniTask SpawnWavesAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
         {
             foreach (SpyWave wave in _level.Waves)
             {
                 await UniTask.WaitUntil(AreAllSpiesDown, cancellationToken: cancellationToken);
-                await UniTask.Delay(TimeSpan.FromSeconds(wave.StartDelay), cancellationToken: cancellationToken);
+                await WaitAsync(wave.StartDelay, cancellationToken);
                 await SpawnWaveAsync(wave, onSpySpawned, cancellationToken);
             }
 
@@ -74,6 +102,11 @@ namespace _Project.Code.App.Game.Spies
                 rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
 
                 agent.Initialize(spyConfig.MoveSpeed, spyConfig.ShotsToKill, spyConfig.WoundedHealthBarColor);
+                if (_isPaused)
+                {
+                    agent.Pause();
+                }
+
                 _spies.Add(agent);
 
                 SpySpawned?.Invoke(agent);
@@ -81,8 +114,20 @@ namespace _Project.Code.App.Game.Spies
 
                 if (index + 1 < wave.Count && wave.SpawnInterval > 0f)
                 {
-                    await UniTask.Delay(TimeSpan.FromSeconds(wave.SpawnInterval),
-                        cancellationToken: cancellationToken);
+                    await WaitAsync(wave.SpawnInterval, cancellationToken);
+                }
+            }
+        }
+
+        private async UniTask WaitAsync(float seconds, CancellationToken cancellationToken)
+        {
+            float timeLeft = seconds;
+            while (timeLeft > 0f)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+                if (!_isPaused)
+                {
+                    timeLeft -= Time.deltaTime;
                 }
             }
         }

@@ -1,3 +1,4 @@
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
 using UnityEngine;
@@ -7,7 +8,7 @@ using VContainer;
 namespace _Project.Code.App.Game.GameLevel
 {
     [RequireComponent(typeof(CanvasGroup))]
-    public sealed class AbilityBarView : MonoBehaviour
+    public sealed class AbilityBarView : MonoBehaviour, IPausable
     {
         private const float ReadyAlpha = 1f;
 
@@ -41,20 +42,31 @@ namespace _Project.Code.App.Game.GameLevel
             PlayCooldown(_scanCooldown, duration);
         }
 
-        private static void ShowReady(Image cooldown, Color color)
+        public void Pause()
         {
-            cooldown.color = color;
-            cooldown.fillAmount = 0f;
+            DOTween.Pause(this);
         }
 
-        private static void PlayCooldown(Image cooldown, float duration)
+        public void Resume()
+        {
+            DOTween.Play(this);
+        }
+
+        private void PlayCooldown(Image cooldown, float duration)
         {
             cooldown.DOKill();
             cooldown.fillAmount = 1f;
             cooldown
                 .DOFillAmount(0f, duration)
                 .SetEase(Ease.Linear)
+                .SetId(this)
                 .SetLink(cooldown.gameObject);
+        }
+
+        private static void ShowReady(Image cooldown, Color color)
+        {
+            cooldown.color = color;
+            cooldown.fillAmount = 0f;
         }
     }
 }

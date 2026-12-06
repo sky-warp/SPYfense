@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
@@ -10,7 +11,7 @@ using Random = UnityEngine.Random;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class ToolDrops : IInitializable, IDisposable
+    public sealed class ToolDrops : IInitializable, IDisposable, IPausable
     {
         private const int JumpCount = 1;
 
@@ -46,6 +47,16 @@ namespace _Project.Code.App.Game.GameLevel
         public void Dispose()
         {
             _spyWaveSpawner.SpySpawned -= OnSpySpawned;
+        }
+
+        public void Pause()
+        {
+            DOTween.Pause(this);
+        }
+
+        public void Resume()
+        {
+            DOTween.Play(this);
         }
 
         public bool TryPickUp(Vector2 point)
@@ -101,6 +112,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             view
                 .DOLocalJump(landing, _config.DropJumpPower * _grid.CellSize, JumpCount, _config.DropJumpDuration)
+                .SetId(this)
                 .SetLink(view.gameObject);
 
             _drops.Add((tool.Kind, view));

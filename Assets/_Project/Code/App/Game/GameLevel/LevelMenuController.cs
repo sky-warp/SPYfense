@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Messages;
 using _Project.Code.Data.Gameplay;
@@ -19,6 +20,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly IPublisher<GameWonMessage> _gameWonPublisher;
 
         private readonly GameplaySession _gameplaySession;
+        private readonly PauseController _pauseController;
         private readonly LevelProgress _levelProgress;
         private readonly PrepPhase _prepPhase;
         private readonly GameplayConfig _config;
@@ -34,6 +36,7 @@ namespace _Project.Code.App.Game.GameLevel
             IPublisher<RestartLevelMessage> restartLevelPublisher,
             IPublisher<GameWonMessage> gameWonPublisher,
             GameplaySession gameplaySession,
+            PauseController pauseController,
             LevelProgress levelProgress,
             PrepPhase prepPhase,
             GameplayConfig config,
@@ -44,6 +47,7 @@ namespace _Project.Code.App.Game.GameLevel
             _restartLevelPublisher = restartLevelPublisher;
             _gameWonPublisher = gameWonPublisher;
             _gameplaySession = gameplaySession;
+            _pauseController = pauseController;
             _levelProgress = levelProgress;
             _prepPhase = prepPhase;
             _config = config;
@@ -84,16 +88,15 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void TogglePause()
         {
-            bool isPaused = !_gameplaySession.IsPaused;
-            _gameplaySession.SetPaused(isPaused);
-
-            if (isPaused)
+            if (_pauseController.IsPaused)
             {
-                _levelMenuView.ShowPaused();
+                _pauseController.Resume();
+                _levelMenuView.Hide();
                 return;
             }
 
-            _levelMenuView.Hide();
+            _pauseController.Pause();
+            _levelMenuView.ShowPaused();
         }
 
         private void LoseLevel()

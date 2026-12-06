@@ -1,5 +1,6 @@
 using System;
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
 using MessagePipe;
@@ -8,7 +9,7 @@ using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class LastKnownPositionView : MonoBehaviour
+    public sealed class LastKnownPositionView : MonoBehaviour, IPausable
     {
         private GameplayConfig _config;
         private LevelView _levelView;
@@ -34,6 +35,16 @@ namespace _Project.Code.App.Game.GameLevel
             _lastKnownPositionSubscription?.Dispose();
         }
 
+        public void Pause()
+        {
+            DOTween.Pause(this);
+        }
+
+        public void Resume()
+        {
+            DOTween.Play(this);
+        }
+
         private void Show(Vector2 position)
         {
             if (_config.LastKnownPositionPrefab == null)
@@ -56,6 +67,7 @@ namespace _Project.Code.App.Game.GameLevel
             DOTween
                 .To(() => canvasGroup.alpha, alpha => canvasGroup.alpha = alpha, 0f, fadeDuration)
                 .SetDelay(_config.LastKnownPositionDuration - fadeDuration)
+                .SetId(this)
                 .SetLink(hologram.gameObject)
                 .OnComplete(() => Destroy(hologram.gameObject));
         }

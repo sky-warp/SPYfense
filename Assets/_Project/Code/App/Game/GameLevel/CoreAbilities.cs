@@ -1,5 +1,6 @@
 using System;
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
 using MessagePipe;
@@ -9,7 +10,7 @@ using VContainer.Unity;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class CoreAbilities : IInitializable, ITickable, IDisposable
+    public sealed class CoreAbilities : IInitializable, ITickable, IDisposable, IPausable
     {
         private readonly GameplayConfig _config;
         private readonly CoreAvatarView _coreAvatarView;
@@ -23,9 +24,10 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
         private IDisposable _startLevelSubscription;
-        private float _stunReadyTime;
-        private float _scanReadyTime;
+        private float _stunCooldownLeft;
+        private float _scanCooldownLeft;
         private bool _isBlocked;
+        private bool _isPaused;
 
         public CoreAbilities(
             GameplayConfig config,
@@ -64,14 +66,26 @@ namespace _Project.Code.App.Game.GameLevel
             _config.InteractInput.Disable();
         }
 
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
+        }
+
         public void Tick()
         {
-            if (!_gameplaySession.IsRunning || _gameplaySession.IsPaused)
+            if (!_gameplaySession.IsRunning || _isPaused)
             {
                 return;
             }
 
-            float time = Time.time;
+            float deltaTime = Time.deltaTime;
+            _stunCooldownLeft = Mathf.Max(0f, _stunCooldownLeft - deltaTime);
+            _scanCooldownLeft = Mathf.Max(0f, _scanCooldownLeft - deltaTime);
             bool isRouting = _prepPhase.RoutingGuard != null;
             bool isBlocked = isRouting || _spySquad.IsAvatarCarrying;
 
@@ -81,13 +95,13 @@ namespace _Project.Code.App.Game.GameLevel
                 _abilityBarView.ShowBlocked(isBlocked);
             }
 
-            if (!isBlocked && TryCast(_config.Stun, time, ref _stunReadyTime))
+            if (!isBlocked && TryCast(_config.Stun, ref _stunCooldownLeft))
             {
                 _surveillanceSystem.Stun(_coreAvatarView.QueryCone(), _config.Stun.Duration);
                 _abilityBarView.PlayStunCooldown(_config.Stun.Cooldown);
             }
 
-            if (!isBlocked && TryCast(_config.Scan, time, ref _scanReadyTime))
+            if (!isBlocked && TryCast(_config.Scan, ref _scanCooldownLeft))
             {
                 _coreAvatarView.Scan(_config.Scan.Duration);
                 _abilityBarView.PlayScanCooldown(_config.Scan.Cooldown);
@@ -115,14 +129,14 @@ namespace _Project.Code.App.Game.GameLevel
             _config.InteractInput.Enable();
         }
 
-        private static bool TryCast(AbilitySettings ability, float time, ref float readyTime)
+        private static bool TryCast(AbilitySettings ability, ref float cooldownLeft)
         {
-            if (time < readyTime || !ability.Input.WasPressedThisFrame())
+            if (cooldownLeft > 0f || !ability.Input.WasPressedThisFrame())
             {
                 return false;
             }
 
-            readyTime = time + ability.Cooldown;
+            cooldownLeft = ability.Cooldown;
             return true;
         }
     }

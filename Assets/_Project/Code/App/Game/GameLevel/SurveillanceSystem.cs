@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using _Project.Code.App.Game.GameLevel.Messages;
 using _Project.Code.App.Game.Guardian;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
 using MessagePipe;
@@ -10,7 +11,7 @@ using VContainer.Unity;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class SurveillanceSystem : IInitializable, ITickable, IDisposable
+    public sealed class SurveillanceSystem : IInitializable, ITickable, IDisposable, IPausable
     {
         private readonly PrepPhase _prepPhase;
         private readonly LevelGrid _grid;
@@ -28,6 +29,7 @@ namespace _Project.Code.App.Game.GameLevel
         private IDisposable _startLevelSubscription;
         private VisionCone _avatarCone;
         private bool _isWatching;
+        private bool _isPaused;
 
         public SurveillanceSystem(
             PrepPhase prepPhase,
@@ -67,9 +69,19 @@ namespace _Project.Code.App.Game.GameLevel
             _startLevelSubscription?.Dispose();
         }
 
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
+        }
+
         public void Tick()
         {
-            if (!_isWatching)
+            if (!_isWatching || _isPaused)
             {
                 return;
             }

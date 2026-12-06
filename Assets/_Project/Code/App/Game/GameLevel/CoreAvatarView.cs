@@ -1,5 +1,6 @@
 using System;
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.Data.Gameplay;
 using MessagePipe;
 using UnityEngine;
@@ -8,7 +9,7 @@ using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
-    public sealed class CoreAvatarView : MonoBehaviour
+    public sealed class CoreAvatarView : MonoBehaviour, IPausable
     {
         private LevelGrid _grid;
         private LevelView _levelView;
@@ -16,7 +17,8 @@ namespace _Project.Code.App.Game.GameLevel
         private ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private IDisposable _startLevelSubscription;
         private bool _isFollowing;
-        private float _scanEndTime;
+        private bool _isPaused;
+        private float _scanTimeLeft;
 
         [Inject]
         public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config,
@@ -44,10 +46,12 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Update()
         {
-            if (!_isFollowing)
+            if (!_isFollowing || _isPaused)
             {
                 return;
             }
+
+            _scanTimeLeft = Mathf.Max(0f, _scanTimeLeft - Time.deltaTime);
 
             float cellSize = _grid.CellSize;
             float step = _config.AvatarSpeed * cellSize * Time.deltaTime;
@@ -86,7 +90,7 @@ namespace _Project.Code.App.Game.GameLevel
             Vector2 position = _levelView.ToLocal(transform.position);
             float facing = transform.localEulerAngles.z - _config.AvatarFacingOffset;
 
-            if (Time.time < _scanEndTime)
+            if (_scanTimeLeft > 0f)
             {
                 return new VisionCone(position, facing, _config.ScanFieldOfView, _config.ScanRange * _grid.CellSize,
                     _config.ScanSeesThroughWalls);
@@ -98,7 +102,17 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Scan(float duration)
         {
-            _scanEndTime = Time.time + duration;
+            _scanTimeLeft = duration;
+        }
+
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
         }
 
         private Vector2 QueryCursorOffset(Vector2 position, float step)

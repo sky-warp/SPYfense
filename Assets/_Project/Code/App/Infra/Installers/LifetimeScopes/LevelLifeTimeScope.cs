@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _Project.Code.App.Game.GameLevel;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
@@ -41,7 +42,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_levelMenuView);
             builder.RegisterInstance(_projectileConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
-            builder.Register<SpyWaveSpawner>(Lifetime.Scoped);
+            builder.Register<PauseController>(Lifetime.Scoped);
+            builder.Register<SpyWaveSpawner>(Lifetime.Scoped).As<IPausable>().AsSelf();
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
             builder.RegisterComponent(_targetItem);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
@@ -63,17 +65,17 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .WithParameter(stock);
 
             builder.RegisterComponent(_prepHudView);
-            builder.RegisterComponent(_coreAvatarView);
+            builder.RegisterComponent(_coreAvatarView).As<IPausable>().AsSelf();
             builder.RegisterBuildCallback(InjectToolSlots);
 
-            builder.RegisterComponent(_lastKnownPositionView);
+            builder.RegisterComponent(_lastKnownPositionView).As<IPausable>().AsSelf();
             builder.RegisterComponent(_fogOfWarView);
             builder.Register<ProjectileSystem>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
             builder.RegisterComponent(_cheatsView);
             builder.RegisterEntryPoint<ToolDrops>(Lifetime.Scoped).AsSelf();
 
-            builder.RegisterComponent(_abilityBarView);
+            builder.RegisterComponent(_abilityBarView).As<IPausable>().AsSelf();
             builder.RegisterEntryPoint<CoreAbilities>(Lifetime.Scoped);
         }
 

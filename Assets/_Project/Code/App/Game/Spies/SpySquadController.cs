@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies.Messages;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
@@ -13,7 +14,7 @@ using VContainer.Unity;
 
 namespace _Project.Code.App.Game.Spies
 {
-    public sealed class SpySquadController : IInitializable, ITickable, IDisposable
+    public sealed class SpySquadController : IInitializable, ITickable, IDisposable, IPausable
     {
         private const float FollowDistance = 100f;
         private const float ArrivalDistance = 1f;
@@ -39,11 +40,13 @@ namespace _Project.Code.App.Game.Spies
 
         private SpyAgent _carrier;
         private bool _isCarrierEscaping;
+        private float _escapeTimeLeft;
 
         private bool _isBoardValid;
         private bool _isLevelReady;
         private bool _hasStartBeenPressed;
         private bool _hasStarted;
+        private bool _isPaused;
 
         public SpySquadController(
             ISubscriber<LevelReadyMessage> levelReadySubscriber,
@@ -97,9 +100,19 @@ namespace _Project.Code.App.Game.Spies
             _carryCancellation?.Dispose();
         }
 
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
+        }
+
         public void Tick()
         {
-            if (!_hasStarted || !_gameplaySession.IsRunning)
+            if (!_hasStarted || !_gameplaySession.IsRunning || _isPaused)
             {
                 return;
             }
@@ -107,6 +120,11 @@ namespace _Project.Code.App.Game.Spies
             if (_carrier != null && (_carrier.IsDead || _carrier.IsStunned))
             {
                 DropItem();
+            }
+
+            if (_isCarrierEscaping)
+            {
+                _escapeTimeLeft -= Time.deltaTime;
             }
 
             if (IsAvatarCarrying && _board.IsInTargetRoom(_board.GetBoardPosition(_avatar.transform)))
@@ -316,8 +334,9 @@ namespace _Project.Code.App.Game.Spies
             try
             {
                 await spy.MoveAlongAsync(route, cancellationToken);
+                _escapeTimeLeft = _config.EscapeWindow;
                 _isCarrierEscaping = true;
-                await UniTask.Delay(TimeSpan.FromSeconds(_config.EscapeWindow), cancellationToken: cancellationToken);
+                await UniTask.WaitUntil(() => _escapeTimeLeft <= 0f, cancellationToken: cancellationToken);
                 return true;
             }
             catch (OperationCanceledException) when (_gameplaySession.IsRunning)
