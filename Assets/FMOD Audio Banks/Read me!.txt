@@ -1,0 +1,12 @@
+Instructions for the main battle theme
+
+There should be two parameters 
+
+Game Paused is simple. If the game can be, and is paused, set the value to 1 to have it be quieter and more muted.
+
+PrepPhaseEnds decides whether the audio loops in the beginning or not.
+If it is set to 0, that means the prep phase is still going. This will make the music loop early in, not progressing until the prep phase ends.
+Once the prep phase is over, I would like you to set the value of the parameter to 1. This ends the early loop, and lets the music progress.
+Additionally, when the parameter is set to 1, a second loop enables. This is the main loop, and it happens until the audio is over.
+
+Thats all I have for now, more coming soon.
