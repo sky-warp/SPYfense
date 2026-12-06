@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using _Project.Code.App.Game.Audio;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Infra.SceneManagment;
 using _Project.Code.App.Infra.Startup;
+using _Project.Code.Data.Audio;
 using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.SceneNames;
 using _Project.Code.Data.Transition;
@@ -16,6 +18,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private SceneNamesConfig _sceneNames;
         [SerializeField] private TransitionConfig _transitionConfig;
         [SerializeField] private GameplayConfig _gameplayConfig;
+        [SerializeField] private AudioConfig _audioConfig;
+        [SerializeField] private AudioSource _musicSource;
 
         protected override void Awake()
         {
@@ -40,6 +44,13 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder
                 .Register<LevelProgress>(Lifetime.Singleton)
                 .WithParameter<IReadOnlyList<LevelConfig>>(_gameplayConfig.Levels);
+
+            builder
+                .RegisterInstance(_audioConfig);
+
+            builder
+                .Register<MusicPlayer>(Lifetime.Singleton)
+                .WithParameter(_musicSource);
 
             SceneManagementBind(builder);
             

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using _Project.Code.App.Game.Audio;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.PauseSystem;
+using _Project.Code.App.Game.Settings;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
@@ -18,6 +20,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private ProjectileConfig _projectileConfig;
         [SerializeField] private GuardConfig _guardConfig;
         [SerializeField] private LevelMenuView _levelMenuView;
+        [SerializeField] private SettingsView _settingsView;
         [SerializeField] private LevelView _levelView;
         [SerializeField] private ToolSlotView[] _toolSlots;
         [SerializeField] private PrepHudView _prepHudView;
@@ -41,6 +44,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder.RegisterComponent(_levelBoard);
             builder.RegisterComponent(_levelMenuView);
+            builder.RegisterComponent(_settingsView);
+            builder.RegisterInstance(Parent.Container.Resolve<MusicPlayer>()).As<IPausable>();
             builder.RegisterInstance(_projectileConfig);
             builder.RegisterInstance(_guardConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);

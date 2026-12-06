@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GuardConfig
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.Data.Gameplay.GuardConfig
   <DefaultFacing>k__BackingField: 0
-  <Speed>k__BackingField: 2
+  <Speed>k__BackingField: 1.5
   <TurnSpeed>k__BackingField: 360
   <TouchDistance>k__BackingField: 0.6
   <ShotInterval>k__BackingField: 1
