@@ -49,11 +49,10 @@ MonoBehaviour:
   <AvatarTurnSpeed>k__BackingField: 720
   <AvatarHalfSize>k__BackingField: 0.4
   <AvatarFacingOffset>k__BackingField: -90
-  <AvatarStopDistance>k__BackingField: 0.05
+  <AvatarAimDeadZone>k__BackingField: 0.05
   <AvatarFieldOfView>k__BackingField: 120
   <AvatarViewRange>k__BackingField: 2
   <AvatarGizmoColor>k__BackingField: {r: 1, g: 0.35, b: 1, a: 1}
-  <AvatarMovesByKeyboard>k__BackingField: 0
   <AvatarMoveInput>k__BackingField:
     m_Name: Move
     m_Type: 0

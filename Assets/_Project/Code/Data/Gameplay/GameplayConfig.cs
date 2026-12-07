@@ -63,14 +63,13 @@ namespace _Project.Code.Data.Gameplay
         public float AvatarHalfSize { get; private set; } = 0.4f;
 
         [field: SerializeField] public float AvatarFacingOffset { get; private set; } = -90f;
-        [field: SerializeField, Min(0f)] public float AvatarStopDistance { get; private set; } = 0.05f;
+        [field: SerializeField, Min(0f)] public float AvatarAimDeadZone { get; private set; } = 0.05f;
 
         [field: SerializeField, Range(1f, 360f)]
         public float AvatarFieldOfView { get; private set; } = 120f;
 
         [field: SerializeField, Min(0f)] public float AvatarViewRange { get; private set; } = 2f;
         [field: SerializeField] public Color AvatarGizmoColor { get; private set; } = new(1f, 0.35f, 1f, 1f);
-        [field: SerializeField] public bool AvatarMovesByKeyboard { get; private set; }
         [field: SerializeField] public InputAction AvatarMoveInput { get; private set; } = CreateMoveInput();
 
         [field: Header("Abilities")]
