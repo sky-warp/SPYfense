@@ -38,6 +38,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             _environment = Instantiate(environment, _boardRoot);
             _environment.SetAsFirstSibling();
             _targetRoom = _environment.GetComponentInChildren<RoomTarget>(true);
+            _environment.anchoredPosition -= QueryContentCenter();
         }
 
         public IReadOnlyList<Vector2> QueryTileCenters()
@@ -474,6 +475,26 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return Rect.MinMaxRect(minimumX, minimumY, maximumX, maximumY);
         }
 
+        private Vector2 QueryContentCenter()
+        {
+            bool hasContent = false;
+            Rect bounds = Rect.zero;
+
+            foreach (RectTransform part in _environment.GetComponentsInChildren<RectTransform>(true))
+            {
+                if (!IsLevelContent(part))
+                {
+                    continue;
+                }
+
+                Rect partBounds = GetBoardBounds(part);
+                bounds = hasContent ? Encapsulate(bounds, partBounds) : partBounds;
+                hasContent = true;
+            }
+
+            return hasContent ? bounds.center : Vector2.zero;
+        }
+
         private bool IsOnOrNextTo(RectTransform first, RectTransform second)
         {
             Rect firstBounds = GetBoardBounds(first);
@@ -556,6 +577,22 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 return;
 
             route.Add(position);
+        }
+
+        private static bool IsLevelContent(Component part)
+        {
+            return part.TryGetComponent(out WalkableTile _) ||
+                   part.TryGetComponent(out EntrancePoint _) ||
+                   part.TryGetComponent(out RoomTarget _);
+        }
+
+        private static Rect Encapsulate(Rect first, Rect second)
+        {
+            return Rect.MinMaxRect(
+                Mathf.Min(first.xMin, second.xMin),
+                Mathf.Min(first.yMin, second.yMin),
+                Mathf.Max(first.xMax, second.xMax),
+                Mathf.Max(first.yMax, second.yMax));
         }
 
         private static bool Fail(string message, out string error)
