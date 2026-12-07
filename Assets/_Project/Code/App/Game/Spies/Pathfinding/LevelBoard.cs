@@ -101,6 +101,11 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 if (entrance.ConnectedTile == null || !_tileIndices.ContainsKey(entrance.ConnectedTile))
                     return Fail($"Entrance '{entrance.name}' must reference a walkable tile in this board.", out error);
 
+                if (!IsOnOrNextTo(entrance.RectTransform, entrance.ConnectedTile.RectTransform))
+                {
+                    return Fail($"Entrance '{entrance.name}' must sit on or next to its tile '{entrance.ConnectedTile.name}'.", out error);
+                }
+
                 if (!entrance.IsSpawnEntrance)
                     continue;
 
@@ -111,15 +116,20 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             if (spawnEntranceCount != 1)
                 return Fail("LevelBoard requires exactly one spawn entrance.", out error);
 
+            Rect roomBounds = GetBoardBounds(_targetRoom.RectTransform);
+
             foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
             {
                 if (accessTile == null || !_tileIndices.ContainsKey(accessTile))
                     return Fail("TargetRoom access tiles must belong to this board.", out error);
+
+                if (!TileAdjacency.AreAdjacent(roomBounds, GetBoardBounds(accessTile.RectTransform), _adjacencyTolerance))
+                {
+                    return Fail($"TargetRoom access tile '{accessTile.name}' must border the room.", out error);
+                }
             }
 
             BuildEdgeCosts();
-
-            Rect roomBounds = GetBoardBounds(_targetRoom.RectTransform);
 
             _targetRoomInterior = Rect.MinMaxRect(
                 roomBounds.xMin + _adjacencyTolerance,
@@ -462,6 +472,14 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             }
 
             return Rect.MinMaxRect(minimumX, minimumY, maximumX, maximumY);
+        }
+
+        private bool IsOnOrNextTo(RectTransform first, RectTransform second)
+        {
+            Rect firstBounds = GetBoardBounds(first);
+            Rect secondBounds = GetBoardBounds(second);
+            return firstBounds.Overlaps(secondBounds) ||
+                   TileAdjacency.AreAdjacent(firstBounds, secondBounds, _adjacencyTolerance);
         }
 
         private bool IsExitTile(WalkableTile tile)

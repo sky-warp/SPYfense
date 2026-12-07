@@ -89,8 +89,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.RoomTarget
   _accessTiles:
-  - {fileID: 5022792052497258996}
   - {fileID: 6170834311993018828}
+  - {fileID: 6079202625732149208}
+  - {fileID: 811936324513123948}
+  - {fileID: 8942511497467007095}
 --- !u!1 &2900714008887856265
 GameObject:
   m_ObjectHideFlags: 0
@@ -4928,7 +4930,7 @@ PrefabInstance:
     - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: _connectedTile
       value: 
-      objectReference: {fileID: 9009981769290032560}
+      objectReference: {fileID: 5143674061425165753}
     - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: _isSpawnEntrance
       value: 1
@@ -5443,6 +5445,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2559030388856390172}
     m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 7446573709740303093}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (1)
@@ -5634,6 +5640,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!114 &811936324513123948 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 4356034269344924853}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8818013266244202910 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
@@ -7577,17 +7594,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 5349941492006514537}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &9009981769290032560 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-  m_PrefabInstance: {fileID: 5349941492006514537}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &5387672089644066669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7792,6 +7798,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 5416989278636006062}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8942511497467007095 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 5416989278636006062}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &5470627549918774165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8608,6 +8625,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 5791812234140821548}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7446573709740303093 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 5791812234140821548}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &5867894139293200671
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10659,6 +10687,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 7163686917757613313}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6079202625732149208 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 7163686917757613313}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &7217037202916538787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11985,6 +12024,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 8094426009430888288}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5143674061425165753 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 8094426009430888288}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &8128593577429785785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12291,17 +12341,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 8251622686253241133}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5022792052497258996 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-  m_PrefabInstance: {fileID: 8251622686253241133}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &8316527393128065056
 PrefabInstance:
   m_ObjectHideFlags: 0
