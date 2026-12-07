@@ -14,6 +14,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly HashSet<Vector2Int> _roomCells = new();
         private readonly Queue<Vector2Int> _frontier = new();
         private readonly Dictionary<Vector2Int, Vector2Int> _cameFrom = new();
+        private readonly Vector2 _gridOrigin;
 
         public LevelGrid(float cellSize, IReadOnlyList<Vector2> floorCenters, Rect roomRect)
         {
@@ -23,6 +24,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             CellSize = cellSize;
+            _gridOrigin = QueryGridOrigin(floorCenters, cellSize);
             AddRoomCells(roomRect);
             RoomRect = QueryRoomBounds();
 
@@ -41,12 +43,13 @@ namespace _Project.Code.App.Game.GameLevel
 
         public Vector2Int CellAt(Vector2 point)
         {
-            return new Vector2Int(Mathf.FloorToInt(point.x / CellSize + 0.5f), Mathf.FloorToInt(point.y / CellSize + 0.5f));
+            Vector2 gridPoint = point - _gridOrigin;
+            return new Vector2Int(Mathf.FloorToInt(gridPoint.x / CellSize + 0.5f), Mathf.FloorToInt(gridPoint.y / CellSize + 0.5f));
         }
 
         public Vector2 CenterOf(Vector2Int cell)
         {
-            return new Vector2(cell.x * CellSize, cell.y * CellSize);
+            return _gridOrigin + new Vector2(cell.x * CellSize, cell.y * CellSize);
         }
 
         public Rect RectOf(Vector2Int cell)
@@ -80,8 +83,8 @@ namespace _Project.Code.App.Game.GameLevel
         {
             Vector2Int cell = CellAt(origin);
             Vector2Int step = new(direction.x >= 0f ? 1 : -1, direction.y >= 0f ? 1 : -1);
-            float nextX = QueryBoundaryDistance(origin.x, cell.x, step.x, direction.x);
-            float nextY = QueryBoundaryDistance(origin.y, cell.y, step.y, direction.y);
+            float nextX = QueryBoundaryDistance(origin.x - _gridOrigin.x, cell.x, step.x, direction.x);
+            float nextY = QueryBoundaryDistance(origin.y - _gridOrigin.y, cell.y, step.y, direction.y);
             float cellCrossX = QueryCellCrossDistance(direction.x);
             float cellCrossY = QueryCellCrossDistance(direction.y);
 
@@ -335,6 +338,17 @@ namespace _Project.Code.App.Game.GameLevel
             Vector2 edgeCenter = CenterOf(cell) + (Vector2)direction * halfCell;
             float offset = Mathf.Clamp(Vector2.Dot(point - edgeCenter, along), -halfCell, halfCell);
             return edgeCenter + along * offset;
+        }
+
+        private static Vector2 QueryGridOrigin(IReadOnlyList<Vector2> floorCenters, float cellSize)
+        {
+            if (floorCenters.Count == 0)
+            {
+                return Vector2.zero;
+            }
+
+            Vector2 firstCenter = floorCenters[0];
+            return new Vector2(Mathf.Repeat(firstCenter.x, cellSize), Mathf.Repeat(firstCenter.y, cellSize));
         }
     }
 }
