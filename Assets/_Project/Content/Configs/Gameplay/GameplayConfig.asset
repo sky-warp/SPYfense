@@ -28,6 +28,7 @@ MonoBehaviour:
       - {fileID: 980155311395259703, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
       <Up>k__BackingField:
       - {fileID: 8132948862792318974, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <DropSprite>k__BackingField: {fileID: -8215205045162619114, guid: 7275469d9bea74c3b802fe52402bcc60, type: 3}
     <FieldOfView>k__BackingField: 100
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 1, g: 0.85, b: 0.2, a: 1}
@@ -42,6 +43,7 @@ MonoBehaviour:
       - {fileID: 6761164967045977113, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
       <Up>k__BackingField:
       - {fileID: 6099581493293703690, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <DropSprite>k__BackingField: {fileID: 2310321820965127548, guid: 7275469d9bea74c3b802fe52402bcc60, type: 3}
     <FieldOfView>k__BackingField: 60
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 0.3, g: 0.85, b: 1, a: 1}
@@ -56,6 +58,8 @@ MonoBehaviour:
   <CameraSnapDistance>k__BackingField: 0.3
   <CameraWallInset>k__BackingField: 0
   <SpottedSpeedMultiplier>k__BackingField: 1.5
+  <StartleDuration>k__BackingField: 0.5
+  <StartleCooldown>k__BackingField: 5
   <LastKnownPositionPrefab>k__BackingField: {fileID: 36672337090802048, guid: 2714e89676ec64ed5bb085fe2909bfdb, type: 3}
   <LastKnownPositionDuration>k__BackingField: 10
   <LastKnownPositionFadeDuration>k__BackingField: 1
@@ -204,6 +208,12 @@ MonoBehaviour:
   <ItemBlinkSprite>k__BackingField: {fileID: 1880479761701553593, guid: 1ba5236c243aa403a9a12cfa488ed821, type: 3}
   <ItemBlinkInterval>k__BackingField: 3
   <ItemBlinkDuration>k__BackingField: 0.15
+  <DropChance>k__BackingField: 0.3
+  <DropSize>k__BackingField: 0.5
+  <DropScatter>k__BackingField: 0.5
+  <DropJumpPower>k__BackingField: 0.5
+  <DropJumpDuration>k__BackingField: 0.4
+  <DropPickUpReach>k__BackingField: 2
   <MenuInput>k__BackingField:
     m_Name: Menu
     m_Type: 1

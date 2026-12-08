@@ -111,7 +111,7 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Range(0f, 1f)]
         public float DropChance { get; private set; } = 0.3f;
 
-        [field: SerializeField, Range(0.05f, 1f)] public float DropScale { get; private set; } = 0.5f;
+        [field: SerializeField, Range(0.1f, 2f)] public float DropSize { get; private set; } = 0.5f;
         [field: SerializeField, Min(0f)] public float DropScatter { get; private set; } = 0.5f;
         [field: SerializeField, Min(0f)] public float DropJumpPower { get; private set; } = 0.5f;
         [field: SerializeField, Min(0f)] public float DropJumpDuration { get; private set; } = 0.4f;

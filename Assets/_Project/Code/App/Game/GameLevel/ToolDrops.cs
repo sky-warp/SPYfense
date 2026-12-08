@@ -5,6 +5,7 @@ using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 using VContainer.Unity;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -104,9 +105,13 @@ namespace _Project.Code.App.Game.GameLevel
             RectTransform view = Object.Instantiate(tool.Prefab, _levelView.transform);
             view.localPosition = origin;
             view.localRotation = Quaternion.identity;
-            view.localScale = Vector3.one * _config.DropScale;
+            view.sizeDelta = Vector2.one * (_config.DropSize * _grid.CellSize);
+            if (tool.DropSprite != null)
+            {
+                view.GetComponent<Image>().sprite = tool.DropSprite;
+            }
 
-            Vector2 halfExtents = view.rect.size * (_config.DropScale * 0.5f);
+            Vector2 halfExtents = view.sizeDelta * 0.5f;
             Vector2 scatter = Random.insideUnitCircle * (_config.DropScatter * _grid.CellSize);
             Vector2 landing = _grid.QueryLanding(origin, scatter, halfExtents);
 
