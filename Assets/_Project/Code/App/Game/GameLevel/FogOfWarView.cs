@@ -65,7 +65,7 @@ namespace _Project.Code.App.Game.GameLevel
             base.OnDestroy();
         }
 
-        private bool IsShown => _surveillanceSystem != null && _surveillanceSystem.IsFogOfWarShown;
+        private bool IsShown => _surveillanceSystem != null && _surveillanceSystem.IsFogOfWarEnabled;
 
         protected override void OnPopulateMesh(VertexHelper vertices)
         {
@@ -81,6 +81,11 @@ namespace _Project.Code.App.Game.GameLevel
             for (int index = 0; index < cones.Count; index++)
             {
                 AddCone(vertices, cones[index], levelToLocal);
+            }
+
+            if (_levelView.TryGetCandidateCone(out VisionCone candidateCone))
+            {
+                AddCone(vertices, candidateCone, levelToLocal);
             }
         }
 

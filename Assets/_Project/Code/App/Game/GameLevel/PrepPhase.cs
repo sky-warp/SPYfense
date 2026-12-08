@@ -59,7 +59,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             watcher = null;
             
-            if (!placement.IsValid || !CanDrag(placement.Kind) || OverlapsPlaced(placement.Footprint))
+            if (!placement.IsValid || !CanDrag(placement.Kind) || OverlapsPlaced(placement.Kind, placement.Footprint))
             {
                 return false;
             }
@@ -179,7 +179,7 @@ namespace _Project.Code.App.Game.GameLevel
             float angle = Mathf.Atan2(inward.y, inward.x) * Mathf.Rad2Deg;
             Rect footprint = CreateFootprint(ToolKind.Camera, position, size, angle);
             bool isValid = Contains(bounds, footprint) && !footprint.Overlaps(_grid.RoomRect) &&
-                           !OverlapsPlaced(footprint);
+                           !OverlapsPlaced(ToolKind.Camera, footprint);
             return new ToolPlacement(ToolKind.Camera, position, angle, footprint, isValid);
         }
 
@@ -196,7 +196,8 @@ namespace _Project.Code.App.Game.GameLevel
             Vector2 position = ClampCenter(point, size, cellRect);
             float corridorFacing = _grid.QueryCorridorFacing(cell, facing);
             Rect footprint = CreateFootprint(ToolKind.Guard, position, size, corridorFacing);
-            bool isValid = Contains(cellRect, footprint) && Contains(bounds, footprint) && !OverlapsPlaced(footprint);
+            bool isValid = Contains(cellRect, footprint) && Contains(bounds, footprint) &&
+                           !OverlapsPlaced(ToolKind.Guard, footprint);
             return new ToolPlacement(ToolKind.Guard, position, corridorFacing, footprint, isValid);
         }
 
@@ -214,11 +215,11 @@ namespace _Project.Code.App.Game.GameLevel
             return new Rect(position - extent * 0.5f, extent);
         }
 
-        private bool OverlapsPlaced(Rect footprint)
+        private bool OverlapsPlaced(ToolKind kind, Rect footprint)
         {
             foreach (Watcher watcher in _watchers)
             {
-                if (watcher.Footprint.Overlaps(footprint))
+                if (watcher.Kind == kind && watcher.Footprint.Overlaps(footprint))
                 {
                     return true;
                 }

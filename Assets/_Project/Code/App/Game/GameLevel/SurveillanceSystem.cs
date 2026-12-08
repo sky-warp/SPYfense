@@ -58,8 +58,6 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool IsFogOfWarEnabled { get; set; } = true;
 
-        public bool IsFogOfWarShown => _isWatching && IsFogOfWarEnabled;
-
         public void Initialize()
         {
             _spyWaveSpawner.SpySpawned += OnSpySpawned;

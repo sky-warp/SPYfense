@@ -167,6 +167,18 @@ namespace _Project.Code.App.Game.GameLevel
             ClearCandidate();
         }
 
+        public bool TryGetCandidateCone(out VisionCone cone)
+        {
+            cone = default;
+            if (!_hasCandidate || !_candidate.IsValid)
+            {
+                return false;
+            }
+
+            cone = QueryCandidateCone();
+            return true;
+        }
+
         public void DrawViewCone(VisionCone cone, Color color)
         {
             Gizmos.color = color;
@@ -331,9 +343,13 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (_hasCandidate)
             {
-                DrawViewCone(_prepPhase.CreateCone(_candidate.Kind, _candidate.Position, _candidate.Angle),
-                    QueryGizmoColor(_candidate.Kind));
+                DrawViewCone(QueryCandidateCone(), QueryGizmoColor(_candidate.Kind));
             }
+        }
+
+        private VisionCone QueryCandidateCone()
+        {
+            return _prepPhase.CreateCone(_candidate.Kind, _candidate.Position, _candidate.Angle);
         }
 
         private Color QueryGizmoColor(ToolKind kind)
