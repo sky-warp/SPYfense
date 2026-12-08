@@ -53,7 +53,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 403171355636165085}
   cacheVersion: 131861
-  cacheTime: 639322477308668138
+  cacheTime: 639322143548751400
   SerializableEventsDict:
   - key: event:/Main Battle Music
     index: 0
@@ -72,7 +72,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639322477308668138
+  lastModified: 639322143548751400
   FileSizes:
   - Name: 
     Value: 944
@@ -116,7 +116,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/In Game Music.bank
   Name: In Game Music
   StudioPath: bank:/In Game Music
-  lastModified: 639322477308663816
+  lastModified: 639322143548651399
   FileSizes: []
   Exists: 1
 --- !u!114 &4540109771769949801
@@ -134,7 +134,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639322477308666808
+  lastModified: 639322143548701397
   FileSizes: []
   Exists: 1
 --- !u!114 &8589550062541905939
