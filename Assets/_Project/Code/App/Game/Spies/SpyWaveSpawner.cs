@@ -101,8 +101,6 @@ namespace _Project.Code.App.Game.Spies
                     return;
                 }
 
-                rectTransform.anchoredPosition = _board.GetBoardPosition(_board.SpawnEntrance.RectTransform);
-
                 agent.Initialize(spyConfig, _grid.CellSize);
                 if (_isPaused)
                 {

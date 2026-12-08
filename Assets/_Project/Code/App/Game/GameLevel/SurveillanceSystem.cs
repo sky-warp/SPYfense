@@ -137,6 +137,20 @@ namespace _Project.Code.App.Game.GameLevel
             return _visionCones;
         }
 
+        public bool IsWatched(Vector2 point)
+        {
+            IReadOnlyList<VisionCone> cones = QueryVisionCones();
+            for (int index = 0; index < cones.Count; index++)
+            {
+                if (cones[index].CanSee(point, _grid))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private void StartWatching()
         {
             _isWatching = true;

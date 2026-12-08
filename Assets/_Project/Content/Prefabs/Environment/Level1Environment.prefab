@@ -9881,6 +9881,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -698627605, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (129)
@@ -10211,6 +10215,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1639214462598301798, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (36)
@@ -10423,6 +10431,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1639214462598301798, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (122)
@@ -11917,7 +11929,7 @@ PrefabInstance:
       objectReference: {fileID: 5143674061425165753}
     - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: _isSpawnEntrance
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
@@ -12469,6 +12481,10 @@ PrefabInstance:
       propertyPath: _connectedTile
       value: 
       objectReference: {fileID: 7446573709740303093}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (1)
@@ -14554,6 +14570,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -698627605, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (119)
@@ -14660,6 +14680,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1548361514, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (39)
@@ -19703,6 +19727,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1431645233, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
+    - target: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+      propertyPath: _isSpawnPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_Name
       value: CorridorTile (40)

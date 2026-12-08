@@ -5,7 +5,11 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
     [DisallowMultipleComponent]
     public sealed class WalkableTile : MonoBehaviour
     {
+        [SerializeField] private bool _isSpawnPoint;
+
         private RectTransform _rectTransform;
+
+        public bool IsSpawnPoint => _isSpawnPoint;
 
         public RectTransform RectTransform
         {

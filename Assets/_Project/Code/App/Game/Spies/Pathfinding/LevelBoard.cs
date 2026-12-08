@@ -12,6 +12,8 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
         private readonly List<WalkableTile> _tiles = new();
         private readonly List<EntrancePoint> _entrances = new();
+        private readonly List<SpawnPoint> _spawnPoints = new();
+        private readonly List<int> _unwatchedSpawnIndices = new();
 
         private readonly Dictionary<WalkableTile, int> _tileIndices = new();
         private float[,] _edgeCosts;
@@ -19,12 +21,9 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         private RectTransform _environment;
         private RoomTarget _targetRoom;
         private Rect _targetRoomInterior;
-        private IReadOnlyList<OutboundRouteCandidate> _outboundRoutes;
-        private float _outboundRoutesMoveSpeed;
 
         public RectTransform BoardRoot => _boardRoot;
         public RoomTarget TargetRoom => _targetRoom;
-        public EntrancePoint SpawnEntrance { get; private set; }
 
         public bool IsBuilt { get; private set; }
 
@@ -62,15 +61,13 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         public bool TryBuildRouteGraph(out string error)
         {
             IsBuilt = false;
-            SpawnEntrance = null;
 
             _tiles.Clear();
             _entrances.Clear();
+            _spawnPoints.Clear();
             _tileIndices.Clear();
 
             _edgeCosts = null;
-            _outboundRoutes = null;
-            _outboundRoutesMoveSpeed = 0f;
 
             if (_boardRoot == null || _environment == null || _targetRoom == null)
                 return Fail("LevelBoard requires a board root and a loaded environment with a target room.", out error);
@@ -89,13 +86,16 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
             for (int index = 0; index < _tiles.Count; index++)
             {
-                if (_tiles[index] == null || _tiles[index].RectTransform == null)
+                WalkableTile tile = _tiles[index];
+                if (tile == null || tile.RectTransform == null)
                     return Fail("Every walkable tile must have a RectTransform.", out error);
 
-                _tileIndices[_tiles[index]] = index;
+                _tileIndices[tile] = index;
+                if (tile.IsSpawnPoint)
+                {
+                    _spawnPoints.Add(new SpawnPoint(GetTilePosition(tile), tile));
+                }
             }
-
-            int spawnEntranceCount = 0;
 
             foreach (EntrancePoint entrance in _entrances)
             {
@@ -107,15 +107,14 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                     return Fail($"Entrance '{entrance.name}' must sit on or next to its tile '{entrance.ConnectedTile.name}'.", out error);
                 }
 
-                if (!entrance.IsSpawnEntrance)
-                    continue;
-
-                SpawnEntrance = entrance;
-                spawnEntranceCount++;
+                if (entrance.IsSpawnEntrance)
+                {
+                    _spawnPoints.Add(new SpawnPoint(GetBoardPosition(entrance.RectTransform), entrance.ConnectedTile));
+                }
             }
 
-            if (spawnEntranceCount != 1)
-                return Fail("LevelBoard requires exactly one spawn entrance.", out error);
+            if (_spawnPoints.Count == 0)
+                return Fail("LevelBoard requires at least one spawn entrance or spawn tile.", out error);
 
             Rect roomBounds = GetBoardBounds(_targetRoom.RectTransform);
 
@@ -138,19 +137,11 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 roomBounds.xMax - _adjacencyTolerance,
                 roomBounds.yMax - _adjacencyTolerance);
 
-            bool spawnCanReachRoom = false;
-
-            foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
+            foreach (SpawnPoint spawnPoint in _spawnPoints)
             {
-                if (!TryGetTilePath(SpawnEntrance.ConnectedTile, accessTile, _targetRoom.AccessTiles, out _))
-                    continue;
-
-                spawnCanReachRoom = true;
-                break;
+                if (!CanReachTargetRoom(spawnPoint.Tile))
+                    return Fail($"Spawn point on tile '{spawnPoint.Tile.name}' cannot reach TargetRoom.", out error);
             }
-
-            if (!spawnCanReachRoom)
-                return Fail("The spawn entrance cannot reach TargetRoom.", out error);
 
             if (!HasReachableExitFromTarget())
                 return Fail("TargetRoom cannot reach any entrance.", out error);
@@ -160,7 +151,35 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return true;
         }
 
+        public int QuerySpawnIndex(Predicate<Vector2> isWatched)
+        {
+            if (isWatched == null)
+                throw new ArgumentNullException(nameof(isWatched));
+
+            _unwatchedSpawnIndices.Clear();
+            for (int index = 0; index < _spawnPoints.Count; index++)
+            {
+                if (!isWatched(GetTilePosition(_spawnPoints[index].Tile)))
+                {
+                    _unwatchedSpawnIndices.Add(index);
+                }
+            }
+
+            if (_unwatchedSpawnIndices.Count == 0)
+            {
+                return UnityEngine.Random.Range(0, _spawnPoints.Count);
+            }
+
+            return _unwatchedSpawnIndices[UnityEngine.Random.Range(0, _unwatchedSpawnIndices.Count)];
+        }
+
+        public Vector2 GetSpawnPosition(int spawnIndex)
+        {
+            return _spawnPoints[spawnIndex].Position;
+        }
+
         public bool TryGetOutboundRoutes(
+            int spawnIndex,
             float moveSpeed,
             out IReadOnlyList<OutboundRouteCandidate> routes,
             out string error)
@@ -170,12 +189,16 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             if (!IsBuilt)
                 return Fail("LevelBoard route graph has not been built.", out error);
 
+            if (spawnIndex < 0 || spawnIndex >= _spawnPoints.Count)
+                return Fail($"Spawn point {spawnIndex} does not exist.", out error);
+
             if (float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed) || moveSpeed <= 0f)
                 return Fail("Spy move speed must be a positive finite value.", out error);
 
-            if (_outboundRoutes != null && Mathf.Approximately(_outboundRoutesMoveSpeed, moveSpeed))
+            SpawnPoint spawnPoint = _spawnPoints[spawnIndex];
+            if (spawnPoint.Routes != null && Mathf.Approximately(spawnPoint.RoutesMoveSpeed, moveSpeed))
             {
-                routes = _outboundRoutes;
+                routes = spawnPoint.Routes;
                 error = null;
                 return true;
             }
@@ -192,15 +215,15 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 destinationIndices.Add(destinationIndex);
             }
 
-            int startIndex = _tileIndices[SpawnEntrance.ConnectedTile];
+            int startIndex = _tileIndices[spawnPoint.Tile];
             
             IReadOnlyList<IReadOnlyList<int>> tilePaths =
                 RoutePathfinder.FindAllSimplePaths(_edgeCosts, startIndex, destinationIndices);
             
             if (tilePaths.Count == 0)
-                return Fail("The spawn entrance cannot reach TargetRoom.", out error);
+                return Fail("The spawn point cannot reach TargetRoom.", out error);
 
-            Vector2 entrancePosition = GetBoardPosition(SpawnEntrance.RectTransform);
+            Vector2 spawnPosition = spawnPoint.Position;
             Vector2 targetPosition = GetBoardPosition(_targetRoom.RectTransform);
             
             List<OutboundRouteData> routeData = new List<OutboundRouteData>(tilePaths.Count);
@@ -215,10 +238,10 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                 WalkableTile firstTile = tiles[0];
                 WalkableTile lastTile = tiles[tiles.Count - 1];
                 
-                float distance = Vector2.Distance(entrancePosition, GetTilePosition(firstTile)) +
+                float distance = Vector2.Distance(spawnPosition, GetTilePosition(firstTile)) +
                                  GetPathCost(tiles) +
                                  Vector2.Distance(GetTilePosition(lastTile), targetPosition);
-                IReadOnlyList<Vector2> movementPositions = CreateRoute(entrancePosition, tiles, targetPosition);
+                IReadOnlyList<Vector2> movementPositions = CreateRoute(spawnPosition, tiles, targetPosition);
 
                 routeData.Add(new OutboundRouteData(tiles, movementPositions, distance / moveSpeed));
             }
@@ -237,9 +260,9 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
                     index + 1f));
             }
 
-            _outboundRoutes = Array.AsReadOnly(candidates.ToArray());
-            _outboundRoutesMoveSpeed = moveSpeed;
-            routes = _outboundRoutes;
+            spawnPoint.Routes = Array.AsReadOnly(candidates.ToArray());
+            spawnPoint.RoutesMoveSpeed = moveSpeed;
+            routes = spawnPoint.Routes;
             error = null;
             return true;
         }
@@ -514,6 +537,19 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             return false;
         }
 
+        private bool CanReachTargetRoom(WalkableTile start)
+        {
+            foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
+            {
+                if (TryGetTilePath(start, accessTile, _targetRoom.AccessTiles, out _))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private bool HasReachableExitFromTarget()
         {
             foreach (WalkableTile accessTile in _targetRoom.AccessTiles)
@@ -599,6 +635,20 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         {
             error = message;
             return false;
+        }
+
+        private sealed class SpawnPoint
+        {
+            public SpawnPoint(Vector2 position, WalkableTile tile)
+            {
+                Position = position;
+                Tile = tile;
+            }
+
+            public Vector2 Position { get; }
+            public WalkableTile Tile { get; }
+            public IReadOnlyList<OutboundRouteCandidate> Routes { get; set; }
+            public float RoutesMoveSpeed { get; set; }
         }
 
         private sealed class OutboundRouteData

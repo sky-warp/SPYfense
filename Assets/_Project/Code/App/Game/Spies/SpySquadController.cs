@@ -32,6 +32,7 @@ namespace _Project.Code.App.Game.Spies
         private readonly GameplayConfig _config;
         private readonly TargetItem _item;
         private readonly CoreAvatarView _avatar;
+        private readonly SurveillanceSystem _surveillanceSystem;
 
         private IDisposable _levelReadySubscription;
         private IDisposable _startLevelSubscription;
@@ -59,7 +60,8 @@ namespace _Project.Code.App.Game.Spies
             GameplaySession gameplaySession,
             GameplayConfig config,
             TargetItem item,
-            CoreAvatarView avatar)
+            CoreAvatarView avatar,
+            SurveillanceSystem surveillanceSystem)
         {
             _levelReadySubscriber = levelReadySubscriber;
             _startLevelSubscriber = startLevelSubscriber;
@@ -72,6 +74,7 @@ namespace _Project.Code.App.Game.Spies
             _config = config;
             _item = item;
             _avatar = avatar;
+            _surveillanceSystem = surveillanceSystem;
         }
 
         public bool IsAvatarCarrying => _item.Holder == _avatar.transform;
@@ -203,15 +206,19 @@ namespace _Project.Code.App.Game.Spies
 
         private void OnSpySpawned(SpyAgent spy)
         {
-            if (!_board.TryGetOutboundRoutes(spy.MoveSpeed, out IReadOnlyList<OutboundRouteCandidate> routes,
-                    out string error))
+            int spawnIndex = _board.QuerySpawnIndex(_surveillanceSystem.IsWatched);
+
+            if (!_board.TryGetOutboundRoutes(spawnIndex, spy.MoveSpeed,
+                    out IReadOnlyList<OutboundRouteCandidate> routes, out string error))
             {
                 Debug.LogError($"Unable to route spy '{spy.name}' to the target room: {error}", spy);
                 _gameplaySession.Stop();
                 return;
             }
 
+            spy.PlaceAt(_board.GetSpawnPosition(spawnIndex));
             OutboundRouteCandidate route = _routeSelector.SelectNext(routes);
+            
             RunSpyAsync(spy, route.MovementPositions, _gameplaySession.Token).Forget();
         }
 
@@ -291,7 +298,8 @@ namespace _Project.Code.App.Game.Spies
             await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
         }
 
-        private async UniTask<bool> StepTowardAsync(SpyAgent spy, Vector2 destination, CancellationToken cancellationToken)
+        private async UniTask<bool> StepTowardAsync(SpyAgent spy, Vector2 destination,
+            CancellationToken cancellationToken)
         {
             WalkableTile spyTile = _board.FindNearestTile(spy.Position);
             WalkableTile destinationTile = _board.FindNearestTile(destination);

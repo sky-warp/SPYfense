@@ -98,6 +98,12 @@ namespace _Project.Code.App.Game.Spies
             _initialized = true;
         }
 
+        public void PlaceAt(Vector2 position)
+        {
+            RectTransform.anchoredPosition = position;
+            _lastPosition = position;
+        }
+
         public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration)
         {
             IsSpotted = isSpotted;
