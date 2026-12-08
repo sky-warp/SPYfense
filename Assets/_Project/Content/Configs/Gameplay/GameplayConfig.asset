@@ -60,6 +60,7 @@ MonoBehaviour:
   <SpottedSpeedMultiplier>k__BackingField: 1.5
   <StartleDuration>k__BackingField: 0.5
   <StartleCooldown>k__BackingField: 5
+  <MaxSpyRoutes>k__BackingField: 4
   <LastKnownPositionPrefab>k__BackingField: {fileID: 36672337090802048, guid: 2714e89676ec64ed5bb085fe2909bfdb, type: 3}
   <LastKnownPositionDuration>k__BackingField: 10
   <LastKnownPositionFadeDuration>k__BackingField: 1

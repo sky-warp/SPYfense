@@ -7,6 +7,8 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
     [DisallowMultipleComponent]
     public sealed class LevelBoard : MonoBehaviour
     {
+        private const float EqualRouteWeight = 1f;
+
         [SerializeField] private RectTransform _boardRoot;
         [SerializeField, Min(0f)] private float _adjacencyTolerance = 1f;
 
@@ -181,6 +183,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         public bool TryGetOutboundRoutes(
             int spawnIndex,
             float moveSpeed,
+            int maxRouteCount,
             out IReadOnlyList<OutboundRouteCandidate> routes,
             out string error)
         {
@@ -218,7 +221,7 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             int startIndex = _tileIndices[spawnPoint.Tile];
             
             IReadOnlyList<IReadOnlyList<int>> tilePaths =
-                RoutePathfinder.FindAllSimplePaths(_edgeCosts, startIndex, destinationIndices);
+                RoutePathfinder.FindShortestPaths(_edgeCosts, startIndex, destinationIndices, maxRouteCount);
             
             if (tilePaths.Count == 0)
                 return Fail("The spawn point cannot reach TargetRoom.", out error);
@@ -250,14 +253,13 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
             
             List<OutboundRouteCandidate> candidates = new List<OutboundRouteCandidate>(routeData.Count);
             
-            for (int index = 0; index < routeData.Count; index++)
+            foreach (OutboundRouteData candidate in routeData)
             {
-                OutboundRouteData candidate = routeData[index];
                 candidates.Add(new OutboundRouteCandidate(
                     candidate.TileSequence,
                     candidate.MovementPositions,
                     candidate.TravelTimeSeconds,
-                    index + 1f));
+                    EqualRouteWeight));
             }
 
             spawnPoint.Routes = Array.AsReadOnly(candidates.ToArray());

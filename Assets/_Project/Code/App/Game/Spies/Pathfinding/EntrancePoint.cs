@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace _Project.Code.App.Game.Spies.Pathfinding
 {
@@ -9,6 +10,12 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
         [SerializeField] private bool _isSpawnEntrance;
 
         private RectTransform _rectTransform;
+
+        private void Awake()
+        {
+            if (TryGetComponent(out Graphic marker))
+                marker.enabled = false;
+        }
 
         public WalkableTile ConnectedTile => _connectedTile;
         public bool IsSpawnEntrance => _isSpawnEntrance;
