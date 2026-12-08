@@ -59,6 +59,12 @@ namespace _Project.Code.App.Game.Spies
             transform.position = _home.position;
         }
 
+        public void Reveal(bool isRevealed)
+        {
+            _image.enabled = isRevealed;
+            _healthBar.enabled = isRevealed;
+        }
+
         public void Wear(float deltaTime)
         {
             _awayTime += deltaTime;

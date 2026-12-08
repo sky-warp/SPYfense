@@ -24,6 +24,7 @@ namespace _Project.Code.App.Game.Spies
         private float _speedMultiplier = 1f;
         private float _stunTimeLeft;
         private float _startleTimeLeft;
+        private float _startleCooldownLeft;
         private int _shotsToKill;
         private int _shotsLeft;
         private Color _woundedHealthBarColor;
@@ -38,6 +39,7 @@ namespace _Project.Code.App.Game.Spies
             {
                 _stunTimeLeft = Mathf.Max(0f, _stunTimeLeft - Time.deltaTime);
                 _startleTimeLeft = Mathf.Max(0f, _startleTimeLeft - Time.deltaTime);
+                _startleCooldownLeft = Mathf.Max(0f, _startleCooldownLeft - Time.deltaTime);
             }
         }
 
@@ -104,13 +106,14 @@ namespace _Project.Code.App.Game.Spies
             _lastPosition = position;
         }
 
-        public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration)
+        public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration, float startleCooldown)
         {
             IsSpotted = isSpotted;
             _speedMultiplier = isSpotted ? speedMultiplier : 1f;
-            if (isSpotted)
+            if (isSpotted && _startleCooldownLeft <= 0f)
             {
                 _startleTimeLeft = startleDuration;
+                _startleCooldownLeft = startleCooldown;
             }
         }
 

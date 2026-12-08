@@ -21,6 +21,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly GuardConfig _guardConfig;
         private readonly SpyWaveSpawner _spyWaveSpawner;
         private readonly ProjectileSystem _projectiles;
+        private readonly TargetItem _item;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly List<SpyAgent> _spies = new();
@@ -41,6 +42,7 @@ namespace _Project.Code.App.Game.GameLevel
             GuardConfig guardConfig,
             SpyWaveSpawner spyWaveSpawner,
             ProjectileSystem projectiles,
+            TargetItem item,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
             IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
         {
@@ -52,6 +54,7 @@ namespace _Project.Code.App.Game.GameLevel
             _guardConfig = guardConfig;
             _spyWaveSpawner = spyWaveSpawner;
             _projectiles = projectiles;
+            _item = item;
             _startLevelSubscriber = startLevelSubscriber;
             _lastKnownPositionPublisher = lastKnownPositionPublisher;
         }
@@ -101,6 +104,9 @@ namespace _Project.Code.App.Game.GameLevel
 
                 Observe(spy, position);
             }
+
+            Vector2 itemPosition = _levelView.ToLocal(_item.transform.position);
+            _item.Reveal(IsRevealed(IsWatched(itemPosition), itemPosition));
 
             float deltaTime = Time.deltaTime;
             foreach (GuardDuty guard in _guards)
@@ -195,14 +201,20 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (isSeen != spy.IsSpotted)
             {
-                spy.SetSpotted(isSeen, _config.SpottedSpeedMultiplier, _config.StartleDuration);
+                spy.SetSpotted(isSeen, _config.SpottedSpeedMultiplier, _config.StartleDuration,
+                    _config.StartleCooldown);
                 if (isSeen)
                 {
                     OnSpotted(spy, position, isSeenByCamera);
                 }
             }
 
-            spy.Reveal(isSeen || !IsFogOfWarEnabled || _grid.IsRoom(_grid.CellAt(position)));
+            spy.Reveal(IsRevealed(isSeen, position));
+        }
+
+        private bool IsRevealed(bool isSeen, Vector2 position)
+        {
+            return isSeen || !IsFogOfWarEnabled || _grid.IsRoom(_grid.CellAt(position));
         }
 
         private bool IsTouchedByGuard(Vector2 position)
