@@ -19,19 +19,29 @@ MonoBehaviour:
   <Tools>k__BackingField:
   - <Kind>k__BackingField: 0
     <Prefab>k__BackingField: {fileID: 7288129195956079719, guid: c6b5207ced2f447c9860faf2ade78343, type: 3}
-    <FacingLeft>k__BackingField: {fileID: 2614870373251885436, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingRight>k__BackingField: {fileID: -732356172534689064, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingDown>k__BackingField: {fileID: 980155311395259703, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingUp>k__BackingField: {fileID: 8132948862792318974, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <Sprites>k__BackingField:
+      <Left>k__BackingField:
+      - {fileID: 2614870373251885436, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Right>k__BackingField:
+      - {fileID: -732356172534689064, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Down>k__BackingField:
+      - {fileID: 980155311395259703, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Up>k__BackingField:
+      - {fileID: 8132948862792318974, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
     <FieldOfView>k__BackingField: 100
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 1, g: 0.85, b: 0.2, a: 1}
   - <Kind>k__BackingField: 1
     <Prefab>k__BackingField: {fileID: 6801895908615237431, guid: 0a78d496943c34ac692f1651b0fbd09f, type: 3}
-    <FacingLeft>k__BackingField: {fileID: 5860025163644826426, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingRight>k__BackingField: {fileID: -68751727340038015, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingDown>k__BackingField: {fileID: 6761164967045977113, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
-    <FacingUp>k__BackingField: {fileID: 6099581493293703690, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <Sprites>k__BackingField:
+      <Left>k__BackingField:
+      - {fileID: 5860025163644826426, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Right>k__BackingField:
+      - {fileID: -68751727340038015, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Down>k__BackingField:
+      - {fileID: 6761164967045977113, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+      <Up>k__BackingField:
+      - {fileID: 6099581493293703690, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
     <FieldOfView>k__BackingField: 60
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 0.3, g: 0.85, b: 1, a: 1}
@@ -54,7 +64,21 @@ MonoBehaviour:
   <AvatarSpeed>k__BackingField: 3
   <AvatarTurnSpeed>k__BackingField: 720
   <AvatarHalfSize>k__BackingField: 0.4
-  <AvatarFacingOffset>k__BackingField: -90
+  <AvatarStartFacing>k__BackingField: -90
+  <AvatarSprites>k__BackingField:
+    <Left>k__BackingField:
+    - {fileID: 8911313178263118324, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    - {fileID: 2072754385351211165, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    <Right>k__BackingField:
+    - {fileID: -3778211599026518500, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    - {fileID: -1526824032577889596, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    <Down>k__BackingField:
+    - {fileID: 7603056581912511840, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    - {fileID: 6660866679814363851, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    <Up>k__BackingField:
+    - {fileID: -1017530074451628455, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    - {fileID: -7460665837672650204, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+  <AvatarWalkFrameRate>k__BackingField: 6
   <AvatarAimDeadZone>k__BackingField: 0.05
   <AvatarFieldOfView>k__BackingField: 120
   <AvatarViewRange>k__BackingField: 2
@@ -175,6 +199,11 @@ MonoBehaviour:
   <ItemHealth>k__BackingField: 50
   <ItemHealthLossPerSecond>k__BackingField: 1
   <EscapeWindow>k__BackingField: 2
+  <ItemHomeSprite>k__BackingField: {fileID: -2255356125184915743, guid: 1ba5236c243aa403a9a12cfa488ed821, type: 3}
+  <ItemAwaySprite>k__BackingField: {fileID: -4417989185284757607, guid: 1ba5236c243aa403a9a12cfa488ed821, type: 3}
+  <ItemBlinkSprite>k__BackingField: {fileID: 1880479761701553593, guid: 1ba5236c243aa403a9a12cfa488ed821, type: 3}
+  <ItemBlinkInterval>k__BackingField: 3
+  <ItemBlinkDuration>k__BackingField: 0.15
   <MenuInput>k__BackingField:
     m_Name: Menu
     m_Type: 1

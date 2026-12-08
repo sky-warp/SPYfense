@@ -62,7 +62,9 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Range(0.05f, 0.49f)]
         public float AvatarHalfSize { get; private set; } = 0.4f;
 
-        [field: SerializeField] public float AvatarFacingOffset { get; private set; } = -90f;
+        [field: SerializeField] public float AvatarStartFacing { get; private set; } = -90f;
+        [field: SerializeField] public FacingSprites AvatarSprites { get; private set; } = new();
+        [field: SerializeField, Min(0f)] public float AvatarWalkFrameRate { get; private set; } = 6f;
         [field: SerializeField, Min(0f)] public float AvatarAimDeadZone { get; private set; } = 0.05f;
 
         [field: SerializeField, Range(1f, 360f)]
@@ -98,6 +100,11 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(1f)] public float ItemHealth { get; private set; } = 50f;
         [field: SerializeField, Min(0f)] public float ItemHealthLossPerSecond { get; private set; } = 1f;
         [field: SerializeField, Min(0f)] public float EscapeWindow { get; private set; } = 2f;
+        [field: SerializeField] public Sprite ItemHomeSprite { get; private set; }
+        [field: SerializeField] public Sprite ItemAwaySprite { get; private set; }
+        [field: SerializeField] public Sprite ItemBlinkSprite { get; private set; }
+        [field: SerializeField, Min(0.1f)] public float ItemBlinkInterval { get; private set; } = 3f;
+        [field: SerializeField, Min(0f)] public float ItemBlinkDuration { get; private set; } = 0.15f;
 
         [field: Header("Drops")]
         [field: SerializeField, Range(0f, 1f)]

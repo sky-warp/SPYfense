@@ -367,7 +367,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             if (_config.TryGetTool(kind, out ToolSettings settings))
             {
-                view.GetComponent<Image>().sprite = settings.QueryFacingSprite(facing);
+                view.GetComponent<Image>().sprite = settings.Sprites.QuerySprite(facing, 0);
             }
         }
 

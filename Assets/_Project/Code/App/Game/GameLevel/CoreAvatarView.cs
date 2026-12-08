@@ -5,12 +5,15 @@ using _Project.Code.Data.Gameplay;
 using MessagePipe;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using VContainer;
 
 namespace _Project.Code.App.Game.GameLevel
 {
     public sealed class CoreAvatarView : MonoBehaviour, IPausable
     {
+        [SerializeField] private Image _image;
+
         private LevelGrid _grid;
         private LevelView _levelView;
         private GameplayConfig _config;
@@ -19,6 +22,8 @@ namespace _Project.Code.App.Game.GameLevel
         private bool _isLevelStarted;
         private bool _isPaused;
         private float _scanTimeLeft;
+        private float _facing;
+        private float _walkTime;
 
         [Inject]
         public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config,
@@ -29,6 +34,8 @@ namespace _Project.Code.App.Game.GameLevel
             _config = config;
             _startLevelSubscriber = startLevelSubscriber;
             transform.position = levelView.ToWorld(grid.RoomRect.center);
+            _facing = config.AvatarStartFacing;
+            Animate(false);
         }
 
         private void Start()
@@ -67,6 +74,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             TurnTowardsCursor(position);
+            Animate(offset != Vector2.zero);
         }
 
         private void OnDrawGizmos()
@@ -82,15 +90,14 @@ namespace _Project.Code.App.Game.GameLevel
         public VisionCone QueryCone()
         {
             Vector2 position = _levelView.ToLocal(transform.position);
-            float facing = transform.localEulerAngles.z - _config.AvatarFacingOffset;
 
             if (_scanTimeLeft > 0f)
             {
-                return new VisionCone(position, facing, _config.ScanFieldOfView, _config.ScanRange * _grid.CellSize,
+                return new VisionCone(position, _facing, _config.ScanFieldOfView, _config.ScanRange * _grid.CellSize,
                     _config.ScanSeesThroughWalls);
             }
 
-            return new VisionCone(position, facing, _config.AvatarFieldOfView,
+            return new VisionCone(position, _facing, _config.AvatarFieldOfView,
                 _config.AvatarViewRange * _grid.CellSize);
         }
 
@@ -128,11 +135,15 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void TurnTowards(Vector2 direction)
         {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + _config.AvatarFacingOffset;
+            float desiredFacing = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            _facing = Mathf.MoveTowardsAngle(_facing, desiredFacing, _config.AvatarTurnSpeed * Time.deltaTime);
+        }
 
-            Quaternion targetRotation = Quaternion.Euler(0f, 0f, angle);
-            transform.localRotation = Quaternion.RotateTowards(transform.localRotation, targetRotation,
-                _config.AvatarTurnSpeed * Time.deltaTime);
+        private void Animate(bool isWalking)
+        {
+            _walkTime = isWalking ? _walkTime + Time.deltaTime : 0f;
+            int frame = (int)(_walkTime * _config.AvatarWalkFrameRate);
+            _image.sprite = _config.AvatarSprites.QuerySprite(_facing, frame);
         }
     }
 }

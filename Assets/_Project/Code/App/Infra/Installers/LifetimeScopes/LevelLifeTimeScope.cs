@@ -24,12 +24,13 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private LevelView _levelView;
         [SerializeField] private ToolSlotView[] _toolSlots;
         [SerializeField] private PrepHudView _prepHudView;
-        [SerializeField] private CoreAvatarView _coreAvatarView;
+        [SerializeField] private CoreAvatarView _coreAvatarPrefab;
+        [SerializeField] private RectTransform _coreAvatarLayer;
         [SerializeField] private LastKnownPositionView _lastKnownPositionView;
         [SerializeField] private FogOfWarView _fogOfWarView;
         [SerializeField] private AbilityBarView _abilityBarView;
         [SerializeField] private CheatsView _cheatsView;
-        [SerializeField] private TargetItem _targetItem;
+        [SerializeField] private TargetItem _targetItemPrefab;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -52,7 +53,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.Register<PauseController>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped).As<IPausable>().AsSelf();
             builder.Register<SpyRouteSelector>(Lifetime.Scoped);
-            builder.RegisterComponent(_targetItem);
+            builder.RegisterComponentInNewPrefab(_targetItemPrefab, Lifetime.Scoped).UnderTransform(_levelBoard.BoardRoot);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<LevelMenuController>(Lifetime.Scoped);
 
@@ -72,7 +73,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .WithParameter(stock);
 
             builder.RegisterComponent(_prepHudView);
-            builder.RegisterComponent(_coreAvatarView).As<IPausable>().AsSelf();
+            builder.RegisterComponentInNewPrefab(_coreAvatarPrefab, Lifetime.Scoped).UnderTransform(_coreAvatarLayer)
+                .As<IPausable>().AsSelf();
             builder.RegisterBuildCallback(InjectToolSlots);
 
             builder.RegisterComponent(_lastKnownPositionView).As<IPausable>().AsSelf();

@@ -9,11 +9,13 @@ namespace _Project.Code.App.Game.Spies
     [DisallowMultipleComponent]
     public sealed class TargetItem : MonoBehaviour
     {
+        [SerializeField] private Image _image;
         [SerializeField] private Image _healthBar;
 
         private GameplayConfig _config;
         private Transform _home;
         private float _health;
+        private float _awayTime;
 
         [Inject]
         public void Construct(GameplayConfig config, LevelBoard board)
@@ -30,6 +32,8 @@ namespace _Project.Code.App.Game.Spies
             {
                 transform.position = Holder.position;
             }
+
+            _image.sprite = QuerySprite();
         }
 
         public Transform Holder { get; private set; }
@@ -57,8 +61,22 @@ namespace _Project.Code.App.Game.Spies
 
         public void Wear(float deltaTime)
         {
+            _awayTime += deltaTime;
             _health = Mathf.Max(0f, _health - _config.ItemHealthLossPerSecond * deltaTime);
             _healthBar.fillAmount = _health / _config.ItemHealth;
+        }
+
+        private Sprite QuerySprite()
+        {
+            if (IsAtHome)
+            {
+                return _config.ItemHomeSprite;
+            }
+
+            float blinkCycle = _config.ItemBlinkInterval + _config.ItemBlinkDuration;
+            return Mathf.Repeat(_awayTime, blinkCycle) < _config.ItemBlinkInterval
+                ? _config.ItemAwaySprite
+                : _config.ItemBlinkSprite;
         }
     }
 }
