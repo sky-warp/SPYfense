@@ -152,7 +152,6 @@ namespace _Project.Code.App.Game.Spies
             float radius = _config.InteractRadius * _config.CellSize;
             if (_isCarrierEscaping && IsWithin(point, _carrier.Position, radius))
             {
-                _carrier.Kill();
                 DropItem();
                 return true;
             }
@@ -208,7 +207,7 @@ namespace _Project.Code.App.Game.Spies
         {
             int spawnIndex = _board.QuerySpawnIndex(_surveillanceSystem.IsWatched);
 
-            if (!_board.TryGetOutboundRoutes(spawnIndex, spy.MoveSpeed,
+            if (!_board.TryGetOutboundRoutes(spawnIndex, spy.MoveSpeed, _config.MaxSpyRoutes,
                     out IReadOnlyList<OutboundRouteCandidate> routes, out string error))
             {
                 Debug.LogError($"Unable to route spy '{spy.name}' to the target room: {error}", spy);
