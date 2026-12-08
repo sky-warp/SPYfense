@@ -90,7 +90,7 @@ namespace _Project.Code.App.Game.GameLevel
             float endFacing = QueryStepFacing(route, route.Count - 1, RoutingGuard.Facing);
             
             return new ToolPlacement(ToolKind.Guard, end, endFacing,
-                CreateFootprint(ToolKind.Guard, end, size, endFacing), IsLongEnough(route));
+                CreateFootprint(end, size), IsLongEnough(route));
         }
 
         public bool TryConfirmRoute(Vector2 point)
@@ -177,7 +177,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             Vector2 position = wallPoint + inward * (_config.CameraWallInset * cellSize);
             float angle = Mathf.Atan2(inward.y, inward.x) * Mathf.Rad2Deg;
-            Rect footprint = CreateFootprint(ToolKind.Camera, position, size, angle);
+            Rect footprint = CreateFootprint(position, size);
             bool isValid = Contains(bounds, footprint) && !footprint.Overlaps(_grid.RoomRect) &&
                            !OverlapsPlaced(ToolKind.Camera, footprint);
             return new ToolPlacement(ToolKind.Camera, position, angle, footprint, isValid);
@@ -195,7 +195,7 @@ namespace _Project.Code.App.Game.GameLevel
             Rect cellRect = _grid.RectOf(cell);
             Vector2 position = ClampCenter(point, size, cellRect);
             float corridorFacing = _grid.QueryCorridorFacing(cell, facing);
-            Rect footprint = CreateFootprint(ToolKind.Guard, position, size, corridorFacing);
+            Rect footprint = CreateFootprint(position, size);
             bool isValid = Contains(cellRect, footprint) && Contains(bounds, footprint) &&
                            !OverlapsPlaced(ToolKind.Guard, footprint);
             return new ToolPlacement(ToolKind.Guard, position, corridorFacing, footprint, isValid);
@@ -204,15 +204,7 @@ namespace _Project.Code.App.Game.GameLevel
         private ToolPlacement CreateFree(ToolKind kind, Vector2 point, Vector2 size, float facing, Rect bounds)
         {
             Vector2 position = ClampCenter(point, size, bounds);
-            return new ToolPlacement(kind, position, facing, CreateFootprint(kind, position, size, facing), false);
-        }
-
-        private Rect CreateFootprint(ToolKind kind, Vector2 position, Vector2 size, float angle)
-        {
-            float facingOffset = _config.TryGetTool(kind, out ToolSettings settings) ? settings.FacingOffset : 0f;
-            bool isSideways = Mathf.Abs(Mathf.Sin((angle + facingOffset) * Mathf.Deg2Rad)) > 0.5f;
-            Vector2 extent = isSideways ? new Vector2(size.y, size.x) : size;
-            return new Rect(position - extent * 0.5f, extent);
+            return new ToolPlacement(kind, position, facing, CreateFootprint(position, size), false);
         }
 
         private bool OverlapsPlaced(ToolKind kind, Rect footprint)
@@ -226,6 +218,11 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return false;
+        }
+
+        private static Rect CreateFootprint(Vector2 position, Vector2 size)
+        {
+            return new Rect(position - size * 0.5f, size);
         }
 
         private static bool Contains(Rect outer, Rect inner)

@@ -19,13 +19,19 @@ MonoBehaviour:
   <Tools>k__BackingField:
   - <Kind>k__BackingField: 0
     <Prefab>k__BackingField: {fileID: 7288129195956079719, guid: c6b5207ced2f447c9860faf2ade78343, type: 3}
-    <FacingOffset>k__BackingField: 90
+    <FacingLeft>k__BackingField: {fileID: 2614870373251885436, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingRight>k__BackingField: {fileID: -732356172534689064, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingDown>k__BackingField: {fileID: 980155311395259703, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingUp>k__BackingField: {fileID: 8132948862792318974, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
     <FieldOfView>k__BackingField: 100
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 1, g: 0.85, b: 0.2, a: 1}
   - <Kind>k__BackingField: 1
     <Prefab>k__BackingField: {fileID: 6801895908615237431, guid: 0a78d496943c34ac692f1651b0fbd09f, type: 3}
-    <FacingOffset>k__BackingField: 0
+    <FacingLeft>k__BackingField: {fileID: 5860025163644826426, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingRight>k__BackingField: {fileID: -68751727340038015, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingDown>k__BackingField: {fileID: 6761164967045977113, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
+    <FacingUp>k__BackingField: {fileID: 6099581493293703690, guid: e76958a4cb1b54bda945a58fe2cb0983, type: 3}
     <FieldOfView>k__BackingField: 60
     <ViewRange>k__BackingField: 2
     <GizmoColor>k__BackingField: {r: 0.3, g: 0.85, b: 1, a: 1}

@@ -118,10 +118,10 @@ namespace _Project.Code.App.Game.GameLevel
             return preview;
         }
 
-        public void ShowCandidate(RectTransform preview, ToolPlacement placement, float facingOffset)
+        public void ShowCandidate(RectTransform preview, ToolPlacement placement)
         {
             preview.position = ToWorld(placement.Position);
-            preview.localRotation = Quaternion.Euler(0f, 0f, placement.Angle + facingOffset);
+            ShowFacing(preview, placement.Kind, placement.Angle);
 
             if (!_hasCandidate || _candidate.IsValid != placement.IsValid)
             {
@@ -242,7 +242,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             Vector2 point = ScreenToLocal(mouse.position.ReadValue());
             ToolPlacement routeEnd = _prepPhase.QueryRoute(point, _routeGhost.rect.size, QueryBounds(), _routePoints);
-            ShowCandidate(_routeGhost, routeEnd, _guardSettings.FacingOffset);
+            ShowCandidate(_routeGhost, routeEnd);
             ShowPatrolDots();
         }
 
@@ -359,11 +359,16 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void SyncView(RectTransform view, Watcher watcher)
         {
-            float facingOffset = _config.TryGetTool(watcher.Kind, out ToolSettings settings)
-                ? settings.FacingOffset
-                : 0f;
             view.position = ToWorld(watcher.Position);
-            view.localRotation = Quaternion.Euler(0f, 0f, watcher.Facing + facingOffset);
+            ShowFacing(view, watcher.Kind, watcher.Facing);
+        }
+
+        private void ShowFacing(RectTransform view, ToolKind kind, float facing)
+        {
+            if (_config.TryGetTool(kind, out ToolSettings settings))
+            {
+                view.GetComponent<Image>().sprite = settings.QueryFacingSprite(facing);
+            }
         }
 
         private void TintPreview(bool isValid)

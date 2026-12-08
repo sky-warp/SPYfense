@@ -100,7 +100,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             Vector2 point = _levelView.ScreenToLocal(screenPoint);
             _placement = _prepPhase.QueryPlacement(_kind, point, _preview.rect.size, _levelView.QueryBounds());
-            _levelView.ShowCandidate(_preview, _placement, _settings.FacingOffset);
+            _levelView.ShowCandidate(_preview, _placement);
         }
 
         private void Refresh()
