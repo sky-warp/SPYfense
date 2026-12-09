@@ -66,10 +66,10 @@ namespace _Project.Code.App.Game.GameLevel
             hologram.alpha = 1f;
             hologram.gameObject.SetActive(true);
 
-            Sprite standingSprite = message.Spy.StandingSprite;
-            if (standingSprite != null && hologram.TryGetComponent(out Image image))
+            Sprite lastKnownSprite = message.Spy.LastKnownSprite;
+            if (lastKnownSprite != null && hologram.TryGetComponent(out Image image))
             {
-                image.sprite = standingSprite;
+                image.sprite = lastKnownSprite;
             }
 
             float fadeDuration = Mathf.Min(_config.LastKnownPositionFadeDuration, _config.LastKnownPositionDuration);

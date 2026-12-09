@@ -6,6 +6,7 @@ namespace _Project.Code.App.Game.Spies
     public sealed class SpyAnimation
     {
         private const float MinStepSqr = 0.0001f;
+        private const float DiagonalTolerance = 1.01f;
 
         private readonly SpySprites _facingLeft;
         private readonly SpySprites _facingRight;
@@ -27,16 +28,18 @@ namespace _Project.Code.App.Game.Spies
             _facing = facingDown;
         }
 
-        public Sprite StandingSprite => QueryRunFrame(0);
+        public Sprite StandingSprite => QueryRunFrame(0, false);
+        public Sprite LastKnownSprite => _facing.LastKnown;
+        public Sprite DeadSprite => _facing.Dead;
 
-        public Sprite Advance(Vector2 step, float deltaTime, bool isStunned, bool isStartled)
+        public Sprite Advance(Vector2 step, float deltaTime, bool isStunned, bool isStartled, bool isCarrying)
         {
             if (isStunned)
             {
                 return _facing.Stunned;
             }
 
-            if (isStartled)
+            if (isStartled && !isCarrying)
             {
                 return _facing.Spotted;
             }
@@ -44,18 +47,18 @@ namespace _Project.Code.App.Game.Spies
             if (step.sqrMagnitude <= MinStepSqr)
             {
                 _runTime = 0f;
-                return StandingSprite;
+                return QueryRunFrame(0, isCarrying);
             }
 
             _facing = Face(step);
-            Sprite frame = QueryRunFrame((int)(_runTime * _runFrameRate));
+            Sprite frame = QueryRunFrame((int)(_runTime * _runFrameRate), isCarrying);
             _runTime += deltaTime;
             return frame;
         }
 
-        private Sprite QueryRunFrame(int frame)
+        private Sprite QueryRunFrame(int frame, bool isCarrying)
         {
-            Sprite[] run = _facing.Run;
+            Sprite[] run = isCarrying ? _facing.Carry : _facing.Run;
             if (run == null || run.Length == 0)
             {
                 return null;
@@ -66,7 +69,7 @@ namespace _Project.Code.App.Game.Spies
 
         private SpySprites Face(Vector2 step)
         {
-            if (Mathf.Abs(step.x) >= Mathf.Abs(step.y))
+            if (Mathf.Abs(step.x) * DiagonalTolerance >= Mathf.Abs(step.y))
             {
                 return step.x < 0f ? _facingLeft : _facingRight;
             }

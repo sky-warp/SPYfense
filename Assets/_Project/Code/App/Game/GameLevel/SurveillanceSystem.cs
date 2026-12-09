@@ -298,7 +298,7 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 SpyAgent spy = _spies[index];
                 
-                if (spy == null || !spy.gameObject.activeInHierarchy)
+                if (spy == null || spy.IsDead || !spy.gameObject.activeInHierarchy)
                 {
                     _spies.RemoveAt(index);
                 }

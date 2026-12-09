@@ -25,6 +25,8 @@ namespace _Project.Code.App.Game.Spies
         private float _stunTimeLeft;
         private float _startleTimeLeft;
         private float _startleCooldownLeft;
+        private float _corpseDuration;
+        private float _corpseTimeLeft;
         private int _shotsToKill;
         private int _shotsLeft;
         private Color _woundedHealthBarColor;
@@ -40,18 +42,25 @@ namespace _Project.Code.App.Game.Spies
                 _stunTimeLeft = Mathf.Max(0f, _stunTimeLeft - Time.deltaTime);
                 _startleTimeLeft = Mathf.Max(0f, _startleTimeLeft - Time.deltaTime);
                 _startleCooldownLeft = Mathf.Max(0f, _startleCooldownLeft - Time.deltaTime);
+                _corpseTimeLeft = Mathf.Max(0f, _corpseTimeLeft - Time.deltaTime);
+            }
+
+            if (IsDead && _corpseTimeLeft <= 0f)
+            {
+                gameObject.SetActive(false);
             }
         }
 
         private void LateUpdate()
         {
-            if (_isPaused || _animation == null)
+            if (_isPaused || _animation == null || IsDead)
             {
                 return;
             }
 
             Vector2 position = Position;
-            ShowFrame(_animation.Advance(position - _lastPosition, Time.deltaTime, IsStunned, IsStartled));
+            ShowFrame(_animation.Advance(position - _lastPosition, Time.deltaTime, IsStunned, IsStartled,
+                IsCarrying));
             _lastPosition = position;
         }
 
@@ -61,9 +70,10 @@ namespace _Project.Code.App.Game.Spies
         public bool IsSpotted { get; private set; }
         public bool IsRevealed { get; private set; } = true;
         public bool IsDead { get; private set; }
+        public bool IsCarrying { get; set; }
         public bool IsStunned => _stunTimeLeft > 0f;
         public bool IsStartled => _startleTimeLeft > 0f;
-        public Sprite StandingSprite => _animation?.StandingSprite;
+        public Sprite LastKnownSprite => _animation?.LastKnownSprite;
 
         private RectTransform RectTransform
         {
@@ -91,6 +101,7 @@ namespace _Project.Code.App.Game.Spies
             _shotsToKill = config.ShotsToKill;
             _shotsLeft = config.ShotsToKill;
             _woundedHealthBarColor = config.WoundedHealthBarColor;
+            _corpseDuration = config.CorpseDuration;
             _animation = new SpyAnimation(config.FacingLeft, config.FacingRight, config.FacingDown, config.FacingUp,
                 config.RunFrameRate);
             _lastPosition = Position;
@@ -149,7 +160,10 @@ namespace _Project.Code.App.Game.Spies
             }
 
             IsDead = true;
-            gameObject.SetActive(false);
+            _corpseTimeLeft = _corpseDuration;
+            Reveal(true);
+            _healthBar.enabled = false;
+            ShowFrame(_animation.DeadSprite);
             Killed?.Invoke(this);
         }
 

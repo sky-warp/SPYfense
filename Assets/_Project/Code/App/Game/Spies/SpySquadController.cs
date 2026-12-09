@@ -163,7 +163,7 @@ namespace _Project.Code.App.Game.Spies
                 IsWithin(point, itemPosition, radius) &&
                 IsWithin(_board.GetBoardPosition(_avatar.transform), itemPosition, reach))
             {
-                _item.PickUp(_avatar.transform);
+                _item.PickUp(_avatar.transform, isDrawnByHolder: false);
                 return true;
             }
 
@@ -357,12 +357,14 @@ namespace _Project.Code.App.Game.Spies
             _carryCancellation?.Dispose();
             _carryCancellation = CancellationTokenSource.CreateLinkedTokenSource(_gameplaySession.Token);
             _carrier = spy;
-            _item.PickUp(spy.transform);
+            spy.IsCarrying = true;
+            _item.PickUp(spy.transform, isDrawnByHolder: true);
         }
 
         private void DropItem()
         {
             _carryCancellation?.Cancel();
+            _carrier.IsCarrying = false;
             _carrier = null;
             _isCarrierEscaping = false;
             _item.Drop();

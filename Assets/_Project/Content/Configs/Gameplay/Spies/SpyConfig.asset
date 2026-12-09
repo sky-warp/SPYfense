@@ -16,36 +16,64 @@ MonoBehaviour:
   _moveSpeed: 1
   _shotsToKill: 2
   _woundedHealthBarColor: {r: 1, g: 0, b: 0, a: 1}
+  _corpseDuration: 5
   _facingLeft:
     <Run>k__BackingField:
-    - {fileID: -8975202562853862590, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: -2963006318405406862, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 7099352757949566032, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 3652783354810535785, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Spotted>k__BackingField: {fileID: 4958950898006696738, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Stunned>k__BackingField: {fileID: -7991175937453789044, guid: 7aec0a55eca854d43a12932615817148, type: 3}
+    - {fileID: -331134143578368268, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -2577841389773813632, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 7759861009003291731, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -6945840798161587706, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Spotted>k__BackingField: {fileID: 9007475439925614106, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Stunned>k__BackingField: {fileID: 651755100359446353, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <LastKnown>k__BackingField: {fileID: 7818644087075589562, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Dead>k__BackingField: {fileID: 6897180082830146000, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Carry>k__BackingField:
+    - {fileID: -1483329467219890415, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 5158033053939240320, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 523544148162426640, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 2544229867931074488, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
   _facingRight:
     <Run>k__BackingField:
-    - {fileID: -372251832033897016, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: -2857096152581728972, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 8729109590549297059, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 7526500025877560022, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Spotted>k__BackingField: {fileID: -2128280257930204183, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Stunned>k__BackingField: {fileID: -4603122294848145471, guid: 7aec0a55eca854d43a12932615817148, type: 3}
+    - {fileID: -1255799786263440174, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 4323333802748743669, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -7112894037984116763, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -318706977443245893, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Spotted>k__BackingField: {fileID: -6711945081290600247, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Stunned>k__BackingField: {fileID: 7828494964614047980, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <LastKnown>k__BackingField: {fileID: -2360396934077851627, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Dead>k__BackingField: {fileID: -2579599430661298331, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Carry>k__BackingField:
+    - {fileID: 5223653120418257250, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 9041018973731510507, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 1101918712756201967, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 8145581743879454626, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
   _facingDown:
     <Run>k__BackingField:
-    - {fileID: -1807222207127043997, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 6167017084414615972, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 85478690284180146, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: -6817504871158399255, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Spotted>k__BackingField: {fileID: 6042191506598020802, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Stunned>k__BackingField: {fileID: -796919898256197587, guid: 7aec0a55eca854d43a12932615817148, type: 3}
+    - {fileID: -485425087291182895, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 837356174487983396, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -423453234834059652, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 7556184181334054836, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Spotted>k__BackingField: {fileID: -3094941711742323779, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Stunned>k__BackingField: {fileID: -8821574501153219088, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <LastKnown>k__BackingField: {fileID: -7048649307552387032, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Dead>k__BackingField: {fileID: -1773801772364527231, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Carry>k__BackingField:
+    - {fileID: -7557779268510753343, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -4510896288139977925, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 1801483514777454310, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -4897646168959125207, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
   _facingUp:
     <Run>k__BackingField:
-    - {fileID: -7617815506134787277, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 1937599874317691459, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: 7874318354517040873, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    - {fileID: -6694235596115598431, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Spotted>k__BackingField: {fileID: 3267653944773185725, guid: 7aec0a55eca854d43a12932615817148, type: 3}
-    <Stunned>k__BackingField: {fileID: -154908284927803099, guid: 7aec0a55eca854d43a12932615817148, type: 3}
+    - {fileID: -8665056421098136749, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: -6751129982985914340, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 8102957203342701584, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 8239582046318993946, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Spotted>k__BackingField: {fileID: -6312498789256321184, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Stunned>k__BackingField: {fileID: -6621410576435652602, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <LastKnown>k__BackingField: {fileID: 7527248274551156170, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Dead>k__BackingField: {fileID: -4360874661890828658, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Carry>k__BackingField:
+    - {fileID: -4598728726301703030, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 6938162784858078187, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    - {fileID: 5729069481270431815, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
   _runFrameRate: 10

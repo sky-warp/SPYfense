@@ -16,6 +16,7 @@ namespace _Project.Code.App.Game.Spies
         private Transform _home;
         private float _health;
         private float _awayTime;
+        private bool _isDrawnByHolder;
 
         [Inject]
         public void Construct(GameplayConfig config, LevelBoard board)
@@ -40,9 +41,10 @@ namespace _Project.Code.App.Game.Spies
         public bool IsAtHome { get; private set; } = true;
         public bool IsBroken => _health <= 0f;
 
-        public void PickUp(Transform holder)
+        public void PickUp(Transform holder, bool isDrawnByHolder)
         {
             Holder = holder;
+            _isDrawnByHolder = isDrawnByHolder;
             IsAtHome = false;
             transform.SetAsLastSibling();
         }
@@ -50,6 +52,7 @@ namespace _Project.Code.App.Game.Spies
         public void Drop()
         {
             Holder = null;
+            _isDrawnByHolder = false;
         }
 
         public void ReturnHome()
@@ -61,7 +64,7 @@ namespace _Project.Code.App.Game.Spies
 
         public void Reveal(bool isRevealed)
         {
-            _image.enabled = isRevealed;
+            _image.enabled = isRevealed && !_isDrawnByHolder;
             _healthBar.enabled = isRevealed;
         }
 

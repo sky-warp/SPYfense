@@ -9,6 +9,7 @@ namespace _Project.Code.Data.Spies
         [SerializeField, Min(0.01f)] private float _moveSpeed = 2f;
         [SerializeField, Min(1)] private int _shotsToKill = 2;
         [SerializeField] private Color _woundedHealthBarColor = Color.red;
+        [SerializeField, Min(0f)] private float _corpseDuration = 5f;
         [SerializeField] private SpySprites _facingLeft;
         [SerializeField] private SpySprites _facingRight;
         [SerializeField] private SpySprites _facingDown;
@@ -19,6 +20,7 @@ namespace _Project.Code.Data.Spies
         public float MoveSpeed => _moveSpeed;
         public int ShotsToKill => _shotsToKill;
         public Color WoundedHealthBarColor => _woundedHealthBarColor;
+        public float CorpseDuration => _corpseDuration;
         public SpySprites FacingLeft => _facingLeft;
         public SpySprites FacingRight => _facingRight;
         public SpySprites FacingDown => _facingDown;
