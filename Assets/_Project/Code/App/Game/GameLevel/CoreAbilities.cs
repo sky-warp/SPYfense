@@ -98,12 +98,14 @@ namespace _Project.Code.App.Game.GameLevel
             if (!isBlocked && TryCast(_config.Stun, ref _stunCooldownLeft))
             {
                 _surveillanceSystem.Stun(_coreAvatarView.QueryCone(), _config.Stun.Duration);
+                _coreAvatarView.ShowPose(_config.Stun);
                 _abilityBarView.PlayStunCooldown(_config.Stun.Cooldown);
             }
 
             if (!isBlocked && TryCast(_config.Scan, ref _scanCooldownLeft))
             {
                 _coreAvatarView.Scan(_config.Scan.Duration);
+                _coreAvatarView.ShowPose(_config.Scan);
                 _abilityBarView.PlayScanCooldown(_config.Scan.Cooldown);
             }
 

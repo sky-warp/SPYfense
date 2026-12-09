@@ -20,6 +20,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private ProjectileConfig _projectileConfig;
         [SerializeField] private GuardConfig _guardConfig;
         [SerializeField] private LevelMenuView _levelMenuView;
+        [SerializeField] private TutorialView _tutorialView;
         [SerializeField] private SettingsView _settingsView;
         [SerializeField] private LevelView _levelView;
         [SerializeField] private ToolSlotView[] _toolSlots;
@@ -45,6 +46,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
 
             builder.RegisterComponent(_levelBoard);
             builder.RegisterComponent(_levelMenuView);
+            builder.RegisterComponent(_tutorialView);
             builder.RegisterComponent(_settingsView);
             builder.RegisterInstance(Parent.Container.Resolve<MusicPlayer>()).As<IPausable>();
             builder.RegisterInstance(_projectileConfig);

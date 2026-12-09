@@ -9,6 +9,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly IReadOnlyList<LevelConfig> _levels;
 
         private int _levelIndex;
+        private bool _isTutorialSeen;
 
         public LevelProgress(IReadOnlyList<LevelConfig> levels)
         {
@@ -21,6 +22,12 @@ namespace _Project.Code.App.Game.GameLevel
         }
 
         public LevelConfig Current => _levels[_levelIndex];
+        public bool IsTutorialPending => _levelIndex == 0 && !_isTutorialSeen;
+
+        public void MarkTutorialSeen()
+        {
+            _isTutorialSeen = true;
+        }
 
         public bool TryAdvance()
         {

@@ -158,6 +158,16 @@ MonoBehaviour:
       m_Flags: 0
     <Duration>k__BackingField: 2
     <Cooldown>k__BackingField: 15
+    <Pose>k__BackingField:
+      <Left>k__BackingField:
+      - {fileID: 6476248947394133713, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Right>k__BackingField:
+      - {fileID: -5768821953103974897, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Down>k__BackingField:
+      - {fileID: 6435166420736824285, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Up>k__BackingField:
+      - {fileID: 5712231585376374300, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    <PoseDuration>k__BackingField: 0.5
   <Scan>k__BackingField:
     <Input>k__BackingField:
       m_Name: Scan
@@ -178,6 +188,16 @@ MonoBehaviour:
       m_Flags: 0
     <Duration>k__BackingField: 2
     <Cooldown>k__BackingField: 15
+    <Pose>k__BackingField:
+      <Left>k__BackingField:
+      - {fileID: 6493216305198525069, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Right>k__BackingField:
+      - {fileID: -1008308709041238329, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Down>k__BackingField:
+      - {fileID: 2303604036039917040, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+      <Up>k__BackingField:
+      - {fileID: -8016869521469681055, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+    <PoseDuration>k__BackingField: 2
   <ScanFieldOfView>k__BackingField: 360
   <ScanRange>k__BackingField: 4
   <ScanSeesThroughWalls>k__BackingField: 1

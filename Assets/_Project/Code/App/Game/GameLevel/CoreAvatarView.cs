@@ -22,6 +22,8 @@ namespace _Project.Code.App.Game.GameLevel
         private bool _isLevelStarted;
         private bool _isPaused;
         private float _scanTimeLeft;
+        private FacingSprites _pose;
+        private float _poseTimeLeft;
         private float _facing;
         private float _walkTime;
 
@@ -58,6 +60,7 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             _scanTimeLeft = Mathf.Max(0f, _scanTimeLeft - Time.deltaTime);
+            _poseTimeLeft = Mathf.Max(0f, _poseTimeLeft - Time.deltaTime);
 
             float cellSize = _grid.CellSize;
             float step = _config.AvatarSpeed * cellSize * Time.deltaTime;
@@ -106,6 +109,12 @@ namespace _Project.Code.App.Game.GameLevel
             _scanTimeLeft = duration;
         }
 
+        public void ShowPose(AbilitySettings ability)
+        {
+            _pose = ability.Pose;
+            _poseTimeLeft = ability.PoseDuration;
+        }
+
         public void Pause()
         {
             _isPaused = true;
@@ -143,7 +152,8 @@ namespace _Project.Code.App.Game.GameLevel
         {
             _walkTime = isWalking ? _walkTime + Time.deltaTime : 0f;
             int frame = (int)(_walkTime * _config.AvatarWalkFrameRate);
-            _image.sprite = _config.AvatarSprites.QuerySprite(_facing, frame);
+            Sprite poseSprite = _poseTimeLeft > 0f ? _pose.QuerySprite(_facing, frame) : null;
+            _image.sprite = poseSprite != null ? poseSprite : _config.AvatarSprites.QuerySprite(_facing, frame);
         }
     }
 }
