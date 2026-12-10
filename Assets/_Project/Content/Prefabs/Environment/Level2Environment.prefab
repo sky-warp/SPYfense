@@ -7013,7 +7013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 120
+      value: 121.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
