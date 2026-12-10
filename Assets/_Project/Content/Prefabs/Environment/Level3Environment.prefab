@@ -3818,7 +3818,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6132780632473966703}
-  - {fileID: 3265384264093820265}
   - {fileID: 1838404597920384036}
   - {fileID: 3354513022501768417}
   - {fileID: 9222727330263446717}
@@ -3972,7 +3971,6 @@ RectTransform:
   - {fileID: 15891453199575465}
   - {fileID: 2153286104071334050}
   - {fileID: 567818212605787637}
-  - {fileID: 3499526486617945474}
   - {fileID: 2678735758038946633}
   - {fileID: 6911687613241795967}
   - {fileID: 1248508820414978406}
@@ -4535,10 +4533,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.RoomTarget
   _accessTiles:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2596167884182661021}
+  - {fileID: 4913935715451258512}
+  - {fileID: 2695060513000120531}
 --- !u!1 &8037874375120738691
 GameObject:
   m_ObjectHideFlags: 0
@@ -5398,7 +5395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 471.49
+      value: 421.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -6482,7 +6479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -128.51001
+      value: -178.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7126,7 +7123,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 71.487976
+      value: 21.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7149,6 +7146,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!114 &2695060513000120531 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 1320094131512486410}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &6088221078338952993 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
@@ -7342,7 +7350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -3.9999
+      value: 46
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7361,6 +7369,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!114 &2596167884182661021 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 1382707547392240964}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &6132780632473966703 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
@@ -7868,7 +7887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 71.487976
+      value: 21.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -9408,6 +9427,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 962132150846885818}
     m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 960272298335300561}
     - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: _isSpawnEntrance
       value: 1
@@ -10966,7 +10989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 171.48999
+      value: 121.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -12150,7 +12173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -328.51
+      value: -378.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -12882,7 +12905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13043,6 +13066,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!114 &960272298335300561 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 4207698297667756296}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8955655252364874787 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
@@ -13456,7 +13490,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -28.51001
+      value: -78.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -13691,6 +13725,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+--- !u!114 &719747179928271953 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 4524468223124076168}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!224 &8711788718262518691 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
@@ -14658,6 +14703,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 962132150846885818}
     m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 719747179928271953}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (1)
@@ -16228,7 +16281,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 371.49
+      value: 321.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -16362,6 +16415,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 5536593971290590371}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8926912083584648826 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 5536593971290590371}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &5589345796684488277
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17870,6 +17934,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 6309724708489748670}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6964685907075377767 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 6309724708489748670}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &6320571057327876519
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18054,7 +18129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -228.51001
+      value: -278.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -18196,6 +18271,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 962132150846885818}
     m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 6964685907075377767}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (3)
@@ -20654,112 +20737,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 7561468678322190332}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &7745250047451140162
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1882710192342441182}
-    m_Modifications:
-    - target: {fileID: 2394580858632295355, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 1639214462598301798, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
-    - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Name
-      value: CorridorTile (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -378.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -3.9999
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
---- !u!224 &3265384264093820265 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-  m_PrefabInstance: {fileID: 7745250047451140162}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7816010705351200138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21098,6 +21075,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 962132150846885818}
     m_Modifications:
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _connectedTile
+      value: 
+      objectReference: {fileID: 8926912083584648826}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (2)
@@ -21824,7 +21809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 71.48999
+      value: 21.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -21852,6 +21837,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 8288562441629928521}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4913935715451258512 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3978699234817657561, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
+  m_PrefabInstance: {fileID: 8288562441629928521}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e89c3bc82ad43acb704dcd54c4ca4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Code.App.Game.Spies.Pathfinding.WalkableTile
 --- !u!1001 &8334701267440136195
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22280,112 +22276,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
   m_PrefabInstance: {fileID: 8453290989073316665}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &8555870082947842217
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1882710192342441182}
-    m_Modifications:
-    - target: {fileID: 2394580858632295355, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 1639214462598301798, guid: 49d5ff5285fba4ee787eef159d0fabc2, type: 3}
-    - target: {fileID: 4601392610188079727, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Name
-      value: CorridorTile (25)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -378.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -253.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
---- !u!224 &3499526486617945474 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
-  m_PrefabInstance: {fileID: 8555870082947842217}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8577184788417566666
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22464,7 +22354,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 271.49
+      value: 221.5
       objectReference: {fileID: 0}
     - target: {fileID: 5056520171579077931, guid: fde49750be23d4085813e3917cdfcd17, type: 3}
       propertyPath: m_AnchoredPosition.y
