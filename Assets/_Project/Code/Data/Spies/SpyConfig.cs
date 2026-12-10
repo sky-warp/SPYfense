@@ -6,15 +6,15 @@ namespace _Project.Code.Data.Spies
     public sealed class SpyConfig : ScriptableObject
     {
         [SerializeField] private GameObject _prefab;
-        [SerializeField, Min(0.01f)] private float _moveSpeed = 2f;
-        [SerializeField, Min(1)] private int _shotsToKill = 2;
-        [SerializeField] private Color _woundedHealthBarColor = Color.red;
-        [SerializeField, Min(0f)] private float _corpseDuration = 5f;
+        [SerializeField, Min(0.01f)] private float _moveSpeed;
+        [SerializeField, Min(1)] private int _shotsToKill;
+        [SerializeField] private Color _woundedHealthBarColor;
+        [SerializeField, Min(0f)] private float _corpseDuration;
         [SerializeField] private SpySprites _facingLeft;
         [SerializeField] private SpySprites _facingRight;
         [SerializeField] private SpySprites _facingDown;
         [SerializeField] private SpySprites _facingUp;
-        [SerializeField, Min(0.01f)] private float _runFrameRate = 10f;
+        [SerializeField, Min(0.01f)] private float _runFrameRate;
 
         public GameObject Prefab => _prefab;
         public float MoveSpeed => _moveSpeed;

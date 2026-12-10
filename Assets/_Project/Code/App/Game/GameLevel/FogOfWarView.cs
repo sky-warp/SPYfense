@@ -20,6 +20,8 @@ namespace _Project.Code.App.Game.GameLevel
         private SurveillanceSystem _surveillanceSystem;
         private Material _shadeMaterial;
 
+        private bool IsShown => _surveillanceSystem != null && _surveillanceSystem.IsFogOfWarEnabled;
+
         [Inject]
         public void Construct(LevelGrid grid, LevelView levelView, GameplayConfig config, SurveillanceSystem surveillanceSystem)
         {
@@ -64,8 +66,6 @@ namespace _Project.Code.App.Game.GameLevel
             StencilMaterial.Remove(_shadeMaterial);
             base.OnDestroy();
         }
-
-        private bool IsShown => _surveillanceSystem != null && _surveillanceSystem.IsFogOfWarEnabled;
 
         protected override void OnPopulateMesh(VertexHelper vertices)
         {

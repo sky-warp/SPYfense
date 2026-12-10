@@ -5,6 +5,12 @@ namespace _Project.Code.App.Game.GameLevel
 {
     public readonly struct ToolPlacement
     {
+        public ToolKind Kind { get; }
+        public Vector2 Position { get; }
+        public float Angle { get; }
+        public Rect Footprint { get; }
+        public bool IsValid { get; }
+
         public ToolPlacement(ToolKind kind, Vector2 position, float angle, Rect footprint, bool isValid)
         {
             Kind = kind;
@@ -13,11 +19,5 @@ namespace _Project.Code.App.Game.GameLevel
             Footprint = footprint;
             IsValid = isValid;
         }
-
-        public ToolKind Kind { get; }
-        public Vector2 Position { get; }
-        public float Angle { get; }
-        public Rect Footprint { get; }
-        public bool IsValid { get; }
     }
 }

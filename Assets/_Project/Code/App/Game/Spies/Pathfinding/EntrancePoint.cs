@@ -11,12 +11,6 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
         private RectTransform _rectTransform;
 
-        private void Awake()
-        {
-            if (TryGetComponent(out Graphic marker))
-                marker.enabled = false;
-        }
-
         public WalkableTile ConnectedTile => _connectedTile;
         public bool IsSpawnEntrance => _isSpawnEntrance;
 
@@ -29,6 +23,12 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
                 return _rectTransform;
             }
+        }
+
+        private void Awake()
+        {
+            if (TryGetComponent(out Graphic marker))
+                marker.enabled = false;
         }
     }
 }

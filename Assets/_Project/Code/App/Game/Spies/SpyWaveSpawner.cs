@@ -20,14 +20,14 @@ namespace _Project.Code.App.Game.Spies
 
         private bool _isPaused;
 
+        public event Action<SpyAgent> SpySpawned;
+
         public SpyWaveSpawner(LevelConfig level, LevelBoard board, LevelGrid grid)
         {
             _level = level;
             _board = board;
             _grid = grid;
         }
-
-        public event Action<SpyAgent> SpySpawned;
 
         public void Pause()
         {

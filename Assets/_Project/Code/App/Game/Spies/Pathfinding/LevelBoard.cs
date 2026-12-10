@@ -641,16 +641,16 @@ namespace _Project.Code.App.Game.Spies.Pathfinding
 
         private sealed class SpawnPoint
         {
+            public Vector2 Position { get; }
+            public WalkableTile Tile { get; }
+            public IReadOnlyList<OutboundRouteCandidate> Routes { get; set; }
+            public float RoutesMoveSpeed { get; set; }
+
             public SpawnPoint(Vector2 position, WalkableTile tile)
             {
                 Position = position;
                 Tile = tile;
             }
-
-            public Vector2 Position { get; }
-            public WalkableTile Tile { get; }
-            public IReadOnlyList<OutboundRouteCandidate> Routes { get; set; }
-            public float RoutesMoveSpeed { get; set; }
         }
 
         private sealed class OutboundRouteData

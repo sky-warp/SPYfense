@@ -49,6 +49,10 @@ namespace _Project.Code.App.Game.Spies
         private bool _hasStarted;
         private bool _isPaused;
 
+        public bool IsAvatarCarrying => _item.Holder == _avatar.transform;
+
+        private bool IsItemLost => _carrier == null && !_item.IsAtHome;
+
         public SpySquadController(
             ISubscriber<LevelReadyMessage> levelReadySubscriber,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
@@ -76,10 +80,6 @@ namespace _Project.Code.App.Game.Spies
             _avatar = avatar;
             _surveillanceSystem = surveillanceSystem;
         }
-
-        public bool IsAvatarCarrying => _item.Holder == _avatar.transform;
-
-        private bool IsItemLost => _carrier == null && !_item.IsAtHome;
 
         public void Initialize()
         {

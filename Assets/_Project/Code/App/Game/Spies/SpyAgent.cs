@@ -35,6 +35,27 @@ namespace _Project.Code.App.Game.Spies
 
         public event Action<SpyAgent> Killed;
 
+        public Vector2 Position => RectTransform.anchoredPosition;
+        public float MoveSpeed => _moveSpeed;
+        public bool IsMoving { get; private set; }
+        public bool IsSpotted { get; private set; }
+        public bool IsRevealed { get; private set; } = true;
+        public bool IsDead { get; private set; }
+        public bool IsCarrying { get; set; }
+        public bool IsStunned => _stunTimeLeft > 0f;
+        public bool IsStartled => _startleTimeLeft > 0f;
+        public Sprite LastKnownSprite => _animation?.LastKnownSprite;
+
+        private RectTransform RectTransform
+        {
+            get
+            {
+                if (_rectTransform == null)
+                    _rectTransform = GetComponent<RectTransform>();
+                return _rectTransform;
+            }
+        }
+
         private void Update()
         {
             if (!_isPaused)
@@ -62,27 +83,6 @@ namespace _Project.Code.App.Game.Spies
             ShowFrame(_animation.Advance(position - _lastPosition, Time.deltaTime, IsStunned, IsStartled,
                 IsCarrying));
             _lastPosition = position;
-        }
-
-        public Vector2 Position => RectTransform.anchoredPosition;
-        public float MoveSpeed => _moveSpeed;
-        public bool IsMoving { get; private set; }
-        public bool IsSpotted { get; private set; }
-        public bool IsRevealed { get; private set; } = true;
-        public bool IsDead { get; private set; }
-        public bool IsCarrying { get; set; }
-        public bool IsStunned => _stunTimeLeft > 0f;
-        public bool IsStartled => _startleTimeLeft > 0f;
-        public Sprite LastKnownSprite => _animation?.LastKnownSprite;
-
-        private RectTransform RectTransform
-        {
-            get
-            {
-                if (_rectTransform == null)
-                    _rectTransform = GetComponent<RectTransform>();
-                return _rectTransform;
-            }
         }
 
         public void Initialize(SpyConfig config, float cellSize)

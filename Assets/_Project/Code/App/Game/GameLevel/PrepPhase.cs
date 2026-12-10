@@ -19,6 +19,10 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly List<Vector2Int> _routeCells = new();
         private readonly List<Vector2> _confirmedRoute = new();
 
+        public bool IsFinished { get; private set; }
+        public IReadOnlyList<Watcher> Watchers => _watchers;
+        public Watcher RoutingGuard { get; private set; }
+
         public PrepPhase(LevelGrid grid, GameplayConfig config, GuardConfig guardConfig, IReadOnlyList<ToolStock> stock)
         {
             _grid = grid;
@@ -30,10 +34,6 @@ namespace _Project.Code.App.Game.GameLevel
                 _stock[item.Kind] = GetStock(item.Kind) + Mathf.Max(0, item.Count);
             }
         }
-
-        public bool IsFinished { get; private set; }
-        public IReadOnlyList<Watcher> Watchers => _watchers;
-        public Watcher RoutingGuard { get; private set; }
 
         public int GetStock(ToolKind kind)
         {

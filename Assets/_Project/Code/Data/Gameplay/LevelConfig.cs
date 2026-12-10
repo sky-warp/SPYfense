@@ -1,4 +1,3 @@
-using System;
 using _Project.Code.Data.Spies;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ namespace _Project.Code.Data.Gameplay
     public sealed class LevelConfig : ScriptableObject
     {
         [field: SerializeField] public RectTransform Environment { get; private set; }
-        [field: SerializeField] public ToolStock[] Stock { get; private set; } = Array.Empty<ToolStock>();
-        [field: SerializeField] public SpyWave[] Waves { get; private set; } = Array.Empty<SpyWave>();
+        [field: SerializeField] public ToolStock[] Stock { get; private set; }
+        [field: SerializeField] public SpyWave[] Waves { get; private set; }
     }
 }

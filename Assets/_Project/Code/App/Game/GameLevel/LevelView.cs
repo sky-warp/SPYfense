@@ -68,6 +68,35 @@ namespace _Project.Code.App.Game.GameLevel
             }
         }
 
+        private void LateUpdate()
+        {
+            for (int index = 0; index < _watchers.Count; index++)
+            {
+                if (_watchers[index].Kind == ToolKind.Guard)
+                {
+                    SyncView(_watcherViews[index], _watchers[index]);
+                }
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (_prepPhase == null || _config == null)
+            {
+                return;
+            }
+
+            foreach (Watcher watcher in _prepPhase.Watchers)
+            {
+                DrawViewCone(watcher.Cone, QueryGizmoColor(watcher.Kind));
+            }
+
+            if (_hasCandidate)
+            {
+                DrawViewCone(QueryCandidateCone(), QueryGizmoColor(_candidate.Kind));
+            }
+        }
+
         public Rect QueryBounds()
         {
             return QueryRect((RectTransform)_rootCanvas.transform);
@@ -316,35 +345,6 @@ namespace _Project.Code.App.Game.GameLevel
             dot.color = _guardConfig.PatrolDotColor;
             dot.raycastTarget = false;
             return dot;
-        }
-
-        private void LateUpdate()
-        {
-            for (int index = 0; index < _watchers.Count; index++)
-            {
-                if (_watchers[index].Kind == ToolKind.Guard)
-                {
-                    SyncView(_watcherViews[index], _watchers[index]);
-                }
-            }
-        }
-
-        private void OnDrawGizmos()
-        {
-            if (_prepPhase == null || _config == null)
-            {
-                return;
-            }
-
-            foreach (Watcher watcher in _prepPhase.Watchers)
-            {
-                DrawViewCone(watcher.Cone, QueryGizmoColor(watcher.Kind));
-            }
-
-            if (_hasCandidate)
-            {
-                DrawViewCone(QueryCandidateCone(), QueryGizmoColor(_candidate.Kind));
-            }
         }
 
         private VisionCone QueryCandidateCone()

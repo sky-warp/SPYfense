@@ -9,6 +9,13 @@ namespace _Project.Code.App.Game.Guardian
     {
         private readonly List<Vector2> _patrolRoute = new();
 
+        public ToolKind Kind { get; }
+        public Rect Footprint { get; }
+        public VisionCone Cone { get; private set; }
+        public Vector2 Position => Cone.Origin;
+        public float Facing => Cone.Facing;
+        public IReadOnlyList<Vector2> PatrolRoute => _patrolRoute;
+
         public Watcher(ToolKind kind, VisionCone cone, Rect footprint)
         {
             Kind = kind;
@@ -16,13 +23,6 @@ namespace _Project.Code.App.Game.Guardian
             Footprint = footprint;
             _patrolRoute.Add(cone.Origin);
         }
-
-        public ToolKind Kind { get; }
-        public Rect Footprint { get; }
-        public VisionCone Cone { get; private set; }
-        public Vector2 Position => Cone.Origin;
-        public float Facing => Cone.Facing;
-        public IReadOnlyList<Vector2> PatrolRoute => _patrolRoute;
 
         public bool CanSee(Vector2 point, LevelGrid grid)
         {

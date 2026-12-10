@@ -6,10 +6,10 @@ namespace _Project.Code.Data.Gameplay
     [Serializable]
     public sealed class FacingSprites
     {
-        [field: SerializeField] public Sprite[] Left { get; private set; } = Array.Empty<Sprite>();
-        [field: SerializeField] public Sprite[] Right { get; private set; } = Array.Empty<Sprite>();
-        [field: SerializeField] public Sprite[] Down { get; private set; } = Array.Empty<Sprite>();
-        [field: SerializeField] public Sprite[] Up { get; private set; } = Array.Empty<Sprite>();
+        [field: SerializeField] public Sprite[] Left { get; private set; }
+        [field: SerializeField] public Sprite[] Right { get; private set; }
+        [field: SerializeField] public Sprite[] Down { get; private set; }
+        [field: SerializeField] public Sprite[] Up { get; private set; }
 
         public Sprite QuerySprite(float facing, int frame)
         {

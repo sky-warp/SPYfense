@@ -17,6 +17,10 @@ namespace _Project.Code.App.Game.Spies
         private SpySprites _facing;
         private float _runTime;
 
+        public Sprite StandingSprite => QueryRunFrame(0, false);
+        public Sprite LastKnownSprite => _facing.LastKnown;
+        public Sprite DeadSprite => _facing.Dead;
+
         public SpyAnimation(SpySprites facingLeft, SpySprites facingRight, SpySprites facingDown, SpySprites facingUp,
             float runFrameRate)
         {
@@ -27,10 +31,6 @@ namespace _Project.Code.App.Game.Spies
             _runFrameRate = runFrameRate;
             _facing = facingDown;
         }
-
-        public Sprite StandingSprite => QueryRunFrame(0, false);
-        public Sprite LastKnownSprite => _facing.LastKnown;
-        public Sprite DeadSprite => _facing.Dead;
 
         public Sprite Advance(Vector2 step, float deltaTime, bool isStunned, bool isStartled, bool isCarrying)
         {

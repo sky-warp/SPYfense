@@ -46,6 +46,9 @@ namespace _Project.Code.App.Game.Guardian
         private int _patrolIndex;
         private int _patrolStep = 1;
 
+        public Watcher Guard => _guard;
+        public bool IsAvailable => _mode == GuardMode.Patrol || _mode == GuardMode.Return;
+
         public GuardDuty(
             Watcher guard,
             LevelGrid grid,
@@ -61,9 +64,6 @@ namespace _Project.Code.App.Game.Guardian
             _patrolRoute = guard.PatrolRoute;
             _postFacing = guard.Facing;
         }
-
-        public Watcher Guard => _guard;
-        public bool IsAvailable => _mode == GuardMode.Patrol || _mode == GuardMode.Return;
 
         public int QueryRouteLength(Vector2 target)
         {

@@ -20,12 +20,6 @@ namespace _Project.Code.App.Game.Audio
         private bool _hasLookedUpVca;
         private float _volume;
 
-        public MusicPlayer(AudioConfig config)
-        {
-            _config = config;
-            _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, config.DefaultMusicVolume));
-        }
-
         public float Volume
         {
             get => _volume;
@@ -34,6 +28,12 @@ namespace _Project.Code.App.Game.Audio
                 _volume = Mathf.Clamp01(value);
                 ApplyVolume();
             }
+        }
+
+        public MusicPlayer(AudioConfig config)
+        {
+            _config = config;
+            _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, config.DefaultMusicVolume));
         }
 
         public void Play(EventReference music)

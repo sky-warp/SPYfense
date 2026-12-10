@@ -16,6 +16,9 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly Dictionary<Vector2Int, Vector2Int> _cameFrom = new();
         private readonly Vector2 _gridOrigin;
 
+        public float CellSize { get; }
+        public Rect RoomRect { get; }
+
         public LevelGrid(float cellSize, IReadOnlyList<Vector2> floorCenters, Rect roomRect)
         {
             if (cellSize <= 0f)
@@ -37,9 +40,6 @@ namespace _Project.Code.App.Game.GameLevel
                 }
             }
         }
-
-        public float CellSize { get; }
-        public Rect RoomRect { get; }
 
         public Vector2Int CellAt(Vector2 point)
         {

@@ -11,6 +11,9 @@ namespace _Project.Code.App.Game.GameLevel
         private int _levelIndex;
         private bool _isTutorialSeen;
 
+        public LevelConfig Current => _levels[_levelIndex];
+        public bool IsTutorialPending => _levelIndex == 0 && !_isTutorialSeen;
+
         public LevelProgress(IReadOnlyList<LevelConfig> levels)
         {
             if (levels == null || levels.Count == 0)
@@ -20,9 +23,6 @@ namespace _Project.Code.App.Game.GameLevel
 
             _levels = levels;
         }
-
-        public LevelConfig Current => _levels[_levelIndex];
-        public bool IsTutorialPending => _levelIndex == 0 && !_isTutorialSeen;
 
         public void MarkTutorialSeen()
         {

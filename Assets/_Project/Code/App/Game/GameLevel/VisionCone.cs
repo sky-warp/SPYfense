@@ -6,6 +6,12 @@ namespace _Project.Code.App.Game.GameLevel
     {
         private const float FullCircle = 360f;
 
+        public Vector2 Origin { get; }
+        public float Facing { get; }
+        public float FieldOfView { get; }
+        public float Range { get; }
+        public bool SeesThroughWalls { get; }
+
         public VisionCone(Vector2 origin, float facing, float fieldOfView, float range)
             : this(origin, facing, fieldOfView, range, false)
         {
@@ -19,12 +25,6 @@ namespace _Project.Code.App.Game.GameLevel
             Range = range;
             SeesThroughWalls = seesThroughWalls;
         }
-
-        public Vector2 Origin { get; }
-        public float Facing { get; }
-        public float FieldOfView { get; }
-        public float Range { get; }
-        public bool SeesThroughWalls { get; }
 
         public VisionCone MoveTo(Vector2 origin, float facing)
         {

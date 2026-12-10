@@ -6,12 +6,12 @@ namespace _Project.Code.App.Game.PauseSystem
     {
         private readonly IReadOnlyList<IPausable> _pausables;
 
+        public bool IsPaused { get; private set; }
+
         public PauseController(IReadOnlyList<IPausable> pausables)
         {
             _pausables = pausables;
         }
-
-        public bool IsPaused { get; private set; }
 
         public void Pause()
         {

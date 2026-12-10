@@ -33,6 +33,8 @@ namespace _Project.Code.App.Game.GameLevel
         private bool _isWatching;
         private bool _isPaused;
 
+        public bool IsFogOfWarEnabled { get; set; } = true;
+
         public SurveillanceSystem(
             PrepPhase prepPhase,
             LevelGrid grid,
@@ -58,8 +60,6 @@ namespace _Project.Code.App.Game.GameLevel
             _startLevelSubscriber = startLevelSubscriber;
             _lastKnownPositionPublisher = lastKnownPositionPublisher;
         }
-
-        public bool IsFogOfWarEnabled { get; set; } = true;
 
         public void Initialize()
         {
