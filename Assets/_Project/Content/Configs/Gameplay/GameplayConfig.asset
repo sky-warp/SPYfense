@@ -70,7 +70,7 @@ MonoBehaviour:
   <FogRayAngle>k__BackingField: 0.5
   <AvatarSpeed>k__BackingField: 3
   <AvatarTurnSpeed>k__BackingField: 720
-  <AvatarHalfSize>k__BackingField: 0.4
+  <AvatarHalfSize>k__BackingField: 0.28
   <AvatarStartFacing>k__BackingField: -90
   <AvatarSprites>k__BackingField:
     <Left>k__BackingField:
