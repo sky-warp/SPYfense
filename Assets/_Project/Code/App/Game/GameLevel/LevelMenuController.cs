@@ -116,7 +116,6 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             _levelProgress.Reset();
-            _levelMenuView.ShowWon();
             _gameWonPublisher.Publish(new GameWonMessage());
         }
 

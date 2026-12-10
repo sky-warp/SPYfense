@@ -1,5 +1,5 @@
 using _Project.Code.Data.Transition;
-using _Project.Code.App.Game.Spies;
+using _Project.Code.App.Game.Spies.Messages;
 using _Project.Code.App.Game.Spies.Messages;
 using DG.Tweening;
 using MessagePipe;
@@ -30,6 +30,14 @@ namespace _Project.Code.App.Game.GameLevel
         private void Start()
         {
             StartTransition();
+        }
+
+        public Tween FadeIn()
+        {
+            _transitionImage.enabled = true;
+            return _transitionImage
+                .DOFade(1f, _transitionConfig.FadeInDuration)
+                .SetEase(_transitionConfig.FadeInEase);
         }
 
         private void StartTransition()

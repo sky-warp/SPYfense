@@ -1,4 +1,6 @@
 using _Project.Code.App.Game.GameLevel.Messages;
+using _Project.Code.Data.Transition;
+using DG.Tweening;
 using MessagePipe;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,17 +18,22 @@ namespace _Project.Code.App.Game.GameLevel
         [SerializeField] private GameObject _wonLabel;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _mainMenuButton;
+        [SerializeField] private Button _settingsButton;
 
         private IPublisher<RestartLevelMessage> _restartLevelPublisher;
         private IPublisher<ExitToMainMenuMessage> _exitToMainMenuPublisher;
+        
+        private TransitionConfig _transitionConfig;
 
         [Inject]
         public void Construct(
             IPublisher<RestartLevelMessage> restartLevelPublisher,
-            IPublisher<ExitToMainMenuMessage> exitToMainMenuPublisher)
+            IPublisher<ExitToMainMenuMessage> exitToMainMenuPublisher,
+            TransitionConfig transitionConfig)
         {
             _restartLevelPublisher = restartLevelPublisher;
             _exitToMainMenuPublisher = exitToMainMenuPublisher;
+            _transitionConfig = transitionConfig;
         }
 
         private void Awake()
@@ -52,9 +59,23 @@ namespace _Project.Code.App.Game.GameLevel
             Show(_lostLabel);
         }
 
-        public void ShowWon()
+        public Tween FadeInWon()
         {
-            Show(_wonLabel);
+            ShowLabel(_wonLabel);
+
+            _settingsButton.gameObject.SetActive(false);
+
+            SetWonButtonsActive(false);
+
+            return _canvasGroup
+                .DOFade(1f, _transitionConfig.FadeOutDuration)
+                .SetEase(_transitionConfig.FadeOutEase);
+        }
+
+        public void ShowWonButtons()
+        {
+            SetWonButtonsActive(true);
+            SetVisible(true);
         }
 
         public void Hide()
@@ -64,10 +85,21 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Show(GameObject label)
         {
+            ShowLabel(label);
+            SetVisible(true);
+        }
+
+        private void ShowLabel(GameObject label)
+        {
             _pausedLabel.SetActive(label == _pausedLabel);
             _lostLabel.SetActive(label == _lostLabel);
             _wonLabel.SetActive(label == _wonLabel);
-            SetVisible(true);
+        }
+
+        private void SetWonButtonsActive(bool isActive)
+        {
+            _restartButton.gameObject.SetActive(isActive);
+            _mainMenuButton.gameObject.SetActive(isActive);
         }
 
         private void SetVisible(bool isVisible)

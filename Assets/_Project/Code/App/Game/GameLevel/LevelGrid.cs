@@ -187,10 +187,13 @@ namespace _Project.Code.App.Game.GameLevel
 
         public bool IsAreaWalkable(Vector2 center, Vector2 halfExtents)
         {
-            return IsWalkable(CellAt(new Vector2(center.x - halfExtents.x, center.y - halfExtents.y))) &&
-                   IsWalkable(CellAt(new Vector2(center.x + halfExtents.x, center.y - halfExtents.y))) &&
-                   IsWalkable(CellAt(new Vector2(center.x - halfExtents.x, center.y + halfExtents.y))) &&
-                   IsWalkable(CellAt(new Vector2(center.x + halfExtents.x, center.y + halfExtents.y)));
+            Vector2Int min = CellAt(center - halfExtents);
+            Vector2Int max = CellAt(center + halfExtents);
+
+            return IsWalkable(min) &&
+                   IsWalkable(max) &&
+                   IsWalkable(new Vector2Int(min.x, max.y)) &&
+                   IsWalkable(new Vector2Int(max.x, min.y));
         }
 
         public Vector2 QueryLanding(Vector2 origin, Vector2 scatter, Vector2 halfExtents)
@@ -209,12 +212,14 @@ namespace _Project.Code.App.Game.GameLevel
             for (int stepIndex = 0; stepIndex < stepCount; stepIndex++)
             {
                 Vector2 movedAlongX = new(position.x + step.x, position.y);
+                
                 if (IsAreaWalkable(movedAlongX, halfExtents))
                 {
                     position = movedAlongX;
                 }
 
                 Vector2 movedAlongY = new(position.x, position.y + step.y);
+                
                 if (IsAreaWalkable(movedAlongY, halfExtents))
                 {
                     position = movedAlongY;

@@ -6,6 +6,7 @@ using _Project.Code.App.Game.Settings;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
+using _Project.Code.Data.Transition;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -19,6 +20,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private LevelBoard _levelBoard;
         [SerializeField] private ProjectileConfig _projectileConfig;
         [SerializeField] private GuardConfig _guardConfig;
+        [SerializeField] private FinaleConfig _finaleConfig;
+        [SerializeField] private RectTransform _finaleSpot;
         [SerializeField] private LevelMenuView _levelMenuView;
         [SerializeField] private TutorialView _tutorialView;
         [SerializeField] private SettingsView _settingsView;
@@ -51,6 +54,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterInstance(Parent.Container.Resolve<MusicPlayer>()).As<IPausable>();
             builder.RegisterInstance(_projectileConfig);
             builder.RegisterInstance(_guardConfig);
+            builder.RegisterInstance(_finaleConfig);
             builder.Register<GameplaySession>(Lifetime.Scoped);
             builder.Register<PauseController>(Lifetime.Scoped);
             builder.Register<SpyWaveSpawner>(Lifetime.Scoped).As<IPausable>().AsSelf();
@@ -58,6 +62,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponentInNewPrefab(_targetItemPrefab, Lifetime.Scoped).UnderTransform(_levelBoard.BoardRoot);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<LevelMenuController>(Lifetime.Scoped);
+            builder.RegisterEntryPoint<GameFinale>(Lifetime.Scoped).WithParameter(_finaleSpot);
 
             BindPrepPhase(builder, level.Stock);
         }
