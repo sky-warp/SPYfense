@@ -25,6 +25,7 @@ namespace _Project.Code.App.Game.Spies
         private float _stunTimeLeft;
         private float _startleTimeLeft;
         private float _startleCooldownLeft;
+        private float _sightTimeLeft;
         private float _corpseDuration;
         private float _corpseTimeLeft;
         private int _shotsToKill;
@@ -42,6 +43,11 @@ namespace _Project.Code.App.Game.Spies
         public bool IsRevealed { get; private set; } = true;
         public bool IsDead { get; private set; }
         public bool IsCarrying { get; set; }
+        public bool IsFleeing { get; private set; }
+        public Vector2 Threat { get; private set; }
+        public Vector2 LastSeenPosition { get; private set; }
+        public int FleeSteps { get; private set; }
+        public bool IsInSight => _sightTimeLeft > 0f;
         public bool IsStunned => _stunTimeLeft > 0f;
         public bool IsStartled => _startleTimeLeft > 0f;
         public Sprite LastKnownSprite => _animation?.LastKnownSprite;
@@ -63,6 +69,7 @@ namespace _Project.Code.App.Game.Spies
                 _stunTimeLeft = Mathf.Max(0f, _stunTimeLeft - Time.deltaTime);
                 _startleTimeLeft = Mathf.Max(0f, _startleTimeLeft - Time.deltaTime);
                 _startleCooldownLeft = Mathf.Max(0f, _startleCooldownLeft - Time.deltaTime);
+                _sightTimeLeft = Mathf.Max(0f, _sightTimeLeft - Time.deltaTime);
                 _corpseTimeLeft = Mathf.Max(0f, _corpseTimeLeft - Time.deltaTime);
             }
 
@@ -102,6 +109,7 @@ namespace _Project.Code.App.Game.Spies
             _shotsLeft = config.ShotsToKill;
             _woundedHealthBarColor = config.WoundedHealthBarColor;
             _corpseDuration = config.CorpseDuration;
+            FleeSteps = config.FleeSteps;
             _animation = new SpyAnimation(config.FacingLeft, config.FacingRight, config.FacingDown, config.FacingUp,
                 config.RunFrameRate);
             _lastPosition = Position;
@@ -125,7 +133,20 @@ namespace _Project.Code.App.Game.Spies
             {
                 _startleTimeLeft = startleDuration;
                 _startleCooldownLeft = startleCooldown;
+                IsFleeing = !IsCarrying;
             }
+        }
+
+        public void MarkSeen(Vector2 position, Vector2 viewer, float lostSightDelay)
+        {
+            LastSeenPosition = position;
+            Threat = viewer;
+            _sightTimeLeft = lostSightDelay;
+        }
+
+        public void StopFleeing()
+        {
+            IsFleeing = false;
         }
 
         public void Stun(float duration)

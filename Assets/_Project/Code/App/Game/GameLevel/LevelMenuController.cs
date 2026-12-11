@@ -109,7 +109,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             _gameplaySession.Stop();
 
-            if (_levelProgress.TryAdvance())
+            if (_levelProgress.TryAdvance(_prepPhase.PickedUpStock))
             {
                 LoadNextLevelAsync(_disposeCancellation.Token).Forget();
                 return;

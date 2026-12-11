@@ -126,6 +126,32 @@ namespace _Project.Code.App.Game.GameLevel
             return TryFindPath(start, goal, path, false);
         }
 
+        public bool TryFindFleeStep(Vector2 from, Vector2 threat, out Vector2 step)
+        {
+            step = from;
+            Vector2Int cell = CellAt(from);
+            if (!IsFloor(cell))
+            {
+                return false;
+            }
+
+            float farthestDistance = (CenterOf(cell) - threat).sqrMagnitude;
+            bool isFound = false;
+            foreach (Vector2Int direction in Directions)
+            {
+                Vector2Int next = cell + direction;
+                float distance = (CenterOf(next) - threat).sqrMagnitude;
+                if (distance > farthestDistance && IsFloor(next))
+                {
+                    farthestDistance = distance;
+                    step = CenterOf(next);
+                    isFound = true;
+                }
+            }
+
+            return isFound;
+        }
+
         public float QueryCorridorFacing(Vector2Int cell, float facing)
         {
             float corridorFacing = facing;

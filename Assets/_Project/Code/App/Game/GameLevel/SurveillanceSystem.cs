@@ -29,7 +29,6 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly List<VisionCone> _visionCones = new();
 
         private IDisposable _startLevelSubscription;
-        private VisionCone _avatarCone;
         private bool _isWatching;
         private bool _isPaused;
 
@@ -92,7 +91,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             EnlistNewGuards();
             RemoveMissingSpies();
-            _avatarCone = _coreAvatarView.QueryCone();
+            IReadOnlyList<VisionCone> cones = QueryVisionCones();
             foreach (SpyAgent spy in _spies)
             {
                 Vector2 position = _levelView.ToLocal(spy.transform.position);
@@ -102,7 +101,7 @@ namespace _Project.Code.App.Game.GameLevel
                     continue;
                 }
 
-                Observe(spy, position);
+                Observe(spy, position, cones);
             }
 
             Vector2 itemPosition = _levelView.ToLocal(_item.transform.position);
@@ -170,7 +169,7 @@ namespace _Project.Code.App.Game.GameLevel
                 Watcher watcher = watchers[index];
                 if (watcher.Kind == ToolKind.Guard && watcher != _prepPhase.RoutingGuard && !IsOnDuty(watcher))
                 {
-                    _guards.Add(new GuardDuty(watcher, _grid, _guardConfig, _projectiles, _lastKnownPositionPublisher));
+                    _guards.Add(new GuardDuty(watcher, _grid, _guardConfig, _projectiles));
                 }
             }
         }
@@ -194,22 +193,25 @@ namespace _Project.Code.App.Game.GameLevel
             _spies.Add(spy);
         }
 
-        private void Observe(SpyAgent spy, Vector2 position)
+        private void Observe(SpyAgent spy, Vector2 position, IReadOnlyList<VisionCone> cones)
         {
-            bool isSeenByCamera = IsSeenByCamera(position);
-            bool isSeen = ReportToGuards(spy, position) || isSeenByCamera || IsSeenByAvatar(position);
+            bool isSeen = TryFindNearestViewer(cones, position, out Vector2 viewer);
+            ReportToGuards(spy, position, isSeen);
 
-            if (isSeen != spy.IsSpotted)
+            if (isSeen)
             {
-                spy.SetSpotted(isSeen, _config.SpottedSpeedMultiplier, _config.StartleDuration,
-                    _config.StartleCooldown);
-                if (isSeen)
-                {
-                    OnSpotted(spy, position, isSeenByCamera);
-                }
+                spy.MarkSeen(position, viewer, _config.LostSightDelay);
             }
 
-            spy.Reveal(IsRevealed(isSeen, position));
+            bool isSpotted = isSeen || spy.IsInSight;
+            if (isSpotted != spy.IsSpotted)
+            {
+                spy.SetSpotted(isSpotted, _config.SpottedSpeedMultiplier, _config.StartleDuration,
+                    _config.StartleCooldown);
+                OnSpottedChanged(spy, isSpotted);
+            }
+
+            spy.Reveal(IsRevealed(isSpotted, position));
         }
 
         private bool IsRevealed(bool isSeen, Vector2 position)
@@ -231,45 +233,48 @@ namespace _Project.Code.App.Game.GameLevel
             return false;
         }
 
-        private void OnSpotted(SpyAgent spy, Vector2 position, bool isSeenByCamera)
+        private void OnSpottedChanged(SpyAgent spy, bool isSpotted)
         {
-            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(spy, position));
-            if (isSeenByCamera)
+            if (isSpotted)
             {
-                DispatchNearestGuard(position);
+                DispatchNearestGuard(spy, spy.LastSeenPosition);
+                return;
             }
+
+            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(spy, spy.LastSeenPosition));
         }
 
-        private bool IsSeenByCamera(Vector2 position)
+        private bool TryFindNearestViewer(IReadOnlyList<VisionCone> cones, Vector2 position, out Vector2 viewer)
         {
-            foreach (Watcher watcher in _prepPhase.Watchers)
+            viewer = position;
+            float nearestDistance = float.PositiveInfinity;
+            for (int index = 0; index < cones.Count; index++)
             {
-                if (watcher.Kind == ToolKind.Camera && watcher.CanSee(position, _grid))
+                VisionCone cone = cones[index];
+                float distance = (cone.Origin - position).sqrMagnitude;
+                if (distance < nearestDistance && cone.CanSee(position, _grid))
                 {
-                    return true;
+                    nearestDistance = distance;
+                    viewer = cone.Origin;
                 }
             }
 
-            return false;
+            return !float.IsPositiveInfinity(nearestDistance);
         }
 
-        private bool IsSeenByAvatar(Vector2 position)
+        private void ReportToGuards(SpyAgent spy, Vector2 position, bool isSeen)
         {
-            return _avatarCone.CanSee(position, _grid);
-        }
-
-        private bool ReportToGuards(SpyAgent spy, Vector2 position)
-        {
-            bool isSeen = false;
             foreach (GuardDuty guard in _guards)
             {
-                isSeen |= guard.Watch(spy, position);
+                guard.Watch(spy, position);
+                if (isSeen)
+                {
+                    guard.Track(spy, position);
+                }
             }
-
-            return isSeen;
         }
 
-        private void DispatchNearestGuard(Vector2 lastKnownPosition)
+        private void DispatchNearestGuard(SpyAgent spy, Vector2 position)
         {
             GuardDuty nearestGuard = null;
             int shortestRoute = int.MaxValue;
@@ -281,7 +286,7 @@ namespace _Project.Code.App.Game.GameLevel
                     continue;
                 }
 
-                int routeLength = guard.QueryRouteLength(lastKnownPosition);
+                int routeLength = guard.QueryRouteLength(position);
                 if (routeLength >= 0 && routeLength < shortestRoute)
                 {
                     shortestRoute = routeLength;
@@ -289,7 +294,7 @@ namespace _Project.Code.App.Game.GameLevel
                 }
             }
 
-            nearestGuard?.Investigate(lastKnownPosition);
+            nearestGuard?.Chase(spy, position);
         }
 
         private void RemoveMissingSpies()

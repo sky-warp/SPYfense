@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using _Project.Code.App.Game.Audio;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.App.Game.PauseSystem;
@@ -69,10 +68,10 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .WithParameter(_finaleSpot)
                 .WithParameter(_finaleBanner);
 
-            BindPrepPhase(builder, level.Stock);
+            BindPrepPhase(builder);
         }
 
-        private void BindPrepPhase(IContainerBuilder builder, IReadOnlyList<ToolStock> stock)
+        private void BindPrepPhase(IContainerBuilder builder)
         {
             builder
                 .RegisterComponent(_levelView);
@@ -81,8 +80,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .Register<LevelGrid>(CreateLevelGrid, Lifetime.Scoped);
 
             builder
-                .Register<PrepPhase>(Lifetime.Scoped)
-                .WithParameter(stock);
+                .Register<PrepPhase>(Lifetime.Scoped);
 
             builder.RegisterComponent(_prepHudView);
             builder.RegisterComponentInNewPrefab(_coreAvatarPrefab, Lifetime.Scoped).UnderTransform(_coreAvatarLayer)

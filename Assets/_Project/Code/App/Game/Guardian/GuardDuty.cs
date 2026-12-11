@@ -1,9 +1,7 @@
 using System.Collections.Generic;
 using _Project.Code.App.Game.GameLevel;
-using _Project.Code.App.Game.GameLevel.Messages;
 using _Project.Code.App.Game.Spies;
 using _Project.Code.Data.Gameplay;
-using MessagePipe;
 using UnityEngine;
 
 namespace _Project.Code.App.Game.Guardian
@@ -13,7 +11,7 @@ namespace _Project.Code.App.Game.Guardian
         private enum GuardMode
         {
             Patrol,
-            Investigate,
+            Chase,
             Aim,
             Return
         }
@@ -24,7 +22,6 @@ namespace _Project.Code.App.Game.Guardian
         private readonly LevelGrid _grid;
         private readonly GuardConfig _config;
         private readonly ProjectileSystem _projectiles;
-        private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
         private readonly IReadOnlyList<Vector2> _patrolRoute;
 
         private readonly List<Vector2Int> _cells = new();
@@ -37,6 +34,7 @@ namespace _Project.Code.App.Game.Guardian
 
         private Vector2 _sightedPosition;
         private Vector2 _lastSeenPosition;
+        private Vector2Int _chaseCell;
 
         private float _sightedDistance = float.PositiveInfinity;
         private float _shotCooldown;
@@ -53,17 +51,15 @@ namespace _Project.Code.App.Game.Guardian
             Watcher guard,
             LevelGrid grid,
             GuardConfig config,
-            ProjectileSystem projectiles,
-            IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
+            ProjectileSystem projectiles)
         {
             _guard = guard;
             _grid = grid;
             _config = config;
             _projectiles = projectiles;
-            _lastKnownPositionPublisher = lastKnownPositionPublisher;
             _patrolRoute = guard.PatrolRoute;
             _postFacing = guard.Facing;
-            _guard.PatrolRouteChanged += OnPatrolRouteChanged;
+            _guard.PatrolRouteChanged += StartReturn;
         }
 
         public int QueryRouteLength(Vector2 target)
@@ -71,11 +67,11 @@ namespace _Project.Code.App.Game.Guardian
             return _grid.TryFindPath(_grid.CellAt(_guard.Position), _grid.CellAt(target), _cells) ? _cells.Count : -1;
         }
 
-        public bool Watch(SpyAgent spy, Vector2 position)
+        public void Watch(SpyAgent spy, Vector2 position)
         {
             if (!_guard.CanSee(position, _grid))
             {
-                return false;
+                return;
             }
 
             float distance = ReferenceEquals(spy, _targetSpy) ? -1f : (position - _guard.Position).sqrMagnitude;
@@ -86,18 +82,26 @@ namespace _Project.Code.App.Game.Guardian
                 _sightedSpy = spy;
                 _sightedPosition = position;
             }
-
-            return true;
         }
 
-        public void Investigate(Vector2 target)
+        public void Chase(SpyAgent spy, Vector2 position)
         {
             if (!IsAvailable)
             {
                 return;
             }
 
-            StartInvestigation(target);
+            StartChase(spy, position);
+        }
+
+        public void Track(SpyAgent spy, Vector2 position)
+        {
+            if (_mode == GuardMode.Chase &&
+                ReferenceEquals(spy, _targetSpy) &&
+                _grid.CellAt(position) != _chaseCell)
+            {
+                ChaseTo(position);
+            }
         }
 
         public void Tick(float deltaTime)
@@ -117,6 +121,11 @@ namespace _Project.Code.App.Game.Guardian
                 LoseTarget();
             }
 
+            if (_mode == GuardMode.Chase && _targetSpy.IsDead)
+            {
+                StartReturn();
+            }
+
             if (_mode == GuardMode.Patrol)
             {
                 Patrol(deltaTime);
@@ -128,7 +137,7 @@ namespace _Project.Code.App.Game.Guardian
                 return;
             }
 
-            if (_mode == GuardMode.Investigate)
+            if (_mode == GuardMode.Chase)
             {
                 StartReturn();
                 return;
@@ -148,16 +157,13 @@ namespace _Project.Code.App.Game.Guardian
 
         private void LoseTarget()
         {
-            SpyAgent lostSpy = _targetSpy;
-            _targetSpy = null;
-            if (lostSpy.IsDead)
+            if (_targetSpy.IsDead)
             {
                 StartReturn();
                 return;
             }
 
-            _lastKnownPositionPublisher.Publish(new LastKnownPositionMessage(lostSpy, _lastSeenPosition));
-            StartInvestigation(_lastSeenPosition);
+            StartChase(_targetSpy, _lastSeenPosition);
         }
 
         private void TryShoot(SpyAgent spy, Vector2 target)
@@ -171,23 +177,25 @@ namespace _Project.Code.App.Game.Guardian
             _projectiles.Fire(_guard.Position, target);
         }
 
-        private void StartInvestigation(Vector2 target)
+        private void StartChase(SpyAgent spy, Vector2 position)
         {
-            SetRoute(target);
-            _mode = GuardMode.Investigate;
+            _targetSpy = spy;
+            _mode = GuardMode.Chase;
+            ChaseTo(position);
+        }
+
+        private void ChaseTo(Vector2 position)
+        {
+            _chaseCell = _grid.CellAt(position);
+            SetRoute(position);
         }
 
         private void StartReturn()
         {
+            _targetSpy = null;
             _patrolIndex = QueryNearestPatrolIndex();
             SetRoute(_patrolRoute[_patrolIndex]);
             _mode = GuardMode.Return;
-        }
-
-        private void OnPatrolRouteChanged()
-        {
-            _targetSpy = null;
-            StartReturn();
         }
 
         private void Patrol(float deltaTime)

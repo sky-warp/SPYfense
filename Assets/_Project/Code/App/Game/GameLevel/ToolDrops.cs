@@ -74,7 +74,7 @@ namespace _Project.Code.App.Game.GameLevel
                 {
                     _drops.RemoveAt(index);
                     Object.Destroy(view.gameObject);
-                    _prepPhase.AddStock(kind);
+                    _prepPhase.PickUp(kind);
                     return true;
                 }
             }

@@ -14,6 +14,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly GuardConfig _guardConfig;
 
         private readonly Dictionary<ToolKind, int> _stock = new();
+        private readonly Dictionary<ToolKind, int> _pickedUpStock = new();
         
         private readonly List<Watcher> _watchers = new();
         private readonly List<Vector2Int> _routeCells = new();
@@ -22,16 +23,22 @@ namespace _Project.Code.App.Game.GameLevel
         public bool IsFinished { get; private set; }
         public IReadOnlyList<Watcher> Watchers => _watchers;
         public Watcher RoutingGuard { get; private set; }
+        public IReadOnlyDictionary<ToolKind, int> PickedUpStock => _pickedUpStock;
 
-        public PrepPhase(LevelGrid grid, GameplayConfig config, GuardConfig guardConfig, IReadOnlyList<ToolStock> stock)
+        public PrepPhase(LevelGrid grid, GameplayConfig config, GuardConfig guardConfig, LevelProgress levelProgress)
         {
             _grid = grid;
             _config = config;
             _guardConfig = guardConfig;
 
-            foreach (ToolStock item in stock)
+            foreach (ToolStock item in levelProgress.Current.Stock)
             {
                 _stock[item.Kind] = GetStock(item.Kind) + Mathf.Max(0, item.Count);
+            }
+
+            foreach (KeyValuePair<ToolKind, int> carried in levelProgress.CarriedStock)
+            {
+                _stock[carried.Key] = GetStock(carried.Key) + carried.Value;
             }
         }
 
@@ -40,9 +47,10 @@ namespace _Project.Code.App.Game.GameLevel
             return _stock.TryGetValue(kind, out int count) ? count : 0;
         }
 
-        public void AddStock(ToolKind kind)
+        public void PickUp(ToolKind kind)
         {
             _stock[kind] = GetStock(kind) + 1;
+            _pickedUpStock[kind] = _pickedUpStock.TryGetValue(kind, out int count) ? count + 1 : 1;
         }
 
         public bool CanDrag(ToolKind kind)

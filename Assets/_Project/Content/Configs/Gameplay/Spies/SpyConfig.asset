@@ -77,3 +77,4 @@ MonoBehaviour:
     - {fileID: 6938162784858078187, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 5729069481270431815, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
   _runFrameRate: 10
+  _fleeSteps: 4

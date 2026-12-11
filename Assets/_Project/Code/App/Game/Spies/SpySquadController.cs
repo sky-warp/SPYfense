@@ -26,6 +26,7 @@ namespace _Project.Code.App.Game.Spies
         private readonly IPublisher<LevelWonMessage> _levelWonPublisher;
 
         private readonly LevelBoard _board;
+        private readonly LevelGrid _grid;
         private readonly SpyWaveSpawner _waveSpawner;
         private readonly SpyRouteSelector _routeSelector;
         private readonly GameplaySession _gameplaySession;
@@ -59,6 +60,7 @@ namespace _Project.Code.App.Game.Spies
             IPublisher<LevelLostMessage> levelLostPublisher,
             IPublisher<LevelWonMessage> levelWonPublisher,
             LevelBoard board,
+            LevelGrid grid,
             SpyWaveSpawner waveSpawner,
             SpyRouteSelector routeSelector,
             GameplaySession gameplaySession,
@@ -72,6 +74,7 @@ namespace _Project.Code.App.Game.Spies
             _levelLostPublisher = levelLostPublisher;
             _levelWonPublisher = levelWonPublisher;
             _board = board;
+            _grid = grid;
             _waveSpawner = waveSpawner;
             _routeSelector = routeSelector;
             _gameplaySession = gameplaySession;
@@ -230,7 +233,7 @@ namespace _Project.Code.App.Game.Spies
             {
                 foreach (Vector2 waypoint in outboundRoute)
                 {
-                    if (!_item.IsAtHome)
+                    if (!_item.IsAtHome || spy.IsFleeing)
                     {
                         break;
                     }
@@ -247,6 +250,10 @@ namespace _Project.Code.App.Game.Spies
                             Escape(spy);
                             return;
                         }
+                    }
+                    else if (spy.IsFleeing)
+                    {
+                        await FleeAsync(spy, cancellationToken);
                     }
                     else if (IsItemLost)
                     {
@@ -286,7 +293,7 @@ namespace _Project.Code.App.Game.Spies
         private async UniTask WanderAsync(SpyAgent spy, CancellationToken cancellationToken)
         {
             Vector2 destination = _board.GetTilePosition(_board.QueryRandomTile());
-            while (IsItemLost && !IsWithin(spy.Position, destination, ArrivalDistance))
+            while (IsItemLost && !spy.IsFleeing && !IsWithin(spy.Position, destination, ArrivalDistance))
             {
                 if (!await StepTowardAsync(spy, destination, cancellationToken))
                 {
@@ -295,6 +302,17 @@ namespace _Project.Code.App.Game.Spies
             }
 
             await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+        }
+
+        private async UniTask FleeAsync(SpyAgent spy, CancellationToken cancellationToken)
+        {
+            int stepsLeft = spy.FleeSteps;
+            while (stepsLeft-- > 0 && _grid.TryFindFleeStep(spy.Position, spy.Threat, out Vector2 step))
+            {
+                await spy.MoveToAsync(step, cancellationToken);
+            }
+
+            spy.StopFleeing();
         }
 
         private async UniTask<bool> StepTowardAsync(SpyAgent spy, Vector2 destination,
@@ -358,6 +376,7 @@ namespace _Project.Code.App.Game.Spies
             _carryCancellation = CancellationTokenSource.CreateLinkedTokenSource(_gameplaySession.Token);
             _carrier = spy;
             spy.IsCarrying = true;
+            spy.StopFleeing();
             _item.PickUp(spy.transform, isDrawnByHolder: true);
         }
 

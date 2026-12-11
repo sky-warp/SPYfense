@@ -15,6 +15,7 @@ namespace _Project.Code.Data.Spies
         [SerializeField] private SpySprites _facingDown;
         [SerializeField] private SpySprites _facingUp;
         [SerializeField, Min(0.01f)] private float _runFrameRate;
+        [SerializeField, Min(0)] private int _fleeSteps;
 
         public GameObject Prefab => _prefab;
         public float MoveSpeed => _moveSpeed;
@@ -26,5 +27,6 @@ namespace _Project.Code.Data.Spies
         public SpySprites FacingDown => _facingDown;
         public SpySprites FacingUp => _facingUp;
         public float RunFrameRate => _runFrameRate;
+        public int FleeSteps => _fleeSteps;
     }
 }

@@ -41,6 +41,7 @@ namespace _Project.Code.Data.Gameplay
 
         [field: SerializeField, Min(0f)] public float StartleDuration { get; private set; }
         [field: SerializeField, Min(0f)] public float StartleCooldown { get; private set; }
+        [field: SerializeField, Min(0f)] public float LostSightDelay { get; private set; }
         [field: SerializeField, Min(1)] public int MaxSpyRoutes { get; private set; }
 
         [field: SerializeField] public RectTransform LastKnownPositionPrefab { get; private set; }
