@@ -14,6 +14,8 @@ namespace _Project.Code.App.Game.GameLevel
     {
         [SerializeField] private Image _image;
 
+        public bool IsInRoom => _grid.IsRoom(_grid.CellAt(_levelView.ToLocal(transform.position)));
+
         private LevelGrid _grid;
         private LevelView _levelView;
         private GameplayConfig _config;

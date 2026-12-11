@@ -130,7 +130,7 @@ namespace _Project.Code.App.Game.Spies
                 _escapeTimeLeft -= Time.deltaTime;
             }
 
-            if (IsAvatarCarrying && _board.IsInTargetRoom(_board.GetBoardPosition(_avatar.transform)))
+            if (IsAvatarCarrying && _avatar.IsInRoom)
             {
                 _item.ReturnHome();
             }

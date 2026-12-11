@@ -87,7 +87,7 @@ namespace _Project.Code.App.Game.GameLevel
             _stunCooldownLeft = Mathf.Max(0f, _stunCooldownLeft - deltaTime);
             _scanCooldownLeft = Mathf.Max(0f, _scanCooldownLeft - deltaTime);
             bool isRouting = _prepPhase.RoutingGuard != null;
-            bool isBlocked = isRouting || _spySquad.IsAvatarCarrying;
+            bool isBlocked = isRouting || _spySquad.IsAvatarCarrying || _coreAvatarView.IsInRoom;
 
             if (isBlocked != _isBlocked)
             {
