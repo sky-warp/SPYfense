@@ -23,3 +23,19 @@ MonoBehaviour:
     <Count>k__BackingField: 1
     <SpawnInterval>k__BackingField: 1
     <StartDelay>k__BackingField: 0
+  - <Spy>k__BackingField: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
+    <Count>k__BackingField: 2
+    <SpawnInterval>k__BackingField: 2
+    <StartDelay>k__BackingField: 0
+  - <Spy>k__BackingField: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
+    <Count>k__BackingField: 2
+    <SpawnInterval>k__BackingField: 2
+    <StartDelay>k__BackingField: 0
+  - <Spy>k__BackingField: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
+    <Count>k__BackingField: 3
+    <SpawnInterval>k__BackingField: 3
+    <StartDelay>k__BackingField: 0
+  - <Spy>k__BackingField: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
+    <Count>k__BackingField: 3
+    <SpawnInterval>k__BackingField: 3
+    <StartDelay>k__BackingField: 0
