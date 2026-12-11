@@ -1932,7 +1932,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6435166420736824285, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 079c54d0db4d24aabbc281b1636ba537, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2165,7 +2165,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2303604036039917040, guid: 495cc13a9458348c3a457f2458f215b3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fe923396c2f094f14bd9decb57c0a32e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
