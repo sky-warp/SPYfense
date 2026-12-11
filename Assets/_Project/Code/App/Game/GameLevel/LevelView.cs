@@ -297,7 +297,10 @@ namespace _Project.Code.App.Game.GameLevel
                 IReadOnlyList<Watcher> placed = _prepPhase.Watchers;
                 for (int index = 0; index < placed.Count; index++)
                 {
-                    dotCount = PlaceRouteDots(placed[index].PatrolRoute, dotCount);
+                    if (placed[index] != _routingGuard)
+                    {
+                        dotCount = PlaceRouteDots(placed[index].PatrolRoute, dotCount);
+                    }
                 }
 
                 dotCount = PlaceRouteDots(_routePoints, dotCount);

@@ -63,6 +63,7 @@ namespace _Project.Code.App.Game.Guardian
             _lastKnownPositionPublisher = lastKnownPositionPublisher;
             _patrolRoute = guard.PatrolRoute;
             _postFacing = guard.Facing;
+            _guard.PatrolRouteChanged += OnPatrolRouteChanged;
         }
 
         public int QueryRouteLength(Vector2 target)
@@ -181,6 +182,12 @@ namespace _Project.Code.App.Game.Guardian
             _patrolIndex = QueryNearestPatrolIndex();
             SetRoute(_patrolRoute[_patrolIndex]);
             _mode = GuardMode.Return;
+        }
+
+        private void OnPatrolRouteChanged()
+        {
+            _targetSpy = null;
+            StartReturn();
         }
 
         private void Patrol(float deltaTime)

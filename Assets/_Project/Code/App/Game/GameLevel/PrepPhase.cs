@@ -78,6 +78,27 @@ namespace _Project.Code.App.Game.GameLevel
             return true;
         }
 
+        public bool TryRerouteGuard(Vector2 point)
+        {
+            if (RoutingGuard != null)
+            {
+                return false;
+            }
+
+            float clickRadius = _config.InteractRadius * _grid.CellSize;
+            foreach (Watcher watcher in _watchers)
+            {
+                if (watcher.Kind == ToolKind.Guard &&
+                    (watcher.Position - point).sqrMagnitude <= clickRadius * clickRadius)
+                {
+                    RoutingGuard = watcher;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public ToolPlacement QueryRoute(Vector2 point, Vector2 size, Rect bounds, List<Vector2> route)
         {
             if (!TryBuildRoute(point, route))
@@ -116,9 +137,12 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
-            _watchers.Remove(RoutingGuard);
-            _stock[ToolKind.Guard] = GetStock(ToolKind.Guard) + 1;
-            
+            if (!HasRoute(RoutingGuard))
+            {
+                _watchers.Remove(RoutingGuard);
+                _stock[ToolKind.Guard] = GetStock(ToolKind.Guard) + 1;
+            }
+
             RoutingGuard = null;
         }
 
@@ -218,6 +242,11 @@ namespace _Project.Code.App.Game.GameLevel
             }
 
             return false;
+        }
+
+        private static bool HasRoute(Watcher guard)
+        {
+            return guard.PatrolRoute.Count > 1;
         }
 
         private static Rect CreateFootprint(Vector2 position, Vector2 size)

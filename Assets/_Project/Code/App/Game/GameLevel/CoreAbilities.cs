@@ -55,6 +55,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Initialize()
         {
+            _config.InteractInput.Enable();
             _startLevelSubscription = _startLevelSubscriber.Subscribe(_ => EnableInput());
         }
 
@@ -118,9 +119,9 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Interact(Vector2 point)
         {
-            if (!_spySquad.TryInteract(point))
+            if (!_spySquad.TryInteract(point) && !_toolDrops.TryPickUp(point))
             {
-                _toolDrops.TryPickUp(point);
+                _prepPhase.TryRerouteGuard(point);
             }
         }
 
@@ -128,7 +129,6 @@ namespace _Project.Code.App.Game.GameLevel
         {
             _config.Stun.Input.Enable();
             _config.Scan.Input.Enable();
-            _config.InteractInput.Enable();
         }
 
         private static bool TryCast(AbilitySettings ability, ref float cooldownLeft)

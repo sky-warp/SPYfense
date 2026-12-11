@@ -47,16 +47,19 @@ MonoBehaviour:
   - {fileID: 4540109771769949801}
   EditorEvents:
   - {fileID: -4059061129849330198}
+  - {fileID: 9124076622688177827}
   EditorParameters: []
   MasterBanks:
   - {fileID: 4540109771769949801}
   StringsBanks:
   - {fileID: 403171355636165085}
   cacheVersion: 131861
-  cacheTime: 639322477308668138
+  cacheTime: 639325797339158531
   SerializableEventsDict:
   - key: event:/Main Battle Music
     index: 0
+  - key: event:/Title Theme
+    index: 1
 --- !u!114 &403171355636165085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,10 +75,10 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639322477308668138
+  lastModified: 639325797339158531
   FileSizes:
   - Name: 
-    Value: 944
+    Value: 998
   Exists: 1
 --- !u!114 &1093967329741887974
 MonoBehaviour:
@@ -116,7 +119,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/In Game Music.bank
   Name: In Game Music
   StudioPath: bank:/In Game Music
-  lastModified: 639322477308663816
+  lastModified: 639325797339152588
   FileSizes: []
   Exists: 1
 --- !u!114 &4540109771769949801
@@ -161,3 +164,30 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &9124076622688177827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Title Theme
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Title Theme
+  Guid:
+    Data1: 889465677
+    Data2: 1229856303
+    Data3: -277148774
+    Data4: 1392439054
+  Banks:
+  - {fileID: 3281873152389865511}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 48000

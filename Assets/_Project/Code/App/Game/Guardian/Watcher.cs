@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using _Project.Code.App.Game.GameLevel;
 using _Project.Code.Data.Gameplay;
@@ -15,6 +16,8 @@ namespace _Project.Code.App.Game.Guardian
         public Vector2 Position => Cone.Origin;
         public float Facing => Cone.Facing;
         public IReadOnlyList<Vector2> PatrolRoute => _patrolRoute;
+
+        public event Action PatrolRouteChanged;
 
         public Watcher(ToolKind kind, VisionCone cone, Rect footprint)
         {
@@ -38,6 +41,7 @@ namespace _Project.Code.App.Game.Guardian
         {
             _patrolRoute.Clear();
             _patrolRoute.AddRange(route);
+            PatrolRouteChanged?.Invoke();
         }
     }
 }
