@@ -6,6 +6,7 @@ using _Project.Code.Data.Transition;
 using DG.Tweening;
 using MessagePipe;
 using UnityEngine;
+using UnityEngine.UI;
 using VContainer.Unity;
 
 namespace _Project.Code.App.Game.GameLevel
@@ -18,7 +19,9 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly GameStartTransition _transition;
         private readonly LevelMenuView _levelMenuView;
         private readonly FinaleConfig _config;
+        private readonly TransitionConfig _transitionConfig;
         private readonly RectTransform _spot;
+        private readonly Image _banner;
 
         private IDisposable _gameWonSubscription;
 
@@ -29,7 +32,9 @@ namespace _Project.Code.App.Game.GameLevel
             GameStartTransition transition,
             LevelMenuView levelMenuView,
             FinaleConfig config,
-            RectTransform spot)
+            TransitionConfig transitionConfig,
+            RectTransform spot,
+            Image banner)
         {
             _gameWonSubscriber = gameWonSubscriber;
             _pauseController = pauseController;
@@ -37,7 +42,9 @@ namespace _Project.Code.App.Game.GameLevel
             _transition = transition;
             _levelMenuView = levelMenuView;
             _config = config;
+            _transitionConfig = transitionConfig;
             _spot = spot;
+            _banner = banner;
         }
 
         public void Initialize()
@@ -58,6 +65,9 @@ namespace _Project.Code.App.Game.GameLevel
                 .Append(_item.PlayFinale(_spot))
                 .AppendInterval(_config.BlackoutDelay)
                 .Append(_transition.FadeIn())
+                .Append(_banner
+                    .DOFade(1f, _transitionConfig.FadeInDuration)
+                    .SetEase(_transitionConfig.FadeInEase))
                 .Append(_levelMenuView.FadeInWon())
                 .AppendInterval(_config.ButtonsDelay)
                 .AppendCallback(_levelMenuView.ShowWonButtons)

@@ -8,6 +8,7 @@ using _Project.Code.App.Game.Spies.Pathfinding;
 using _Project.Code.Data.Gameplay;
 using _Project.Code.Data.Transition;
 using UnityEngine;
+using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
 
@@ -22,6 +23,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
         [SerializeField] private GuardConfig _guardConfig;
         [SerializeField] private FinaleConfig _finaleConfig;
         [SerializeField] private RectTransform _finaleSpot;
+        [SerializeField] private Image _finaleBanner;
         [SerializeField] private LevelMenuView _levelMenuView;
         [SerializeField] private TutorialView _tutorialView;
         [SerializeField] private SettingsView _settingsView;
@@ -62,7 +64,10 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponentInNewPrefab(_targetItemPrefab, Lifetime.Scoped).UnderTransform(_levelBoard.BoardRoot);
             builder.RegisterEntryPoint<SpySquadController>(Lifetime.Scoped).AsSelf();
             builder.RegisterEntryPoint<LevelMenuController>(Lifetime.Scoped);
-            builder.RegisterEntryPoint<GameFinale>(Lifetime.Scoped).WithParameter(_finaleSpot);
+            builder
+                .RegisterEntryPoint<GameFinale>(Lifetime.Scoped)
+                .WithParameter(_finaleSpot)
+                .WithParameter(_finaleBanner);
 
             BindPrepPhase(builder, level.Stock);
         }
