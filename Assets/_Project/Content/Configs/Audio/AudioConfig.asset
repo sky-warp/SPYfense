@@ -33,6 +33,13 @@ MonoBehaviour:
       Data3: 952062646
       Data4: 87687413
     Path: event:/UI Select
+  <ScanSound>k__BackingField:
+    Guid:
+      Data1: 2053631271
+      Data2: 1339695031
+      Data3: -679505762
+      Data4: -1745156984
+    Path: event:/SCAN
   <PrepPhaseEndsParameter>k__BackingField: PrepPhaseEnds
   <GamePausedParameter>k__BackingField: Game Paused
   <MusicVcaPath>k__BackingField: vca:/Music

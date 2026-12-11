@@ -100,6 +100,11 @@ namespace _Project.Code.App.Game.Audio
             RuntimeManager.PlayOneShot(_config.ClickSound);
         }
 
+        public void PlayScan()
+        {
+            RuntimeManager.PlayOneShot(_config.ScanSound);
+        }
+
         private void Stop(FMOD.Studio.STOP_MODE mode)
         {
             if (!_music.isValid())

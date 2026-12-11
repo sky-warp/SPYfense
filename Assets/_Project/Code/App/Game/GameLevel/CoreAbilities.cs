@@ -111,6 +111,7 @@ namespace _Project.Code.App.Game.GameLevel
             {
                 _coreAvatarView.Scan(_config.Scan.Duration);
                 _coreAvatarView.ShowPose(_config.Scan);
+                _audioPlayer.PlayScan();
                 _abilityBarView.PlayScanCooldown(_config.Scan.Cooldown);
             }
 
