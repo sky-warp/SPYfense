@@ -1,5 +1,23 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8233260200106202529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ability SFX.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: Assets/FMOD Audio Banks/Ability SFX.bank
+  Name: Ability SFX
+  StudioPath: bank:/Ability SFX
+  lastModified: 639325844328819309
+  FileSizes: []
+  Exists: 1
 --- !u!114 &-4329759079356819056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,6 +92,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-2036855646177735196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SCAN
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SCAN
+  Guid:
+    Data1: 2053631271
+    Data2: 1339695031
+    Data3: -679505762
+    Data4: -1745156984
+  Banks:
+  - {fileID: -8233260200106202529}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1366808350167314421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,18 +163,20 @@ MonoBehaviour:
   - {fileID: 3281873152389865511}
   - {fileID: 4540109771769949801}
   - {fileID: -4329759079356819056}
+  - {fileID: -8233260200106202529}
   EditorEvents:
   - {fileID: -4059061129849330198}
   - {fileID: 9124076622688177827}
   - {fileID: -3097275650486103659}
   - {fileID: -1366808350167314421}
+  - {fileID: -2036855646177735196}
   EditorParameters: []
   MasterBanks:
   - {fileID: 4540109771769949801}
   StringsBanks:
   - {fileID: 403171355636165085}
   cacheVersion: 131861
-  cacheTime: 639325815442564509
+  cacheTime: 639325844328821541
   SerializableEventsDict:
   - key: event:/Main Battle Music
     index: 0
@@ -139,6 +186,8 @@ MonoBehaviour:
     index: 2
   - key: event:/UI Select
     index: 3
+  - key: event:/SCAN
+    index: 4
 --- !u!114 &403171355636165085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,10 +203,10 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639325815442562432
+  lastModified: 639325844328821541
   FileSizes:
   - Name: 
-    Value: 1122
+    Value: 1200
   Exists: 1
 --- !u!114 &1093967329741887974
 MonoBehaviour:
