@@ -15,9 +15,9 @@ MonoBehaviour:
   <Environment>k__BackingField: {fileID: 1882710192342441182, guid: fa10227d2c2f17143937b9dece50f9ef, type: 3}
   <Stock>k__BackingField:
   - <Kind>k__BackingField: 0
-    <Count>k__BackingField: 2
+    <Count>k__BackingField: 4
   - <Kind>k__BackingField: 1
-    <Count>k__BackingField: 1
+    <Count>k__BackingField: 2
   <Waves>k__BackingField:
   - <Spy>k__BackingField: {fileID: 11400000, guid: a3a4af4ad05ab43b89ad018554b5b5c4, type: 2}
     <Count>k__BackingField: 1
