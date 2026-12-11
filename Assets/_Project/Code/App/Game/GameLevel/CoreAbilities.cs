@@ -1,4 +1,5 @@
 using System;
+using _Project.Code.App.Game.Audio;
 using _Project.Code.App.Game.GameLevel.Messages;
 using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.App.Game.Spies;
@@ -21,6 +22,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly SpySquadController _spySquad;
         private readonly PrepPhase _prepPhase;
         private readonly ToolDrops _toolDrops;
+        private readonly AudioPlayer _audioPlayer;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
 
         private IDisposable _startLevelSubscription;
@@ -39,6 +41,7 @@ namespace _Project.Code.App.Game.GameLevel
             SpySquadController spySquad,
             PrepPhase prepPhase,
             ToolDrops toolDrops,
+            AudioPlayer audioPlayer,
             ISubscriber<StartLevelMessage> startLevelSubscriber)
         {
             _config = config;
@@ -50,6 +53,7 @@ namespace _Project.Code.App.Game.GameLevel
             _spySquad = spySquad;
             _prepPhase = prepPhase;
             _toolDrops = toolDrops;
+            _audioPlayer = audioPlayer;
             _startLevelSubscriber = startLevelSubscriber;
         }
 
@@ -119,9 +123,14 @@ namespace _Project.Code.App.Game.GameLevel
 
         private void Interact(Vector2 point)
         {
-            if (!_spySquad.TryInteract(point) && !_toolDrops.TryPickUp(point))
+            if (_spySquad.TryInteract(point))
             {
-                _prepPhase.TryRerouteGuard(point);
+                return;
+            }
+
+            if (_toolDrops.TryPickUp(point) || _prepPhase.TryRerouteGuard(point))
+            {
+                _audioPlayer.PlayClick();
             }
         }
 

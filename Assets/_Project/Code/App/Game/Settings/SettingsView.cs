@@ -13,12 +13,12 @@ namespace _Project.Code.App.Game.Settings
         [SerializeField] private Button _closeButton;
         [SerializeField] private Slider _musicVolumeSlider;
 
-        private MusicPlayer _musicPlayer;
+        private AudioPlayer _audioPlayer;
 
         [Inject]
-        public void Construct(MusicPlayer musicPlayer)
+        public void Construct(AudioPlayer audioPlayer)
         {
-            _musicPlayer = musicPlayer;
+            _audioPlayer = audioPlayer;
         }
 
         private void Awake()
@@ -34,24 +34,24 @@ namespace _Project.Code.App.Game.Settings
             _openButton.onClick.RemoveListener(Show);
             _closeButton.onClick.RemoveListener(Hide);
             _musicVolumeSlider.onValueChanged.RemoveListener(ChangeMusicVolume);
-            _musicPlayer?.WriteVolume();
+            _audioPlayer?.WriteVolume();
         }
 
         private void Show()
         {
-            _musicVolumeSlider.SetValueWithoutNotify(_musicPlayer.Volume);
+            _musicVolumeSlider.SetValueWithoutNotify(_audioPlayer.Volume);
             _panel.SetActive(true);
         }
 
         private void Hide()
         {
             _panel.SetActive(false);
-            _musicPlayer.WriteVolume();
+            _audioPlayer.WriteVolume();
         }
 
         private void ChangeMusicVolume(float volume)
         {
-            _musicPlayer.Volume = volume;
+            _audioPlayer.Volume = volume;
         }
     }
 }

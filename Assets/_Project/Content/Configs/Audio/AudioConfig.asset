@@ -19,6 +19,20 @@ MonoBehaviour:
       Data3: 1266684831
       Data4: 2070978552
     Path: event:/Main Battle Music
+  <FinaleTheme>k__BackingField:
+    Guid:
+      Data1: 889465677
+      Data2: 1229856303
+      Data3: -277148774
+      Data4: 1392439054
+    Path: event:/Title Theme
+  <ClickSound>k__BackingField:
+    Guid:
+      Data1: 2068704881
+      Data2: 1147996229
+      Data3: 952062646
+      Data4: 87687413
+    Path: event:/UI Select
   <PrepPhaseEndsParameter>k__BackingField: PrepPhaseEnds
   <GamePausedParameter>k__BackingField: Game Paused
   <MusicVcaPath>k__BackingField: vca:/Music
