@@ -134,7 +134,7 @@ namespace _Project.Code.App.Game.GameLevel
 
         public void Finish()
         {
-            RoutingGuard = null;
+            CancelRoute();
             IsFinished = true;
         }
 
