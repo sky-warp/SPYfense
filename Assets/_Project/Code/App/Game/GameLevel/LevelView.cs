@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _Project.Code.App.Game.Audio;
 using _Project.Code.App.Game.Guardian;
 using _Project.Code.Data.Gameplay;
 using DG.Tweening;
@@ -27,6 +28,7 @@ namespace _Project.Code.App.Game.GameLevel
         private GameplayConfig _config;
         private GuardConfig _guardConfig;
         private PrepPhase _prepPhase;
+        private AudioPlayer _audioPlayer;
         private ToolSettings _guardSettings;
         private ToolPlacement _candidate;
         private bool _hasCandidate;
@@ -36,11 +38,12 @@ namespace _Project.Code.App.Game.GameLevel
         private int _visibleDotCount;
 
         [Inject]
-        public void Construct(GameplayConfig config, GuardConfig guardConfig, PrepPhase prepPhase)
+        public void Construct(GameplayConfig config, GuardConfig guardConfig, PrepPhase prepPhase, AudioPlayer audioPlayer)
         {
             _config = config;
             _guardConfig = guardConfig;
             _prepPhase = prepPhase;
+            _audioPlayer = audioPlayer;
             _config.TryGetTool(ToolKind.Guard, out _guardSettings);
         }
 
@@ -187,7 +190,10 @@ namespace _Project.Code.App.Game.GameLevel
                 return;
             }
 
-            _prepPhase.TryConfirmRoute(ScreenToLocal(eventData.position));
+            if (_prepPhase.TryConfirmRoute(ScreenToLocal(eventData.position)))
+            {
+                _audioPlayer.PlayClick();
+            }
         }
 
         public void Discard(RectTransform preview)

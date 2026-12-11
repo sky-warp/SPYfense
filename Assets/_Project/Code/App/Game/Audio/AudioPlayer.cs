@@ -1,12 +1,16 @@
+using System;
 using _Project.Code.App.Game.PauseSystem;
 using _Project.Code.Data.Audio;
 using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using VContainer.Unity;
 
 namespace _Project.Code.App.Game.Audio
 {
-    public sealed class MusicPlayer : IPausable
+    public sealed class AudioPlayer : IInitializable, IDisposable, IPausable
     {
         private const string VolumeKey = "MusicVolume";
         private const float ParameterOff = 0f;
@@ -30,10 +34,20 @@ namespace _Project.Code.App.Game.Audio
             }
         }
 
-        public MusicPlayer(AudioConfig config)
+        public AudioPlayer(AudioConfig config)
         {
             _config = config;
             _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, config.DefaultMusicVolume));
+        }
+
+        public void Initialize()
+        {
+            SceneManager.sceneLoaded += AttachClicks;
+        }
+
+        public void Dispose()
+        {
+            SceneManager.sceneLoaded -= AttachClicks;
         }
 
         public void Play(EventReference music)
@@ -52,14 +66,12 @@ namespace _Project.Code.App.Game.Audio
 
         public void Stop()
         {
-            if (!_music.isValid())
-            {
-                return;
-            }
+            Stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
 
-            _music.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            _music.release();
-            _music.clearHandle();
+        public void FadeOut()
+        {
+            Stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
 
         public void MarkPrepPhaseEnded()
@@ -81,6 +93,23 @@ namespace _Project.Code.App.Game.Audio
         {
             PlayerPrefs.SetFloat(VolumeKey, _volume);
             PlayerPrefs.Save();
+        }
+
+        public void PlayClick()
+        {
+            RuntimeManager.PlayOneShot(_config.ClickSound);
+        }
+
+        private void Stop(FMOD.Studio.STOP_MODE mode)
+        {
+            if (!_music.isValid())
+            {
+                return;
+            }
+
+            _music.stop(mode);
+            _music.release();
+            _music.clearHandle();
         }
 
         private void ApplyVolume()
@@ -123,6 +152,17 @@ namespace _Project.Code.App.Game.Audio
             if (result != FMOD.RESULT.OK)
             {
                 Debug.LogWarning($"Music parameter '{parameterName}' was not set ({result}).");
+            }
+        }
+
+        private void AttachClicks(Scene scene, LoadSceneMode mode)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Button button in root.GetComponentsInChildren<Button>(true))
+                {
+                    button.onClick.AddListener(PlayClick);
+                }
             }
         }
     }

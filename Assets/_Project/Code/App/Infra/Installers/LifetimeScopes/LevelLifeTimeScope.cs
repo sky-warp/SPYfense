@@ -53,7 +53,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_levelMenuView);
             builder.RegisterComponent(_tutorialView);
             builder.RegisterComponent(_settingsView);
-            builder.RegisterInstance(Parent.Container.Resolve<MusicPlayer>()).As<IPausable>();
+            builder.RegisterInstance(Parent.Container.Resolve<AudioPlayer>()).As<IPausable>();
             builder.RegisterInstance(_projectileConfig);
             builder.RegisterInstance(_guardConfig);
             builder.RegisterInstance(_finaleConfig);

@@ -18,8 +18,7 @@ namespace _Project.Code.App.Infra.StateMachine.States
         private readonly ISubscriber<ExitToMainMenuMessage> _exitToMainMenuSubscriber;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private readonly ISubscriber<LevelLostMessage> _levelLostSubscriber;
-        private readonly ISubscriber<GameWonMessage> _gameWonSubscriber;
-        private readonly MusicPlayer _musicPlayer;
+        private readonly AudioPlayer _audioPlayer;
         private readonly AudioConfig _audioConfig;
 
         private IDisposable _subscriptions;
@@ -31,8 +30,7 @@ namespace _Project.Code.App.Infra.StateMachine.States
             ISubscriber<ExitToMainMenuMessage> exitToMainMenuSubscriber,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
             ISubscriber<LevelLostMessage> levelLostSubscriber,
-            ISubscriber<GameWonMessage> gameWonSubscriber,
-            MusicPlayer musicPlayer,
+            AudioPlayer audioPlayer,
             AudioConfig audioConfig)
         {
             _sceneManager = sceneManager;
@@ -41,8 +39,7 @@ namespace _Project.Code.App.Infra.StateMachine.States
             _exitToMainMenuSubscriber = exitToMainMenuSubscriber;
             _startLevelSubscriber = startLevelSubscriber;
             _levelLostSubscriber = levelLostSubscriber;
-            _gameWonSubscriber = gameWonSubscriber;
-            _musicPlayer = musicPlayer;
+            _audioPlayer = audioPlayer;
             _audioConfig = audioConfig;
         }
 
@@ -50,19 +47,18 @@ namespace _Project.Code.App.Infra.StateMachine.States
         {
             await _sceneManager.LoadLevel();
             
-            _musicPlayer.Play(_audioConfig.LevelTheme);
+            _audioPlayer.Play(_audioConfig.LevelTheme);
             
             _subscriptions = DisposableBag.Create(
                 _restartLevelSubscriber.Subscribe(_ => _stateMachine.EnterState<GameLevelState>().Forget()),
                 _exitToMainMenuSubscriber.Subscribe(_ => _stateMachine.EnterState<MainMenuState>().Forget()),
-                _startLevelSubscriber.Subscribe(_ => _musicPlayer.MarkPrepPhaseEnded()),
-                _levelLostSubscriber.Subscribe(_ => _musicPlayer.Pause()),
-                _gameWonSubscriber.Subscribe(_ => _musicPlayer.Pause()));
+                _startLevelSubscriber.Subscribe(_ => _audioPlayer.MarkPrepPhaseEnded()),
+                _levelLostSubscriber.Subscribe(_ => _audioPlayer.Pause()));
         }
 
         public void Exit()
         {
-            _musicPlayer.Stop();
+            _audioPlayer.Stop();
             _subscriptions?.Dispose();
         }
     }

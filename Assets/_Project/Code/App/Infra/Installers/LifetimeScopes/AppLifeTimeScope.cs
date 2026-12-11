@@ -48,7 +48,8 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
                 .RegisterInstance(_audioConfig);
 
             builder
-                .Register<MusicPlayer>(Lifetime.Singleton);
+                .RegisterEntryPoint<AudioPlayer>(Lifetime.Singleton)
+                .AsSelf();
 
             SceneManagementBind(builder);
             
