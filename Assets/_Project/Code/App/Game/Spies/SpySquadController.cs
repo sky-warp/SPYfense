@@ -239,6 +239,10 @@ namespace _Project.Code.App.Game.Spies
                     }
 
                     await spy.MoveToAsync(waypoint, cancellationToken);
+                    if (!IsWithin(spy.Position, waypoint, ArrivalDistance))
+                    {
+                        break;
+                    }
                 }
 
                 while (!spy.IsDead)
@@ -335,8 +339,8 @@ namespace _Project.Code.App.Game.Spies
                 return true;
             }
 
-            if (_board.TryGetTilePath(spyTile, destinationTile, _board.TargetRoom.AccessTiles,
-                    out IReadOnlyList<WalkableTile> path) && path.Count > 1)
+            if (_board.TryGetTilePath(spyTile, destinationTile, null, out IReadOnlyList<WalkableTile> path) &&
+                path.Count > 1)
             {
                 await spy.MoveToAsync(_board.GetTilePosition(path[1]), cancellationToken);
                 return true;

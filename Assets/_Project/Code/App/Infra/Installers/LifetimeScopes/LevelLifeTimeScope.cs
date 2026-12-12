@@ -90,6 +90,7 @@ namespace _Project.Code.App.Infra.Installers.LifetimeScopes
             builder.RegisterComponent(_lastKnownPositionView).As<IPausable>().AsSelf();
             builder.RegisterComponent(_fogOfWarView);
             builder.Register<ProjectileSystem>(Lifetime.Scoped);
+            builder.Register<SpyAbilities>(Lifetime.Scoped);
             builder.RegisterEntryPoint<SurveillanceSystem>(Lifetime.Scoped).AsSelf();
             builder.RegisterComponent(_cheatsView);
             builder.RegisterEntryPoint<ToolDrops>(Lifetime.Scoped).AsSelf();

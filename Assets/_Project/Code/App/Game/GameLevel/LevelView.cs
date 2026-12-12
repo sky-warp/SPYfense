@@ -369,6 +369,7 @@ namespace _Project.Code.App.Game.GameLevel
         private void SyncView(RectTransform view, Watcher watcher)
         {
             view.position = ToWorld(watcher.Position);
+            view.GetComponent<Image>().color = watcher.IsDisabled ? _guardConfig.KnockedOutColor : Color.white;
             ShowFacing(view, watcher.Kind, watcher.Facing);
         }
 

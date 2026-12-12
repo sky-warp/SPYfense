@@ -11,6 +11,7 @@ namespace _Project.Code.Data.Gameplay
         [field: SerializeField, Min(0f)] public float TouchDistance { get; private set; }
         [field: SerializeField, Min(0f)] public float ShotInterval { get; private set; }
         [field: SerializeField, Min(1)] public int MinRouteLength { get; private set; }
+        [field: SerializeField] public Color KnockedOutColor { get; private set; }
 
         [field: Header("Patrol dots")]
         [field: SerializeField]

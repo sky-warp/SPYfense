@@ -20,12 +20,15 @@ namespace _Project.Code.App.Game.Spies
         private Graphic[] _graphics;
         private SpyAnimation _animation;
         private Vector2 _lastPosition;
+        private Vector2 _destination;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
         private float _stunTimeLeft;
         private float _startleTimeLeft;
         private float _startleCooldownLeft;
         private float _sightTimeLeft;
+        private float _abilityCooldown;
+        private float _abilityCooldownLeft;
         private float _corpseDuration;
         private float _corpseTimeLeft;
         private int _shotsToKill;
@@ -36,6 +39,8 @@ namespace _Project.Code.App.Game.Spies
 
         public event Action<SpyAgent> Killed;
 
+        public SpyType Type { get; private set; }
+        public float AbilityDuration { get; private set; }
         public Vector2 Position => RectTransform.anchoredPosition;
         public float MoveSpeed => _moveSpeed;
         public bool IsMoving { get; private set; }
@@ -70,6 +75,7 @@ namespace _Project.Code.App.Game.Spies
                 _startleTimeLeft = Mathf.Max(0f, _startleTimeLeft - Time.deltaTime);
                 _startleCooldownLeft = Mathf.Max(0f, _startleCooldownLeft - Time.deltaTime);
                 _sightTimeLeft = Mathf.Max(0f, _sightTimeLeft - Time.deltaTime);
+                _abilityCooldownLeft = Mathf.Max(0f, _abilityCooldownLeft - Time.deltaTime);
                 _corpseTimeLeft = Mathf.Max(0f, _corpseTimeLeft - Time.deltaTime);
             }
 
@@ -104,6 +110,9 @@ namespace _Project.Code.App.Game.Spies
             if (cellSize <= 0f)
                 throw new ArgumentOutOfRangeException(nameof(cellSize), "Cell size must be greater than zero.");
 
+            Type = config.Type;
+            AbilityDuration = config.AbilityDuration;
+            _abilityCooldown = config.AbilityCooldown;
             _moveSpeed = config.MoveSpeed * cellSize;
             _shotsToKill = config.ShotsToKill;
             _shotsLeft = config.ShotsToKill;
@@ -123,6 +132,7 @@ namespace _Project.Code.App.Game.Spies
         {
             RectTransform.anchoredPosition = position;
             _lastPosition = position;
+            _destination = position;
         }
 
         public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration, float startleCooldown)
@@ -147,6 +157,17 @@ namespace _Project.Code.App.Game.Spies
         public void StopFleeing()
         {
             IsFleeing = false;
+        }
+
+        public bool TryUseAbility()
+        {
+            if (_abilityCooldownLeft > 0f || IsStunned || IsCarrying)
+            {
+                return false;
+            }
+
+            _abilityCooldownLeft = _abilityCooldown;
+            return true;
         }
 
         public void Stun(float duration)
@@ -223,9 +244,10 @@ namespace _Project.Code.App.Game.Spies
                 throw new InvalidOperationException("SpyAgent must be initialized before it can move.");
 
             IsMoving = true;
+            _destination = destination;
             try
             {
-                while ((RectTransform.anchoredPosition - destination).sqrMagnitude > 0.01f)
+                while ((RectTransform.anchoredPosition - _destination).sqrMagnitude > 0.01f)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     if (IsDead)
@@ -234,13 +256,13 @@ namespace _Project.Code.App.Game.Spies
                     if (!IsStunned && !IsStartled && !_isPaused)
                         RectTransform.anchoredPosition = Vector2.MoveTowards(
                             RectTransform.anchoredPosition,
-                            destination,
+                            _destination,
                             _moveSpeed * _speedMultiplier * Time.deltaTime);
 
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 
-                RectTransform.anchoredPosition = destination;
+                RectTransform.anchoredPosition = _destination;
             }
             finally
             {

@@ -21,6 +21,7 @@ namespace _Project.Code.App.Game.GameLevel
         private readonly GuardConfig _guardConfig;
         private readonly SpyWaveSpawner _spyWaveSpawner;
         private readonly ProjectileSystem _projectiles;
+        private readonly SpyAbilities _spyAbilities;
         private readonly TargetItem _item;
         private readonly ISubscriber<StartLevelMessage> _startLevelSubscriber;
         private readonly IPublisher<LastKnownPositionMessage> _lastKnownPositionPublisher;
@@ -43,6 +44,7 @@ namespace _Project.Code.App.Game.GameLevel
             GuardConfig guardConfig,
             SpyWaveSpawner spyWaveSpawner,
             ProjectileSystem projectiles,
+            SpyAbilities spyAbilities,
             TargetItem item,
             ISubscriber<StartLevelMessage> startLevelSubscriber,
             IPublisher<LastKnownPositionMessage> lastKnownPositionPublisher)
@@ -55,6 +57,7 @@ namespace _Project.Code.App.Game.GameLevel
             _guardConfig = guardConfig;
             _spyWaveSpawner = spyWaveSpawner;
             _projectiles = projectiles;
+            _spyAbilities = spyAbilities;
             _item = item;
             _startLevelSubscriber = startLevelSubscriber;
             _lastKnownPositionPublisher = lastKnownPositionPublisher;
@@ -135,7 +138,10 @@ namespace _Project.Code.App.Game.GameLevel
             IReadOnlyList<Watcher> watchers = _prepPhase.Watchers;
             for (int index = 0; index < watchers.Count; index++)
             {
-                _visionCones.Add(watchers[index].Cone);
+                if (!watchers[index].IsDisabled)
+                {
+                    _visionCones.Add(watchers[index].Cone);
+                }
             }
 
             _visionCones.Add(_coreAvatarView.QueryCone());
@@ -224,7 +230,8 @@ namespace _Project.Code.App.Game.GameLevel
             float touchDistance = _guardConfig.TouchDistance * _grid.CellSize;
             foreach (GuardDuty guard in _guards)
             {
-                if ((guard.Guard.Position - position).sqrMagnitude <= touchDistance * touchDistance)
+                if (!guard.Guard.IsDisabled &&
+                    (guard.Guard.Position - position).sqrMagnitude <= touchDistance * touchDistance)
                 {
                     return true;
                 }
@@ -266,7 +273,11 @@ namespace _Project.Code.App.Game.GameLevel
         {
             foreach (GuardDuty guard in _guards)
             {
-                guard.Watch(spy, position);
+                if (guard.Watch(spy, position))
+                {
+                    _spyAbilities.ReactToGuard(spy, guard);
+                }
+
                 if (isSeen)
                 {
                     guard.Track(spy, position);

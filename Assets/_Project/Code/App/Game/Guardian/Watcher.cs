@@ -10,11 +10,14 @@ namespace _Project.Code.App.Game.Guardian
     {
         private readonly List<Vector2> _patrolRoute = new();
 
+        private float _disabledTimeLeft;
+
         public ToolKind Kind { get; }
         public Rect Footprint { get; }
         public VisionCone Cone { get; private set; }
         public Vector2 Position => Cone.Origin;
         public float Facing => Cone.Facing;
+        public bool IsDisabled => _disabledTimeLeft > 0f;
         public IReadOnlyList<Vector2> PatrolRoute => _patrolRoute;
 
         public event Action PatrolRouteChanged;
@@ -29,7 +32,17 @@ namespace _Project.Code.App.Game.Guardian
 
         public bool CanSee(Vector2 point, LevelGrid grid)
         {
-            return Cone.CanSee(point, grid);
+            return !IsDisabled && Cone.CanSee(point, grid);
+        }
+
+        public void Disable(float duration)
+        {
+            _disabledTimeLeft = duration;
+        }
+
+        public void Recover(float deltaTime)
+        {
+            _disabledTimeLeft = Mathf.Max(0f, _disabledTimeLeft - deltaTime);
         }
 
         public void MoveTo(Vector2 position, float facing)

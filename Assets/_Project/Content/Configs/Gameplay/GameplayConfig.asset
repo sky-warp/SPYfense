@@ -255,4 +255,4 @@ MonoBehaviour:
       m_Action: Menu
       m_Flags: 0
     m_Flags: 0
-  <CheatsEnabled>k__BackingField: 0
+  <CheatsEnabled>k__BackingField: 1

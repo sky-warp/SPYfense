@@ -45,7 +45,7 @@ namespace _Project.Code.App.Game.Guardian
         private int _patrolStep = 1;
 
         public Watcher Guard => _guard;
-        public bool IsAvailable => _mode == GuardMode.Patrol || _mode == GuardMode.Return;
+        public bool IsAvailable => !_guard.IsDisabled && (_mode == GuardMode.Patrol || _mode == GuardMode.Return);
 
         public GuardDuty(
             Watcher guard,
@@ -67,11 +67,11 @@ namespace _Project.Code.App.Game.Guardian
             return _grid.TryFindPath(_grid.CellAt(_guard.Position), _grid.CellAt(target), _cells) ? _cells.Count : -1;
         }
 
-        public void Watch(SpyAgent spy, Vector2 position)
+        public bool Watch(SpyAgent spy, Vector2 position)
         {
             if (!_guard.CanSee(position, _grid))
             {
-                return;
+                return false;
             }
 
             float distance = ReferenceEquals(spy, _targetSpy) ? -1f : (position - _guard.Position).sqrMagnitude;
@@ -82,6 +82,8 @@ namespace _Project.Code.App.Game.Guardian
                 _sightedSpy = spy;
                 _sightedPosition = position;
             }
+
+            return true;
         }
 
         public void Chase(SpyAgent spy, Vector2 position)
@@ -104,8 +106,21 @@ namespace _Project.Code.App.Game.Guardian
             }
         }
 
+        public void KnockOut(float duration)
+        {
+            _guard.Disable(duration);
+            _sightedDistance = float.PositiveInfinity;
+            StartReturn();
+        }
+
         public void Tick(float deltaTime)
         {
+            if (_guard.IsDisabled)
+            {
+                _guard.Recover(deltaTime);
+                return;
+            }
+
             bool hasSighting = !float.IsPositiveInfinity(_sightedDistance);
             _sightedDistance = float.PositiveInfinity;
             _shotCooldown = Mathf.Max(0f, _shotCooldown - deltaTime);
