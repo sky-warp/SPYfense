@@ -232,7 +232,7 @@ MonoBehaviour:
   <ItemBlinkSprite>k__BackingField: {fileID: 1880479761701553593, guid: 1ba5236c243aa403a9a12cfa488ed821, type: 3}
   <ItemBlinkInterval>k__BackingField: 3
   <ItemBlinkDuration>k__BackingField: 0.15
-  <DropChance>k__BackingField: 1
+  <DropChance>k__BackingField: 0.5
   <DropSize>k__BackingField: 0.5
   <DropScatter>k__BackingField: 0.5
   <DropJumpPower>k__BackingField: 0.5
