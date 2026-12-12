@@ -14346,6 +14346,10 @@ PrefabInstance:
       propertyPath: _connectedTile
       value: 
       objectReference: {fileID: 668996289921794264}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (1)
@@ -19624,6 +19628,10 @@ PrefabInstance:
       propertyPath: _connectedTile
       value: 
       objectReference: {fileID: 5152154663160426504}
+    - target: {fileID: 2777264336408834876, guid: be68800b630f54deb8b912382794c8ef, type: 3}
+      propertyPath: _isSpawnEntrance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3979654958550258922, guid: be68800b630f54deb8b912382794c8ef, type: 3}
       propertyPath: m_Name
       value: EntrancePrefab (2)
