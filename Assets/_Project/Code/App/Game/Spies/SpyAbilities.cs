@@ -12,5 +12,13 @@ namespace _Project.Code.App.Game.Spies
                 guard.KnockOut(spy.AbilityDuration);
             }
         }
+
+        public void ReactToCamera(SpyAgent spy, Watcher camera)
+        {
+            if (spy.Type == SpyType.Hacker && spy.TryUseAbility())
+            {
+                camera.Disable(spy.AbilityDuration);
+            }
+        }
     }
 }

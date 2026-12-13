@@ -19,6 +19,7 @@ namespace _Project.Code.Data.Spies
         [SerializeField, Min(0)] private int _fleeSteps;
         [SerializeField, Min(0f)] private float _abilityDuration;
         [SerializeField, Min(0f)] private float _abilityCooldown;
+        [SerializeField, Min(0f)] private float _abilityPoseDuration;
 
         public SpyType Type => _type;
         public GameObject Prefab => _prefab;
@@ -34,5 +35,6 @@ namespace _Project.Code.Data.Spies
         public int FleeSteps => _fleeSteps;
         public float AbilityDuration => _abilityDuration;
         public float AbilityCooldown => _abilityCooldown;
+        public float AbilityPoseDuration => _abilityPoseDuration;
     }
 }

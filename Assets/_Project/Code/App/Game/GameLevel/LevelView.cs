@@ -75,10 +75,7 @@ namespace _Project.Code.App.Game.GameLevel
         {
             for (int index = 0; index < _watchers.Count; index++)
             {
-                if (_watchers[index].Kind == ToolKind.Guard)
-                {
-                    SyncView(_watcherViews[index], _watchers[index]);
-                }
+                SyncView(_watcherViews[index], _watchers[index]);
             }
         }
 

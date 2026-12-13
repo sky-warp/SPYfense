@@ -117,7 +117,6 @@ namespace _Project.Code.App.Game.Guardian
         {
             if (_guard.IsDisabled)
             {
-                _guard.Recover(deltaTime);
                 return;
             }
 

@@ -110,6 +110,7 @@ namespace _Project.Code.App.Game.GameLevel
             _item.Reveal(IsRevealed(IsWatched(itemPosition), itemPosition));
 
             float deltaTime = Time.deltaTime;
+            RecoverWatchers(deltaTime);
             foreach (GuardDuty guard in _guards)
             {
                 guard.Tick(deltaTime);
@@ -205,6 +206,7 @@ namespace _Project.Code.App.Game.GameLevel
 
             if (isSeen)
             {
+                ReportToCameras(spy, position);
                 spy.MarkSeen(position, viewer, _config.LostSightDelay);
             }
 
@@ -281,6 +283,28 @@ namespace _Project.Code.App.Game.GameLevel
                 {
                     guard.Track(spy, position);
                 }
+            }
+        }
+
+        private void ReportToCameras(SpyAgent spy, Vector2 position)
+        {
+            IReadOnlyList<Watcher> watchers = _prepPhase.Watchers;
+            for (int index = 0; index < watchers.Count; index++)
+            {
+                Watcher watcher = watchers[index];
+                if (watcher.Kind == ToolKind.Camera && watcher.CanSee(position, _grid))
+                {
+                    _spyAbilities.ReactToCamera(spy, watcher);
+                }
+            }
+        }
+
+        private void RecoverWatchers(float deltaTime)
+        {
+            IReadOnlyList<Watcher> watchers = _prepPhase.Watchers;
+            for (int index = 0; index < watchers.Count; index++)
+            {
+                watchers[index].Recover(deltaTime);
             }
         }
 

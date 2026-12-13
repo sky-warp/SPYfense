@@ -22,6 +22,7 @@ namespace _Project.Code.App.Game.Spies
         private GameplayConfig _config;
         private FinaleConfig _finaleConfig;
         private Transform _home;
+        private Transform _boardRoot;
         private float _health;
         private float _awayTime;
         private bool _isDrawnByHolder;
@@ -33,6 +34,7 @@ namespace _Project.Code.App.Game.Spies
             _finaleConfig = finaleConfig;
             _health = config.ItemHealth;
             _home = board.TargetRoom.RectTransform;
+            _boardRoot = board.BoardRoot;
             transform.position = _home.position;
         }
 
@@ -51,6 +53,7 @@ namespace _Project.Code.App.Game.Spies
             Holder = holder;
             _isDrawnByHolder = isDrawnByHolder;
             IsAtHome = false;
+            transform.SetParent(holder.parent, true);
             transform.SetAsLastSibling();
         }
 
@@ -58,6 +61,7 @@ namespace _Project.Code.App.Game.Spies
         {
             Holder = null;
             _isDrawnByHolder = false;
+            transform.SetParent(_boardRoot, true);
         }
 
         public void ReturnHome()

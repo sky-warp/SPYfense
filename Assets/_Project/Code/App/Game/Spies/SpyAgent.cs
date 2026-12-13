@@ -28,6 +28,8 @@ namespace _Project.Code.App.Game.Spies
         private float _sightTimeLeft;
         private float _abilityCooldown;
         private float _abilityCooldownLeft;
+        private float _abilityPoseDuration;
+        private float _abilityPoseTimeLeft;
         private float _corpseDuration;
         private float _corpseTimeLeft;
         private int _shotsToKill;
@@ -75,6 +77,7 @@ namespace _Project.Code.App.Game.Spies
                 _startleCooldownLeft = Mathf.Max(0f, _startleCooldownLeft - Time.deltaTime);
                 _sightTimeLeft = Mathf.Max(0f, _sightTimeLeft - Time.deltaTime);
                 _abilityCooldownLeft = Mathf.Max(0f, _abilityCooldownLeft - Time.deltaTime);
+                _abilityPoseTimeLeft = Mathf.Max(0f, _abilityPoseTimeLeft - Time.deltaTime);
                 _corpseTimeLeft = Mathf.Max(0f, _corpseTimeLeft - Time.deltaTime);
             }
 
@@ -93,7 +96,7 @@ namespace _Project.Code.App.Game.Spies
 
             Vector2 position = Position;
             ShowFrame(_animation.Advance(position - _lastPosition, Time.deltaTime, IsStunned, IsStartled,
-                IsCarrying));
+                IsCarrying, _abilityPoseTimeLeft > 0f));
             _lastPosition = position;
         }
 
@@ -112,6 +115,7 @@ namespace _Project.Code.App.Game.Spies
             Type = config.Type;
             AbilityDuration = config.AbilityDuration;
             _abilityCooldown = config.AbilityCooldown;
+            _abilityPoseDuration = config.AbilityPoseDuration;
             _moveSpeed = config.MoveSpeed * cellSize;
             _shotsToKill = config.ShotsToKill;
             _shotsLeft = config.ShotsToKill;
@@ -166,6 +170,7 @@ namespace _Project.Code.App.Game.Spies
             }
 
             _abilityCooldownLeft = _abilityCooldown;
+            _abilityPoseTimeLeft = _abilityPoseDuration;
             return true;
         }
 

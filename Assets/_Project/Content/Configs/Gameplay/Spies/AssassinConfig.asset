@@ -33,6 +33,7 @@ MonoBehaviour:
     - {fileID: 5158033053939240320, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 523544148162426640, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 2544229867931074488, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Ability>k__BackingField: []
   _facingRight:
     <Run>k__BackingField:
     - {fileID: -1255799786263440174, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
@@ -48,6 +49,7 @@ MonoBehaviour:
     - {fileID: 9041018973731510507, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 1101918712756201967, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 8145581743879454626, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Ability>k__BackingField: []
   _facingDown:
     <Run>k__BackingField:
     - {fileID: -485425087291182895, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
@@ -63,6 +65,7 @@ MonoBehaviour:
     - {fileID: -4510896288139977925, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 1801483514777454310, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: -4897646168959125207, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Ability>k__BackingField: []
   _facingUp:
     <Run>k__BackingField:
     - {fileID: -8665056421098136749, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
@@ -77,7 +80,9 @@ MonoBehaviour:
     - {fileID: -4598728726301703030, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 6938162784858078187, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
     - {fileID: 5729069481270431815, guid: c89fd731ec0f44e1f9b8620469bdcebf, type: 3}
+    <Ability>k__BackingField: []
   _runFrameRate: 10
   _fleeSteps: 4
   _abilityDuration: 10
   _abilityCooldown: 30
+  _abilityPoseDuration: 0
