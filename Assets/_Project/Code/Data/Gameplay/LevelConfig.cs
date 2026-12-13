@@ -8,6 +8,7 @@ namespace _Project.Code.Data.Gameplay
     {
         [field: SerializeField] public RectTransform Environment { get; private set; }
         [field: SerializeField] public ToolStock[] Stock { get; private set; }
+        [field: SerializeField] public SpyConfig[] Spies { get; private set; }
         [field: SerializeField] public SpyWave[] Waves { get; private set; }
     }
 }

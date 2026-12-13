@@ -55,6 +55,11 @@ namespace _Project.Code.App.Game.Spies
 
         public async UniTask SpawnWavesAsync(Action<SpyAgent> onSpySpawned, CancellationToken cancellationToken)
         {
+            if (!HasValidSpies())
+            {
+                return;
+            }
+
             foreach (SpyWave wave in _level.Waves)
             {
                 await UniTask.WaitUntil(AreAllSpiesDown, cancellationToken: cancellationToken);
@@ -65,20 +70,38 @@ namespace _Project.Code.App.Game.Spies
             await UniTask.WaitUntil(AreAllSpiesDown, cancellationToken: cancellationToken);
         }
 
+        private bool HasValidSpies()
+        {
+            if (_level.Spies == null || _level.Spies.Length == 0)
+            {
+                Debug.LogError($"'{_level.name}' must list at least one spy to spawn.");
+                return false;
+            }
+
+            foreach (SpyConfig spyConfig in _level.Spies)
+            {
+                if (spyConfig == null || spyConfig.Prefab == null)
+                {
+                    Debug.LogError($"Every spy of '{_level.name}' must be a SpyConfig with a prefab.");
+                    return false;
+                }
+
+                if (spyConfig.MoveSpeed <= 0f)
+                {
+                    Debug.LogError("SpyConfig movement speed must be greater than zero.");
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private async UniTask SpawnWaveAsync(SpyWave wave, Action<SpyAgent> onSpySpawned,
             CancellationToken cancellationToken)
         {
-            SpyConfig spyConfig = wave.Spy;
-
-            if (spyConfig == null || spyConfig.Prefab == null)
+            if (wave.SpiesPerSpawn < 1)
             {
-                Debug.LogError($"Every spy wave of '{_level.name}' must reference a SpyConfig with a prefab.");
-                return;
-            }
-
-            if (spyConfig.MoveSpeed <= 0f)
-            {
-                Debug.LogError("SpyConfig movement speed must be greater than zero.");
+                Debug.LogError($"Every spy wave of '{_level.name}' must spawn at least one spy at a time.");
                 return;
             }
 
@@ -86,6 +109,7 @@ namespace _Project.Code.App.Game.Spies
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
+                SpyConfig spyConfig = _level.Spies[UnityEngine.Random.Range(0, _level.Spies.Length)];
                 GameObject instance = UnityEngine.Object.Instantiate(spyConfig.Prefab, _board.BoardRoot);
 
                 instance.name = $"Spy {_spies.Count + 1}";
@@ -102,6 +126,7 @@ namespace _Project.Code.App.Game.Spies
                 }
 
                 agent.Initialize(spyConfig, _grid.CellSize);
+
                 if (_isPaused)
                 {
                     agent.Pause();
@@ -112,7 +137,9 @@ namespace _Project.Code.App.Game.Spies
                 SpySpawned?.Invoke(agent);
                 onSpySpawned?.Invoke(agent);
 
-                if (index + 1 < wave.Count && wave.SpawnInterval > 0f)
+                bool isGroupSpawned = (index + 1) % wave.SpiesPerSpawn == 0;
+
+                if (isGroupSpawned && index + 1 < wave.Count && wave.SpawnInterval > 0f)
                 {
                     await WaitAsync(wave.SpawnInterval, cancellationToken);
                 }
@@ -122,6 +149,7 @@ namespace _Project.Code.App.Game.Spies
         private async UniTask WaitAsync(float seconds, CancellationToken cancellationToken)
         {
             float timeLeft = seconds;
+
             while (timeLeft > 0f)
             {
                 await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
