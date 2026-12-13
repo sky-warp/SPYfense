@@ -20,7 +20,6 @@ namespace _Project.Code.App.Game.Spies
         private Graphic[] _graphics;
         private SpyAnimation _animation;
         private Vector2 _lastPosition;
-        private Vector2 _destination;
         private float _moveSpeed;
         private float _speedMultiplier = 1f;
         private float _stunTimeLeft;
@@ -132,10 +131,10 @@ namespace _Project.Code.App.Game.Spies
         {
             RectTransform.anchoredPosition = position;
             _lastPosition = position;
-            _destination = position;
         }
 
-        public void SetSpotted(bool isSpotted, float speedMultiplier, float startleDuration, float startleCooldown)
+        public void SetSpotted(bool isSpotted, bool isThreatened, float speedMultiplier, float startleDuration,
+            float startleCooldown)
         {
             IsSpotted = isSpotted;
             _speedMultiplier = isSpotted ? speedMultiplier : 1f;
@@ -143,7 +142,7 @@ namespace _Project.Code.App.Game.Spies
             {
                 _startleTimeLeft = startleDuration;
                 _startleCooldownLeft = startleCooldown;
-                IsFleeing = !IsCarrying;
+                IsFleeing = isThreatened && !IsCarrying;
             }
         }
 
@@ -244,10 +243,9 @@ namespace _Project.Code.App.Game.Spies
                 throw new InvalidOperationException("SpyAgent must be initialized before it can move.");
 
             IsMoving = true;
-            _destination = destination;
             try
             {
-                while ((RectTransform.anchoredPosition - _destination).sqrMagnitude > 0.01f)
+                while ((RectTransform.anchoredPosition - destination).sqrMagnitude > 0.01f)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     if (IsDead)
@@ -256,13 +254,13 @@ namespace _Project.Code.App.Game.Spies
                     if (!IsStunned && !IsStartled && !_isPaused)
                         RectTransform.anchoredPosition = Vector2.MoveTowards(
                             RectTransform.anchoredPosition,
-                            _destination,
+                            destination,
                             _moveSpeed * _speedMultiplier * Time.deltaTime);
 
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 }
 
-                RectTransform.anchoredPosition = _destination;
+                RectTransform.anchoredPosition = destination;
             }
             finally
             {

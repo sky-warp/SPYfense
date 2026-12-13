@@ -94,7 +94,6 @@ namespace _Project.Code.App.Game.GameLevel
 
             EnlistNewGuards();
             RemoveMissingSpies();
-            IReadOnlyList<VisionCone> cones = QueryVisionCones();
             foreach (SpyAgent spy in _spies)
             {
                 Vector2 position = _levelView.ToLocal(spy.transform.position);
@@ -104,7 +103,7 @@ namespace _Project.Code.App.Game.GameLevel
                     continue;
                 }
 
-                Observe(spy, position, cones);
+                Observe(spy, position, QueryVisionCones());
             }
 
             Vector2 itemPosition = _levelView.ToLocal(_item.transform.position);
@@ -212,8 +211,8 @@ namespace _Project.Code.App.Game.GameLevel
             bool isSpotted = isSeen || spy.IsInSight;
             if (isSpotted != spy.IsSpotted)
             {
-                spy.SetSpotted(isSpotted, _config.SpottedSpeedMultiplier, _config.StartleDuration,
-                    _config.StartleCooldown);
+                spy.SetSpotted(isSpotted, IsWatched(position), _config.SpottedSpeedMultiplier,
+                    _config.StartleDuration, _config.StartleCooldown);
                 OnSpottedChanged(spy, isSpotted);
             }
 

@@ -239,10 +239,6 @@ namespace _Project.Code.App.Game.Spies
                     }
 
                     await spy.MoveToAsync(waypoint, cancellationToken);
-                    if (!IsWithin(spy.Position, waypoint, ArrivalDistance))
-                    {
-                        break;
-                    }
                 }
 
                 while (!spy.IsDead)

@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Ability SFX.bank
   Name: Ability SFX
   StudioPath: bank:/Ability SFX
-  lastModified: 639326069317149859
+  lastModified: 639325844328819309
   FileSizes: []
   Exists: 1
 --- !u!114 &-4329759079356819056
@@ -33,7 +33,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/UI SFX.bank
   Name: UI SFX
   StudioPath: bank:/UI SFX
-  lastModified: 639326069317149859
+  lastModified: 639325815442564509
   FileSizes: []
   Exists: 1
 --- !u!114 &-4059061129849330198
@@ -176,7 +176,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 403171355636165085}
   cacheVersion: 131861
-  cacheTime: 639326069317149859
+  cacheTime: 639325844328821541
   SerializableEventsDict:
   - key: event:/Main Battle Music
     index: 0
@@ -203,7 +203,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639326069317149859
+  lastModified: 639325844328821541
   FileSizes:
   - Name: 
     Value: 1200
@@ -247,7 +247,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/In Game Music.bank
   Name: In Game Music
   StudioPath: bank:/In Game Music
-  lastModified: 639325748580532420
+  lastModified: 639325797339152588
   FileSizes: []
   Exists: 1
 --- !u!114 &4540109771769949801
@@ -265,7 +265,7 @@ MonoBehaviour:
   Path: Assets/FMOD Audio Banks/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639322143548701397
+  lastModified: 639322477308666808
   FileSizes: []
   Exists: 1
 --- !u!114 &8589550062541905939
